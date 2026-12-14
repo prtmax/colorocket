@@ -3,6 +3,13 @@ description: First-class Dart and Flutter v2.0.1 SDK for the Colorocket print co
 version: 2.0.1
 homepage: https://github.com/prtmax/colorocket
 repository: https://github.com/prtmax/colorocket
+issue_tracker: https://github.com/prtmax/colorocket/issues
+topics:
+  - color
+  - icc
+  - printing
+  - dithering
+  - ffi
 
 environment:
   sdk: '>=3.6.0 <4.0.0'
