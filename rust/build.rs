@@ -5,7 +5,7 @@ use std::path::{Path, PathBuf};
 use flate2::read::GzDecoder;
 use sha2::{Digest, Sha256};
 
-const DEFAULT_NATIVE_VERSION: &str = "2.0.2";
+const DEFAULT_NATIVE_VERSION: &str = "2.0.3";
 const DEFAULT_REGISTRY: &str = "https://github.com/prtmax/colorocket/releases/download";
 const DEFAULT_VARIANT: &str = "moxcms";
 

@@ -1,11 +1,11 @@
 plugins {
-    kotlin("jvm") version "2.0.21"
+    kotlin("jvm") version "2.0.31"
     `java-library`
     `maven-publish`
 }
 
 group = "com.prtmax"
-version = "2.0.2"
+version = "2.0.3"
 
 repositories {
     mavenCentral()

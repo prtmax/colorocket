@@ -12,7 +12,7 @@ import type {
 } from "../index.d.ts";
 
 export const DEFAULT_REGISTRY = "https://github.com/prtmax/colorocket/releases/download" as const;
-export const DEFAULT_NATIVE_VERSION = "2.0.2" as const;
+export const DEFAULT_NATIVE_VERSION = "2.0.3" as const;
 export const DEFAULT_VERSION = DEFAULT_NATIVE_VERSION;
 export const DEFAULT_VARIANT = "moxcms" as const;
 

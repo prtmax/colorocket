@@ -1,3 +1,7 @@
+## 2.0.3
+
+- Streamlined README, documentation, and standard MIT LICENSE.
+
 ## 2.0.2
 
 - Automated multi-registry release pipeline verification and SDK metadata polish.

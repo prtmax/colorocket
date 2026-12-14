@@ -1,4 +1,4 @@
-//! External Rust SDK for `colorocket` v2.0.2.
+//! External Rust SDK for `colorocket` v2.0.3.
 //!
 //! - **Native (`#[cfg(not(target_arch = "wasm32"))]`)**: dynamically loads prebuilt
 //!   `libcolorocket.so` / `libcolorocket.dylib` / `colorocket.dll` at runtime via `libloading`

@@ -7,7 +7,7 @@ class ColorocketRegistry {
       'https://github.com/prtmax/colorocket/releases/download';
 
   /// Default native library version (decoupled from SDK package version).
-  static const String defaultNativeVersion = '2.0.2';
+  static const String defaultNativeVersion = '2.0.3';
 
   /// Default artifact version matching [defaultNativeVersion].
   static const String defaultVersion = defaultNativeVersion;

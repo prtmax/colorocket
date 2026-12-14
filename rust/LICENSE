@@ -1,4 +1,4 @@
-MIT License (SDK Wrappers & Headers)
+MIT License
 
 Copyright (c) 2026 prtmax
 
@@ -19,13 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-Prebuilt Native Binaries Notice:
-The MIT License above applies to the SDK wrapper source code, headers, and
-documentation contained in this repository. Prebuilt native libraries and
-WebAssembly artifacts published in GitHub Releases are distributed for use
-with these SDKs; reverse engineering or unauthorized extraction of proprietary
-algorithms is not permitted. Third-party open-source attributions for embedded
-libraries (moxcms, Little CMS 2) are provided in THIRD_PARTY_NOTICES.md.

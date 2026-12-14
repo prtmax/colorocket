@@ -1,10 +1,16 @@
-# Colorocket Dart / Flutter SDK (v2.0.2)
+# Colorocket Dart / Flutter SDK
 
-First-class Dart and Flutter bindings for the Colorocket v2.0.2 print color, image processing, halftoning, compression codec, dye-sublimation, and thermal `rgb2cmy` engine.
+Cross-platform Dart and Flutter SDK for print color management, image processing, halftoning, compression codecs, dye-sublimation, and thermal `rgb2cmy` printing.
 
-- **Native (`dart:ffi`)**: Supports Linux, macOS, Windows, Android, and iOS with both synchronous (`*Sync`) and non-blocking `Isolate.run`-backed asynchronous (`Future<...>`) APIs.
-- **Web (`dart:js_interop`)**: Bridges directly to `colorocket_wasm.wasm` (pure-Rust `moxcms`).
-- **Registry Resolution**: Supports `COLOROCKET_REGISTRY` (default `https://github.com/prtmax/colorocket/releases/download`), `COLOROCKET_LIB_PATH`, `COLOROCKET_LIB_DIR`, and `variant` (`moxcms` / `lcms2` / `dual`).
+- **Platforms**: iOS, Android, macOS, Windows, Linux, HarmonyOS, and Web.
+- **Sync & Async APIs**: Both synchronous (`*Sync`) and non-blocking `Future` methods backed by isolates.
+- **Configurable**: Choose ICC engine (`moxcms`, `lcms2`, or `dual`) or custom mirror via `COLOROCKET_VARIANT` and `COLOROCKET_REGISTRY`.
+
+## Install
+
+```bash
+dart pub add colorocket
+```
 
 ## Quick Start
 
@@ -15,11 +21,11 @@ import 'package:colorocket/colorocket.dart';
 Future<void> main() async {
   final colorocket = Colorocket.open();
 
-  // 1. General image processing
+  // Image processing
   final rgba = Uint8List.fromList([255, 0, 0, 128]);
   final rgb = await colorocket.image.rgbaToRgbWhite(rgba, 1);
 
-  // 2. Halftoning & 1-bit MSB packing
+  // Halftoning & 1-bit MSB packing
   final dithered = await colorocket.halftone.dither(
     algorithm: DitherAlgorithm.floydSteinberg,
     input: Uint8List.fromList(List.filled(64, 128)),
@@ -33,7 +39,7 @@ Future<void> main() async {
     rows: 8,
   );
 
-  // 3. T.82 (JBIG-1) band roundtrip
+  // T.82 (JBIG-1) encode / decode
   final encoded = await colorocket.codec.t82EncodeBand(
     packedBits: packed.packedBits,
     alignedWidth: packed.alignedWidth,
@@ -45,7 +51,7 @@ Future<void> main() async {
     rows: packed.rows,
   );
 
-  // 4. Isolated thermal rgb2cmy engine
+  // Thermal rgb2cmy pipeline
   final engine = colorocket.thermal.createEngine(
     options: const ThermalOptions(fitEnabled: false),
   );

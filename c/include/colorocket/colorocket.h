@@ -21,7 +21,7 @@
 #  endif
 #endif
 
-#define COLOROCKET_VERSION_STRING "2.0.2"
+#define COLOROCKET_VERSION_STRING "2.0.3"
 #define COLOROCKET_THERMAL_OPTIONS_MIN_SIZE (offsetof(colorocket_thermal_options, abi_version) + sizeof(uint32_t))
 
 

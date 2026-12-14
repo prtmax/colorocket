@@ -5,7 +5,7 @@
     <Nullable>enable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <PackageId>Colorocket</PackageId>
-    <Version>2.0.2</Version>
+    <Version>2.0.3</Version>
     <Authors>prtmax</Authors>
     <Description>.NET P/Invoke SDK for colorocket v2.0 (ICC color, image processing, halftoning, T.82/LZO1X codecs, sublimation, and thermal rgb2cmy via libcolorocket).</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

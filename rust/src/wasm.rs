@@ -18,7 +18,7 @@ use crate::types::{
 
 pub const DEFAULT_REGISTRY: &str = "https://github.com/prtmax/colorocket/releases/download";
 pub const DEFAULT_VARIANT: &str = "moxcms";
-pub const DEFAULT_NATIVE_VERSION: &str = "2.0.2";
+pub const DEFAULT_NATIVE_VERSION: &str = "2.0.3";
 pub const DEFAULT_VERSION: &str = DEFAULT_NATIVE_VERSION;
 
 fn js_err(v: JsValue) -> Error {

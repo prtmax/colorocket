@@ -1,5 +1,5 @@
 /**
- * Node.js dual-runtime entrypoint for `colorocket` v2.0.2.
+ * Node.js dual-runtime entrypoint for `colorocket` v2.0.3.
  *
  * Resolves and loads native `libcolorocket.so` / `libcolorocket.dylib` / `colorocket.dll`
  * (via optional `koffi` + `COLOROCKET_REGISTRY` + `SHA256SUMS` cache) and transparently

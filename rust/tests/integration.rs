@@ -62,7 +62,7 @@ fn make_jpeg_with_exif_orientation(orientation: u16) -> Vec<u8> {
 #[test]
 fn test_core_metadata() {
     let sdk = open_sdk();
-    assert_eq!(sdk.version(), "2.0.2");
+    assert_eq!(sdk.version(), "2.0.3");
     let dir = sdk.module_dir().expect("module_dir should succeed");
     assert!(!dir.is_empty(), "module_dir should be non-empty");
     assert_eq!(sdk.last_error_code(), Some(StatusCode::Ok));
@@ -488,7 +488,7 @@ fn test_mock_http_registry_download_and_sha256_verification() {
 
     let (_, _, _, lib_name) = Registry::platform_info();
     let artifact_name =
-        Registry::artifact_name("2.0.2", "moxcms").expect("artifact_name should succeed");
+        Registry::artifact_name("2.0.3", "moxcms").expect("artifact_name should succeed");
 
     // Package the real shared library into a `.tar.gz` archive in memory.
     let mut archive_bytes = Vec::new();
@@ -517,17 +517,17 @@ fn test_mock_http_registry_download_and_sha256_verification() {
     }
     let valid_sums = format!("{sha_hex}  {artifact_name}\n").into_bytes();
     let bad_artifact_name =
-        Registry::artifact_name("2.0.2-bad", "moxcms").expect("bad artifact_name should succeed");
+        Registry::artifact_name("2.0.3-bad", "moxcms").expect("bad artifact_name should succeed");
     let bad_sums = format!("{}  {bad_artifact_name}\n", "0".repeat(64)).into_bytes();
 
     // Start a mock HTTP server using std::net::TcpListener.
     let listener = TcpListener::bind("127.0.0.1:0").expect("bind mock registry");
     let addr = listener.local_addr().expect("local_addr");
 
-    let expected_archive_path = format!("/v2.0.2/{artifact_name}");
-    let expected_sums_path = "/v2.0.2/SHA256SUMS".to_owned();
-    let bad_archive_path = format!("/v2.0.2-bad/{bad_artifact_name}");
-    let bad_sums_path = "/v2.0.2-bad/SHA256SUMS".to_owned();
+    let expected_archive_path = format!("/v2.0.3/{artifact_name}");
+    let expected_sums_path = "/v2.0.3/SHA256SUMS".to_owned();
+    let bad_archive_path = format!("/v2.0.3-bad/{bad_artifact_name}");
+    let bad_sums_path = "/v2.0.3-bad/SHA256SUMS".to_owned();
 
     let server_archive = archive_bytes.clone();
     let server_handle = thread::spawn(move || {
@@ -572,7 +572,7 @@ fn test_mock_http_registry_download_and_sha256_verification() {
 
     // 1. Valid download + SHA-256 verification + extraction + dynamic loading
     let cached_path =
-        Registry::ensure_library("2.0.2", "moxcms", Some(&base_url), Some(&temp_cache))
+        Registry::ensure_library("2.0.3", "moxcms", Some(&base_url), Some(&temp_cache))
             .expect("Registry::ensure_library should succeed");
     assert!(cached_path.is_file());
 
@@ -581,17 +581,17 @@ fn test_mock_http_registry_download_and_sha256_verification() {
         ..Default::default()
     })
     .expect("should load downloaded libcolorocket");
-    assert_eq!(loaded.version(), "2.0.2");
+    assert_eq!(loaded.version(), "2.0.3");
 
     // 2. Second call hits cache (no extra HTTP requests)
     let cached_again =
-        Registry::ensure_library("2.0.2", "moxcms", Some(&base_url), Some(&temp_cache))
+        Registry::ensure_library("2.0.3", "moxcms", Some(&base_url), Some(&temp_cache))
             .expect("cached lookup should succeed");
     assert_eq!(cached_again, cached_path);
 
     // 3. Tampered SHA256SUMS must fail verification
     let mismatch = Registry::ensure_library(
-        "2.0.2-bad",
+        "2.0.3-bad",
         "moxcms",
         Some(&base_url),
         Some(&temp_cache),

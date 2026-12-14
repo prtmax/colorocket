@@ -1,20 +1,6 @@
-# colorocket SDK Integration Guide
+# Colorocket Integration Guide
 
-`colorocket` converts an input RGB/RGBA/BGRA/RGBX image into device-ready planar 8-bit thermal head drive values:
-
-```
-Camera / Album / File
-      │  (1) Decode — Host responsibility (BitmapFactory, ImageIO, PIL, etc.)
-      ▼
-  RGB8 / RGBA8 / BGRA8 / RGBX8 pixels + row stride
-      │  (2) libcolorocket (colorocket_* C ABI)
-      │      Geometry Fit → USM Sharpen → ICC (RGB→CMY) → LUT Linearization → Thermal History
-      ▼
-  3 contiguous planes (default 640 × 1024, Y / M / C order, 8-bit per dot)
-      │  (3) Transport — Host responsibility (USB / BLE / Wi-Fi / SPI)
-      ▼
-  Printer Firmware (bitplane expansion, pulse width modulation, paper feed)
-```
+Colorocket provides a unified print-compute pipeline across 6 isolated modules (`color`, `image`, `halftone`, `codec`, `sublimation`, and `thermal`).
 
 ## Reading Order by Role
 
@@ -24,16 +10,15 @@ Camera / Album / File
 | Mobile App (iOS / Android) | [02 Mobile App Integration](02-mobile-app.md) | [04 C API Reference](04-c-api-reference.md) |
 | Desktop / Backend (C, Python, Go, C#) | [03 PC Integration](03-pc-integration.md) | [04 C API Reference](04-c-api-reference.md) |
 
-## ICC Variants
+## ICC Engine Variants
 
-Releases provide three prebuilt native library variants with identical C ABI (`colorocket_*`):
+| Variant | Description |
+|---|---|
+| **`moxcms`** | Pure-Rust ICC engine with Adobe BPC (default for mobile & Web) |
+| **`lcms2`** | LittleCMS 2 backend for strict legacy parity |
+| **`dual`** | Both `moxcms` and `lcms2` available for runtime selection |
 
-- **`moxcms`**: Pure-Rust ICC engine with Adobe BPC. Smallest binary, default for mobile & WASM.
-- **`lcms2`**: LittleCMS 2 backend for strict legacy parity.
-- **`dual`**: Both `moxcms` and `lcms2` linked in; choose at runtime via `colorocket_thermal_create_with_backend()`.
+## Versioning
 
-## Versioning & ABI Compatibility
-
-- Library version: `1.2.0` (`colorocket_version()`)
-- C ABI version: `1` (`COLOROCKET_ABI_VERSION`)
-- `colorocket_options` uses `struct_size` + `abi_version` prefix reading. Always initialize with `colorocket_options_init(&opt)` rather than `memset(0)`.
+- SDK & Runtime version: `2.0.3` (`colorocket_version()`)
+- C ABI version: `2` (`COLOROCKET_ABI_VERSION`)
