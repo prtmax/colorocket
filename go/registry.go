@@ -18,7 +18,7 @@ import (
 )
 
 // DefaultNativeVersion is the decoupled default prebuilt libcolorocket release version.
-const DefaultNativeVersion = "2.0.1"
+const DefaultNativeVersion = "2.0.2"
 
 // DefaultRegistry is the default GitHub Releases download base URL for prebuilt libcolorocket archives.
 const DefaultRegistry = "https://github.com/prtmax/colorocket/releases/download"

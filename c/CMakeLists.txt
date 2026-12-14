@@ -1,10 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(colorocket_sdk VERSION 2.0.1 LANGUAGES C)
+project(colorocket_sdk VERSION 2.0.2 LANGUAGES C)
 
 option(COLOROCKET_BUILD_EXAMPLES "Build C examples" ON)
 option(COLOROCKET_FETCH_PREBUILT "Download prebuilt libcolorocket from COLOROCKET_REGISTRY when not found locally" OFF)
 
-set(COLOROCKET_DEFAULT_NATIVE_VERSION "2.0.1")
+set(COLOROCKET_DEFAULT_NATIVE_VERSION "2.0.2")
 set(COLOROCKET_VERSION "${COLOROCKET_DEFAULT_NATIVE_VERSION}" CACHE STRING "Prebuilt colorocket release version (without leading v)")
 set(COLOROCKET_VARIANT "moxcms" CACHE STRING "ICC engine variant: moxcms, lcms2, or dual")
 set(COLOROCKET_REGISTRY "https://github.com/prtmax/colorocket/releases/download" CACHE STRING "Release download registry base URL")

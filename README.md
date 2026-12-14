@@ -58,7 +58,7 @@ export COLOROCKET_REGISTRY="https://mirror.example.com/colorocket/releases"
 
 - **Verification & Caching**: Resolvers verify downloaded archives against `SHA256SUMS` and cache extracted binaries under `~/.cache/colorocket` (or platform cache dir / `COLOROCKET_CACHE_DIR`).
 - **Offline / CI Overrides**: Set `COLOROCKET_LIB_PATH=/path/to/libcolorocket.so` (or `COLOROCKET_LIB_DIR=/path/to/dir`, or `COLOROCKET_XCFRAMEWORK_PATH` for SwiftPM), or `COLOROCKET_OFFLINE=1` to require a warm cache.
-- **Version Decoupling**: Every SDK pins a decoupled `DEFAULT_NATIVE_VERSION = "2.0.1"` constant that can be overridden via `COLOROCKET_NATIVE_VERSION` without bumping SDK wrappers.
+- **Version Decoupling**: Every SDK pins a decoupled `DEFAULT_NATIVE_VERSION = "2.0.2"` constant that can be overridden via `COLOROCKET_NATIVE_VERSION` without bumping SDK wrappers.
 
 ## Compile-Time vs Runtime Prebuilt Download
 
@@ -84,7 +84,7 @@ hooks:
     colorocket:
       COLOROCKET_VARIANT: moxcms          # moxcms (default) | lcms2 | dual
       COLOROCKET_REGISTRY: https://github.com/prtmax/colorocket/releases/download
-      COLOROCKET_NATIVE_VERSION: "2.0.1"
+      COLOROCKET_NATIVE_VERSION: "2.0.2"
 ```
 
 ### Build / Docker Pre-Fetch Examples
@@ -152,7 +152,7 @@ CGO_ENABLED=0 COLOROCKET_LIB_PATH=/path/to/libcolorocket.so go test -v ./...
 ```
 
 ```go
-lib, err := colorocket.Open(colorocket.Config{Version: "2.0.1", Variant: "moxcms"})
+lib, err := colorocket.Open(colorocket.Config{Version: "2.0.2", Variant: "moxcms"})
 if err != nil { log.Fatal(err) }
 defer lib.Close()
 
@@ -165,7 +165,7 @@ jbig, err := lib.Codec.T82EncodeBand(plane.PackedBits, plane.AlignedWidth, plane
 ```python
 from colorocket import Colorocket, DitherAlgorithm, T82Options
 
-sdk = Colorocket.open(version="2.0.1", variant="moxcms")
+sdk = Colorocket.open(version="2.0.2", variant="moxcms")
 dithered = sdk.halftone.dither(DitherAlgorithm.FLOYD_STEINBERG, gray, w, h)
 plane = sdk.halftone.pack_bits_msb(dithered, w, h)
 jbig = sdk.codec.t82_encode_band(plane.packed_bits, plane.aligned_width, plane.rows, options=T82Options.DEFAULT)
@@ -186,7 +186,7 @@ colorocket_thermal_engine *engine = colorocket_thermal_create(&opt);
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/prtmax/colorocket.git", from: "2.0.1")
+    .package(url: "https://github.com/prtmax/colorocket.git", from: "2.0.2")
 ]
 ```
 

@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
 
 DEFAULT_REGISTRY = "https://github.com/prtmax/colorocket/releases/download"
-DEFAULT_NATIVE_VERSION = "2.0.1"
+DEFAULT_NATIVE_VERSION = "2.0.2"
 DEFAULT_VERSION = DEFAULT_NATIVE_VERSION
 DEFAULT_VARIANT = "moxcms"
 VALID_VARIANTS = ("moxcms", "lcms2", "dual")

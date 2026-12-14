@@ -1,6 +1,6 @@
-# Colorocket Dart / Flutter SDK (v2.0.1)
+# Colorocket Dart / Flutter SDK (v2.0.2)
 
-First-class Dart and Flutter bindings for the Colorocket v2.0.1 print color, image processing, halftoning, compression codec, dye-sublimation, and thermal `rgb2cmy` engine.
+First-class Dart and Flutter bindings for the Colorocket v2.0.2 print color, image processing, halftoning, compression codec, dye-sublimation, and thermal `rgb2cmy` engine.
 
 - **Native (`dart:ffi`)**: Supports Linux, macOS, Windows, Android, and iOS with both synchronous (`*Sync`) and non-blocking `Isolate.run`-backed asynchronous (`Future<...>`) APIs.
 - **Web (`dart:js_interop`)**: Bridges directly to `colorocket_wasm.wasm` (pure-Rust `moxcms`).

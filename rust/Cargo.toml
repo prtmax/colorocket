@@ -1,6 +1,6 @@
 [package]
 name = "colorocket"
-version = "2.0.1"
+version = "2.0.2"
 edition = "2021"
 description = "Dual Native/WASM Rust SDK for libcolorocket & colorocket_wasm (ICC color management, print halftoning, codecs, sublimation, and thermal rgb2cmy)"
 license = "MIT OR Apache-2.0"

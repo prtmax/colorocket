@@ -90,7 +90,7 @@ namespace Prtmax.Colorocket
         }
     }
 
-    // MARK: - Native C ABI Structs (matching colorocket.h v2.0.1)
+    // MARK: - Native C ABI Structs (matching colorocket.h v2.0.2)
 
     [StructLayout(LayoutKind.Sequential)]
     internal struct NativeBuffer
@@ -966,7 +966,7 @@ namespace Prtmax.Colorocket
     public static class ColorocketRegistry
     {
         public const string DefaultRegistry = "https://github.com/prtmax/colorocket/releases/download";
-        public const string DefaultNativeVersion = "2.0.1";
+        public const string DefaultNativeVersion = "2.0.2";
         public const string DefaultVersion = DefaultNativeVersion;
         public const string DefaultVariant = "moxcms";
 

@@ -1,6 +1,6 @@
 export declare const DEFAULT_REGISTRY: "https://github.com/prtmax/colorocket/releases/download";
-export declare const DEFAULT_NATIVE_VERSION: "2.0.1";
-export declare const DEFAULT_VERSION: "2.0.1";
+export declare const DEFAULT_NATIVE_VERSION: "2.0.2";
+export declare const DEFAULT_VERSION: "2.0.2";
 export declare const DEFAULT_VARIANT: "moxcms";
 
 export type ColorocketVariant = "moxcms" | "lcms2" | "dual";
@@ -311,7 +311,7 @@ export interface ColorocketInitOptions {
   jsUrl?: string;
   /** Release registry base URL (overrides `COLOROCKET_REGISTRY` env var). */
   registry?: string;
-  /** Release version string (default `"2.0.1"`). */
+  /** Release version string (default `"2.0.2"`). */
   version?: string;
 }
 

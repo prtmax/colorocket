@@ -1,3 +1,7 @@
+## 2.0.2
+
+- Automated multi-registry release pipeline verification and SDK metadata polish.
+
 ## 2.0.1
 
 - Initial `colorocket` release with unified 6-namespace API (`color`, `image`, `halftone`, `codec`, `sublimation`, `thermal`).

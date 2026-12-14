@@ -15,7 +15,7 @@ pub const DEFAULT_REGISTRY: &str = "https://github.com/prtmax/colorocket/release
 pub const DEFAULT_VARIANT: &str = "moxcms";
 
 /// Default native library release version (decoupled from SDK crate version).
-pub const DEFAULT_NATIVE_VERSION: &str = "2.0.1";
+pub const DEFAULT_NATIVE_VERSION: &str = "2.0.2";
 
 /// Default library release version alias matching [`DEFAULT_NATIVE_VERSION`].
 pub const DEFAULT_VERSION: &str = DEFAULT_NATIVE_VERSION;

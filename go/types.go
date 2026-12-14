@@ -3,7 +3,7 @@ package colorocket
 import "fmt"
 
 // DefaultVersion is the default prebuilt libcolorocket release version.
-const DefaultVersion = "2.0.1"
+const DefaultVersion = "2.0.2"
 
 // ABI constants mirroring colorocket.h.
 const (

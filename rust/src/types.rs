@@ -113,7 +113,7 @@ impl std::ops::BitOr for T82Options {
 /// Configuration for opening `Colorocket`.
 #[derive(Debug, Clone, Default)]
 pub struct Config {
-    /// Library release version (default: crate version `"2.0.1"`).
+    /// Library release version (default: crate version `"2.0.2"`).
     pub version: Option<String>,
     /// Prebuilt binary ICC variant: `"moxcms"` (default), `"lcms2"`, or `"dual"`.
     pub variant: Option<String>,

@@ -81,7 +81,7 @@ class SizeT @JvmOverloads constructor(value: Long = 0L) : IntegerType(Native.SIZ
     override fun toShort(): Short = toLong().toShort()
 }
 
-// MARK: - Native JNA Structures (matching colorocket.h v2.0.1)
+// MARK: - Native JNA Structures (matching colorocket.h v2.0.2)
 
 @Structure.FieldOrder("data", "len")
 open class NativeBuffer : Structure() {
@@ -669,7 +669,7 @@ data class ColorocketConfig(
 
 object ColorocketRegistry {
     const val DEFAULT_REGISTRY = "https://github.com/prtmax/colorocket/releases/download"
-    const val DEFAULT_NATIVE_VERSION = "2.0.1"
+    const val DEFAULT_NATIVE_VERSION = "2.0.2"
     const val DEFAULT_VERSION = DEFAULT_NATIVE_VERSION
     const val DEFAULT_VARIANT = "moxcms"
 

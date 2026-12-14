@@ -534,7 +534,7 @@ private func withOptionalRawBytes<R>(_ data: Data?, _ body: (UnsafeRawPointer?, 
 
 public final class Colorocket {
     public static let defaultRegistry = "https://github.com/prtmax/colorocket/releases/download"
-    public static let defaultVersion = "2.0.1"
+    public static let defaultVersion = "2.0.2"
     public static let defaultVariant = "moxcms"
 
     public static let shared = Colorocket()

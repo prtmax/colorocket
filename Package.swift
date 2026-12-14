@@ -3,7 +3,7 @@ import Foundation
 import PackageDescription
 
 let environment = ProcessInfo.processInfo.environment
-let defaultNativeVersion = "2.0.1"
+let defaultNativeVersion = "2.0.2"
 let defaultRegistry = "https://github.com/prtmax/colorocket/releases/download"
 let registryBase = (environment["COLOROCKET_REGISTRY"] ?? defaultRegistry)
     .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
@@ -38,17 +38,17 @@ let releaseTargets: [Target] = [
     // BEGIN COLOROCKET NATIVE HASHES
     .binaryTarget(
         name: "Colorocket",
-        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.1/Colorocket.xcframework.zip",
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.2/Colorocket.xcframework.zip",
         checksum: "f3eebd0de5ab20e64d8a41d16a497bf7bd3e118904fba9e64c816e9a7545efe0"
     ),
     .binaryTarget(
         name: "Colorocket-lcms2",
-        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.1/Colorocket-lcms2.xcframework.zip",
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.2/Colorocket-lcms2.xcframework.zip",
         checksum: "40ec64054e864e8bd55ecd52dc8db08a01059f610746dbacc83c0eaac7e51240"
     ),
     .binaryTarget(
         name: "Colorocket-dual",
-        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.1/Colorocket-dual.xcframework.zip",
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.2/Colorocket-dual.xcframework.zip",
         checksum: "8d1a4b7bc4222020ee44e6a86f33416b10884bb33595b4196732537205120ebf"
     ),
     // END COLOROCKET NATIVE HASHES
