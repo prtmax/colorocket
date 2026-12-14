@@ -1,8 +1,9 @@
 name: Release SDK Packages
 
 on:
-  release:
-    types: [published]
+  push:
+    tags:
+      - "v*"
   workflow_dispatch:
     inputs:
       targets:
@@ -18,7 +19,7 @@ concurrency:
 jobs:
   publish-pub:
     name: Publish Dart (pub.dev)
-    if: github.event_name == 'release' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',pub,')
+    if: github.event_name == 'push' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',pub,')
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -37,7 +38,7 @@ jobs:
 
   publish-pypi:
     name: Publish Python (PyPI)
-    if: github.event_name == 'release' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',pypi,')
+    if: github.event_name == 'push' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',pypi,')
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -60,7 +61,7 @@ jobs:
 
   publish-npm:
     name: Publish TypeScript/JS (npm)
-    if: github.event_name == 'release' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',npm,')
+    if: github.event_name == 'push' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',npm,')
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -81,7 +82,7 @@ jobs:
 
   publish-crates:
     name: Publish Rust (crates.io)
-    if: github.event_name == 'release' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',crates,')
+    if: github.event_name == 'push' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',crates,')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -96,7 +97,7 @@ jobs:
 
   publish-nuget:
     name: Publish .NET (NuGet)
-    if: github.event_name == 'release' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',nuget,')
+    if: github.event_name == 'push' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',nuget,')
     runs-on: ubuntu-latest
     permissions:
       id-token: write
@@ -121,7 +122,7 @@ jobs:
 
   publish-maven:
     name: Publish JVM/Kotlin (GitHub Packages Maven)
-    if: github.event_name == 'release' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',maven,')
+    if: github.event_name == 'push' || inputs.targets == 'all' || contains(format(',{0},', inputs.targets), ',maven,')
     runs-on: ubuntu-latest
     permissions:
       contents: read
