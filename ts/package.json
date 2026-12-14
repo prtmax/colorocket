@@ -26,12 +26,11 @@
   "files": [
     "dist",
     "src",
-    "index.d.ts",
-    "index.ts"
+    "index.d.ts"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/prtmax/colorocket.git",
+    "url": "git+https://github.com/prtmax/colorocket.git",
     "directory": "ts"
   },
   "peerDependencies": {

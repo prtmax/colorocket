@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "colorocket"
 version = "2.0.1"
 description = "Python ctypes SDK for the colorocket v2.0 unified print compute & thermal color library"
-readme = "../README.md"
+readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
 authors = [{ name = "prtmax" }]

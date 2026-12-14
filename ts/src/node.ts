@@ -216,7 +216,8 @@ export class Colorocket extends WebColorocket {
   static override async init(options: ColorocketNodeInitOptions = {}): Promise<Colorocket> {
     if (!options.preferWasm && !options.wasmModule) {
       try {
-        const koffiMod = (await import("koffi").catch(() => null)) as
+        const koffiPkg = "koffi";
+        const koffiMod = (await import(koffiPkg).catch(() => null)) as
           | { default?: KoffiLike }
           | KoffiLike
           | null;
