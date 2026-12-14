@@ -5,9 +5,9 @@ using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
 
-namespace Prtmax.Colorful
+namespace Prtmax.Colorocket
 {
-    public enum ColorfulErrorCode : int
+    public enum ColorocketErrorCode : int
     {
         Ok = 0,
         Arg = 1,
@@ -79,18 +79,18 @@ namespace Prtmax.Colorful
         Default = 72,
     }
 
-    public sealed class ColorfulException : Exception
+    public sealed class ColorocketException : Exception
     {
         public int Code { get; }
 
-        public ColorfulException(int code, string message)
-            : base($"[colorful error {code}] {message}")
+        public ColorocketException(int code, string message)
+            : base($"[colorocket error {code}] {message}")
         {
             Code = code;
         }
     }
 
-    // MARK: - Native C ABI Structs (matching colorful.h v2.0.0)
+    // MARK: - Native C ABI Structs (matching colorocket.h v2.0.1)
 
     [StructLayout(LayoutKind.Sequential)]
     internal struct NativeBuffer
@@ -227,38 +227,38 @@ namespace Prtmax.Colorful
 
     internal static class NativeMethods
     {
-        internal const string LibName = "colorful";
+        internal const string LibName = "colorocket";
         internal const int Ok = 0;
         internal const int MaxNupSlots = 64;
 
         // Core / Memory (5)
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern IntPtr colorful_version();
+        internal static extern IntPtr colorocket_version();
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern IntPtr colorful_last_error();
+        internal static extern IntPtr colorocket_last_error();
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_last_error_code();
+        internal static extern int colorocket_last_error_code();
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_module_dir(byte[] buf, int bufSize);
+        internal static extern int colorocket_module_dir(byte[] buf, int bufSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern void colorful_buffer_free(ref NativeBuffer buf);
+        internal static extern void colorocket_buffer_free(ref NativeBuffer buf);
 
         // General ICC (3)
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_icc_probe(
+        internal static extern int colorocket_icc_probe(
             byte[] iccData,
             UIntPtr iccLen,
             int backend,
             out NativeProfileInfo outInfo);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_icc_transform_rgba(
+        internal static extern int colorocket_icc_transform_rgba(
             byte[]? srcIcc,
             UIntPtr srcIccLen,
             byte[] dstIcc,
@@ -273,7 +273,7 @@ namespace Prtmax.Colorful
             UIntPtr rgbaOutSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_icc_cmy_to_srgb_preview(
+        internal static extern int colorocket_icc_cmy_to_srgb_preview(
             byte[]? dstIcc,
             UIntPtr dstIccLen,
             byte[] c,
@@ -290,14 +290,14 @@ namespace Prtmax.Colorful
         // General Image & Geometry (8)
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_img_rgba_to_rgb_white(
+        internal static extern int colorocket_img_rgba_to_rgb_white(
             byte[] rgbaIn,
             UIntPtr pixelCount,
             byte[] rgbOut,
             UIntPtr rgbOutSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_img_rgb_to_cmyk_planes(
+        internal static extern int colorocket_img_rgb_to_cmyk_planes(
             byte[] rgbIn,
             uint width,
             uint height,
@@ -308,7 +308,7 @@ namespace Prtmax.Colorful
             UIntPtr planeSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_img_rgb_to_cmy_planes(
+        internal static extern int colorocket_img_rgb_to_cmy_planes(
             byte[] rgbIn,
             uint width,
             uint height,
@@ -318,7 +318,7 @@ namespace Prtmax.Colorful
             UIntPtr planeSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_img_rgb_to_mono_darkness(
+        internal static extern int colorocket_img_rgb_to_mono_darkness(
             byte[] rgbIn,
             uint width,
             uint height,
@@ -326,7 +326,7 @@ namespace Prtmax.Colorful
             UIntPtr outSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_img_vertical_line_beautify(
+        internal static extern int colorocket_img_vertical_line_beautify(
             byte[] rgbaIn,
             uint width,
             uint height,
@@ -334,18 +334,18 @@ namespace Prtmax.Colorful
             UIntPtr rgbaOutSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_img_canvas_geometry(
+        internal static extern int colorocket_img_canvas_geometry(
             ref NativeCanvasGeometryRequest req,
             out NativeCanvasGeometry outGeom);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_img_exif_orientation(
+        internal static extern int colorocket_img_exif_orientation(
             byte[] data,
             UIntPtr size,
             out int orientation);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_img_apply_orientation(
+        internal static extern int colorocket_img_apply_orientation(
             byte[] rgb,
             int w,
             int h,
@@ -358,7 +358,7 @@ namespace Prtmax.Colorful
         // Halftoning & Bit Packing (4)
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_halftone_dither(
+        internal static extern int colorocket_halftone_dither(
             int algo,
             byte[] bufIn,
             uint width,
@@ -369,7 +369,7 @@ namespace Prtmax.Colorful
             UIntPtr bufOutSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_halftone_dither_strip(
+        internal static extern int colorocket_halftone_dither_strip(
             int algo,
             byte[] bufIn,
             uint width,
@@ -384,7 +384,7 @@ namespace Prtmax.Colorful
             UIntPtr bufOutSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_halftone_pack_bits_msb(
+        internal static extern int colorocket_halftone_pack_bits_msb(
             byte[] channelIn,
             uint width,
             uint rows,
@@ -392,7 +392,7 @@ namespace Prtmax.Colorful
             out NativePackedBitPlane outPlane);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_halftone_unpack_bits_msb(
+        internal static extern int colorocket_halftone_unpack_bits_msb(
             ref NativePackedBitPlane plane,
             uint width,
             byte[] outChannel,
@@ -401,7 +401,7 @@ namespace Prtmax.Colorful
         // Print Compression Codecs (4)
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_codec_t82_encode_band(
+        internal static extern int colorocket_codec_t82_encode_band(
             byte[] packedBits,
             UIntPtr packedLen,
             uint alignedWidth,
@@ -410,7 +410,7 @@ namespace Prtmax.Colorful
             out NativeBuffer outBuf);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_codec_t82_decode_band(
+        internal static extern int colorocket_codec_t82_decode_band(
             byte[] jbigPayload,
             UIntPtr jbigLen,
             uint alignedWidth,
@@ -420,13 +420,13 @@ namespace Prtmax.Colorful
             UIntPtr outSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_codec_lzo1x_compress(
+        internal static extern int colorocket_codec_lzo1x_compress(
             byte[] input,
             UIntPtr inputLen,
             out NativeBuffer outBuf);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_codec_lzo1x_decompress(
+        internal static extern int colorocket_codec_lzo1x_decompress(
             byte[] input,
             UIntPtr inputLen,
             UIntPtr expectedLen,
@@ -436,7 +436,7 @@ namespace Prtmax.Colorful
         // Sublimation Planes (5)
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_sublim_encode_ymc(
+        internal static extern int colorocket_sublim_encode_ymc(
             byte[] rgba,
             uint width,
             uint height,
@@ -446,26 +446,26 @@ namespace Prtmax.Colorful
             UIntPtr planeSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_sublim_encode_k_plane(
+        internal static extern int colorocket_sublim_encode_k_plane(
             byte[] gray,
             uint width,
             uint height,
             out NativeBuffer outBuf);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_sublim_encode_o_plane(
+        internal static extern int colorocket_sublim_encode_o_plane(
             ref NativeRibbonPlaneSpec spec,
             out NativeBuffer outBuf);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_sublim_encode_s_plane(
+        internal static extern int colorocket_sublim_encode_s_plane(
             byte[] gray,
             UIntPtr grayLen,
             ref NativeRibbonPlaneSpec spec,
             out NativeBuffer outBuf);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_sublim_encode_w_plane(
+        internal static extern int colorocket_sublim_encode_w_plane(
             byte[] gray,
             UIntPtr grayLen,
             ref NativeRibbonPlaneSpec spec,
@@ -474,16 +474,16 @@ namespace Prtmax.Colorful
         // Proprietary Thermal rgb2cmy (13)
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern void colorful_thermal_options_init(ref NativeThermalOptions opt);
+        internal static extern void colorocket_thermal_options_init(ref NativeThermalOptions opt);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern void colorful_thermal_options_init_ex(ref NativeThermalOptions opt, UIntPtr structSize);
+        internal static extern void colorocket_thermal_options_init_ex(ref NativeThermalOptions opt, UIntPtr structSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern IntPtr colorful_thermal_create(ref NativeThermalOptions opt);
+        internal static extern IntPtr colorocket_thermal_create(ref NativeThermalOptions opt);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_thermal_create_ex(
+        internal static extern int colorocket_thermal_create_ex(
             ref NativeThermalOptions opt,
             IntPtr srcIcc,
             UIntPtr srcIccSize,
@@ -492,7 +492,7 @@ namespace Prtmax.Colorful
             out IntPtr engine);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_thermal_create_with_backend(
+        internal static extern int colorocket_thermal_create_with_backend(
             ref NativeThermalOptions opt,
             IntPtr srcIcc,
             UIntPtr srcIccSize,
@@ -502,16 +502,16 @@ namespace Prtmax.Colorful
             out IntPtr engine);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern void colorful_thermal_destroy(IntPtr engine);
+        internal static extern void colorocket_thermal_destroy(IntPtr engine);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern IntPtr colorful_thermal_describe(IntPtr engine);
+        internal static extern IntPtr colorocket_thermal_describe(IntPtr engine);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern IntPtr colorful_thermal_notes(IntPtr engine);
+        internal static extern IntPtr colorocket_thermal_notes(IntPtr engine);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_thermal_out_size(
+        internal static extern int colorocket_thermal_out_size(
             IntPtr engine,
             int inW,
             int inH,
@@ -519,7 +519,7 @@ namespace Prtmax.Colorful
             out int outH);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_thermal_run(
+        internal static extern int colorocket_thermal_run(
             IntPtr engine,
             byte[] rgb,
             int w,
@@ -530,7 +530,7 @@ namespace Prtmax.Colorful
             out int outH);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_thermal_run_ex(
+        internal static extern int colorocket_thermal_run_ex(
             IntPtr engine,
             byte[] pixels,
             int w,
@@ -543,7 +543,7 @@ namespace Prtmax.Colorful
             out int outH);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_thermal_preview(
+        internal static extern int colorocket_thermal_preview(
             IntPtr engine,
             byte[] planes,
             int w,
@@ -554,7 +554,7 @@ namespace Prtmax.Colorful
             UIntPtr methodBufSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
-        internal static extern int colorful_thermal_convert(
+        internal static extern int colorocket_thermal_convert(
             ref NativeThermalOptions opt,
             byte[] rgb,
             int w,
@@ -622,7 +622,7 @@ namespace Prtmax.Colorful
             }
             finally
             {
-                colorful_buffer_free(ref buf);
+                colorocket_buffer_free(ref buf);
             }
         }
 
@@ -630,7 +630,7 @@ namespace Prtmax.Colorful
         {
             if (rc != Ok)
             {
-                throw new ColorfulException(rc, PtrToUtf8(colorful_last_error()));
+                throw new ColorocketException(rc, PtrToUtf8(colorocket_last_error()));
             }
         }
     }
@@ -885,7 +885,7 @@ namespace Prtmax.Colorful
         internal unsafe NativeThermalOptions ToNative(out IntPtr srcPtr, out IntPtr dstPtr, out IntPtr lutPtr)
         {
             var raw = default(NativeThermalOptions);
-            NativeMethods.colorful_thermal_options_init_ex(ref raw, (UIntPtr)sizeof(NativeThermalOptions));
+            NativeMethods.colorocket_thermal_options_init_ex(ref raw, (UIntPtr)sizeof(NativeThermalOptions));
             srcPtr = IntPtr.Zero;
             dstPtr = IntPtr.Zero;
             lutPtr = IntPtr.Zero;
@@ -955,25 +955,25 @@ namespace Prtmax.Colorful
 
     // MARK: - Registry & Loader Configuration
 
-    public sealed class ColorfulConfig
+    public sealed class ColorocketConfig
     {
-        public string Version { get; set; } = ColorfulRegistry.DefaultVersion;
-        public string Variant { get; set; } = ColorfulRegistry.DefaultVariant;
+        public string Version { get; set; } = ColorocketRegistry.DefaultVersion;
+        public string Variant { get; set; } = ColorocketRegistry.DefaultVariant;
         public string? Registry { get; set; }
         public string? LibraryPath { get; set; }
     }
 
-    public static class ColorfulRegistry
+    public static class ColorocketRegistry
     {
-        public const string DefaultRegistry = "https://github.com/prtmax/colorful/releases/download";
-        public const string DefaultNativeVersion = "2.0.0";
+        public const string DefaultRegistry = "https://github.com/prtmax/colorocket/releases/download";
+        public const string DefaultNativeVersion = "2.0.1";
         public const string DefaultVersion = DefaultNativeVersion;
         public const string DefaultVariant = "moxcms";
 
         public static string Resolve(string? registry = null)
         {
             var baseUrl = string.IsNullOrWhiteSpace(registry)
-                ? Environment.GetEnvironmentVariable("COLORFUL_REGISTRY")
+                ? Environment.GetEnvironmentVariable("COLOROCKET_REGISTRY")
                 : registry;
             if (string.IsNullOrWhiteSpace(baseUrl))
                 baseUrl = DefaultRegistry;
@@ -983,18 +983,18 @@ namespace Prtmax.Colorful
         public static string ResolveVariant(string? variant = null)
         {
             var v = string.IsNullOrWhiteSpace(variant)
-                ? Environment.GetEnvironmentVariable("COLORFUL_VARIANT")
+                ? Environment.GetEnvironmentVariable("COLOROCKET_VARIANT")
                 : variant;
             v = string.IsNullOrWhiteSpace(v) ? DefaultVariant : v!.Trim().ToLowerInvariant();
             if (v != "moxcms" && v != "lcms2" && v != "dual")
-                throw new ArgumentException($"Unsupported COLORFUL_VARIANT '{v}'. Expected moxcms, lcms2, or dual.", nameof(variant));
+                throw new ArgumentException($"Unsupported COLOROCKET_VARIANT '{v}'. Expected moxcms, lcms2, or dual.", nameof(variant));
             return v;
         }
 
         public static string ResolveVersion(string? version = null)
         {
             var v = string.IsNullOrWhiteSpace(version)
-                ? Environment.GetEnvironmentVariable("COLORFUL_NATIVE_VERSION")
+                ? Environment.GetEnvironmentVariable("COLOROCKET_NATIVE_VERSION")
                 : version;
             v = string.IsNullOrWhiteSpace(v) ? DefaultNativeVersion : v!.Trim();
             return v.StartsWith("v", StringComparison.OrdinalIgnoreCase) ? v.Substring(1) : v;
@@ -1010,19 +1010,19 @@ namespace Prtmax.Colorful
             var ver = ResolveVersion(version);
             var resolvedVariant = ResolveVariant(variant);
             var ext = platform.Equals("windows", StringComparison.OrdinalIgnoreCase) ? "zip" : "tar.gz";
-            return $"{Resolve(registry)}/v{ver}/colorful-v{ver}-{platform}-{arch}-{resolvedVariant}.{ext}";
+            return $"{Resolve(registry)}/v{ver}/colorocket-v{ver}-{platform}-{arch}-{resolvedVariant}.{ext}";
         }
     }
 
-    // MARK: - Unified Root Handle (`Colorful`)
+    // MARK: - Unified Root Handle (`Colorocket`)
 
-    public sealed class Colorful
+    public sealed class Colorocket
     {
         private static readonly object ResolverLock = new object();
         private static bool _resolverInstalled;
         private static string? _configuredLibraryPath;
 
-        public ColorfulConfig Config { get; }
+        public ColorocketConfig Config { get; }
         public ColorNamespace Color { get; } = new ColorNamespace();
         public ImageNamespace Image { get; } = new ImageNamespace();
         public HalftoneNamespace Halftone { get; } = new HalftoneNamespace();
@@ -1030,19 +1030,19 @@ namespace Prtmax.Colorful
         public SublimationNamespace Sublimation { get; } = new SublimationNamespace();
         public ThermalNamespace Thermal { get; } = new ThermalNamespace();
 
-        private Colorful(ColorfulConfig config)
+        private Colorocket(ColorocketConfig config)
         {
             Config = config;
         }
 
-        public static Colorful Open(ColorfulConfig? config = null)
+        public static Colorocket Open(ColorocketConfig? config = null)
         {
-            var cfg = config ?? new ColorfulConfig();
+            var cfg = config ?? new ColorocketConfig();
             ConfigureNativeResolver(cfg);
-            return new Colorful(cfg);
+            return new Colorocket(cfg);
         }
 
-        private static void ConfigureNativeResolver(ColorfulConfig cfg)
+        private static void ConfigureNativeResolver(ColorocketConfig cfg)
         {
 #if !NETSTANDARD2_0
             lock (ResolverLock)
@@ -1053,7 +1053,7 @@ namespace Prtmax.Colorful
                 }
                 if (!_resolverInstalled)
                 {
-                    NativeLibrary.SetDllImportResolver(typeof(Colorful).Assembly, ResolveNativeLibrary);
+                    NativeLibrary.SetDllImportResolver(typeof(Colorocket).Assembly, ResolveNativeLibrary);
                     _resolverInstalled = true;
                 }
             }
@@ -1067,7 +1067,7 @@ namespace Prtmax.Colorful
                 return IntPtr.Zero;
 
             var explicitPath = _configuredLibraryPath
-                ?? Environment.GetEnvironmentVariable("COLORFUL_LIB_PATH");
+                ?? Environment.GetEnvironmentVariable("COLOROCKET_LIB_PATH");
             if (!string.IsNullOrWhiteSpace(explicitPath) && File.Exists(explicitPath))
             {
                 if (NativeLibrary.TryLoad(explicitPath, out var explicitHandle))
@@ -1081,26 +1081,26 @@ namespace Prtmax.Colorful
         }
 #endif
 
-        public string Version => NativeMethods.PtrToUtf8(NativeMethods.colorful_version());
-        public string LastError => NativeMethods.PtrToUtf8(NativeMethods.colorful_last_error());
-        public int LastErrorCode => NativeMethods.colorful_last_error_code();
+        public string Version => NativeMethods.PtrToUtf8(NativeMethods.colorocket_version());
+        public string LastError => NativeMethods.PtrToUtf8(NativeMethods.colorocket_last_error());
+        public int LastErrorCode => NativeMethods.colorocket_last_error_code();
 
         public string ModuleDir()
         {
             var buf = new byte[4096];
-            int rc = NativeMethods.colorful_module_dir(buf, buf.Length);
+            int rc = NativeMethods.colorocket_module_dir(buf, buf.Length);
             NativeMethods.ThrowIfError(rc);
             return NativeMethods.NullTerminatedUtf8(buf);
         }
     }
 
-    // MARK: - 1. Color Namespace (`colorful_icc_*`)
+    // MARK: - 1. Color Namespace (`colorocket_icc_*`)
 
     public sealed class ColorNamespace
     {
         public unsafe ProfileInfo ProbeProfile(byte[] iccData, IccBackend backend = IccBackend.Default)
         {
-            int rc = NativeMethods.colorful_icc_probe(iccData, (UIntPtr)iccData.Length, (int)backend, out var raw);
+            int rc = NativeMethods.colorocket_icc_probe(iccData, (UIntPtr)iccData.Length, (int)backend, out var raw);
             NativeMethods.ThrowIfError(rc);
             return new ProfileInfo(
                 NativeMethods.FixedBytesToUtf8(raw.Colorspace, 16),
@@ -1121,7 +1121,7 @@ namespace Prtmax.Colorful
             IccBackend backend = IccBackend.Default)
         {
             var output = new byte[checked((int)width * (int)height * 4)];
-            int rc = NativeMethods.colorful_icc_transform_rgba(
+            int rc = NativeMethods.colorocket_icc_transform_rgba(
                 srcIcc,
                 (UIntPtr)(srcIcc?.Length ?? 0),
                 dstIcc,
@@ -1149,7 +1149,7 @@ namespace Prtmax.Colorful
         {
             var rgbOut = new byte[checked((int)width * (int)height * 3)];
             var methodBuf = new byte[64];
-            int rc = NativeMethods.colorful_icc_cmy_to_srgb_preview(
+            int rc = NativeMethods.colorocket_icc_cmy_to_srgb_preview(
                 dstIcc,
                 (UIntPtr)(dstIcc?.Length ?? 0),
                 c,
@@ -1167,14 +1167,14 @@ namespace Prtmax.Colorful
         }
     }
 
-    // MARK: - 2. Image Namespace (`colorful_img_*`)
+    // MARK: - 2. Image Namespace (`colorocket_img_*`)
 
     public sealed class ImageNamespace
     {
         public byte[] RgbaToRgbWhite(byte[] rgbaIn, int pixelCount)
         {
             var output = new byte[checked(pixelCount * 3)];
-            int rc = NativeMethods.colorful_img_rgba_to_rgb_white(
+            int rc = NativeMethods.colorocket_img_rgba_to_rgb_white(
                 rgbaIn,
                 (UIntPtr)pixelCount,
                 output,
@@ -1190,7 +1190,7 @@ namespace Prtmax.Colorful
             var m = new byte[planeSize];
             var y = new byte[planeSize];
             var k = new byte[planeSize];
-            int rc = NativeMethods.colorful_img_rgb_to_cmyk_planes(
+            int rc = NativeMethods.colorocket_img_rgb_to_cmyk_planes(
                 rgbIn, width, height, c, m, y, k, (UIntPtr)planeSize);
             NativeMethods.ThrowIfError(rc);
             return new CmykPlanes(c, m, y, k, (int)width, (int)height);
@@ -1202,7 +1202,7 @@ namespace Prtmax.Colorful
             var c = new byte[planeSize];
             var m = new byte[planeSize];
             var y = new byte[planeSize];
-            int rc = NativeMethods.colorful_img_rgb_to_cmy_planes(
+            int rc = NativeMethods.colorocket_img_rgb_to_cmy_planes(
                 rgbIn, width, height, c, m, y, (UIntPtr)planeSize);
             NativeMethods.ThrowIfError(rc);
             return new CmyPlanes(c, m, y, (int)width, (int)height);
@@ -1211,7 +1211,7 @@ namespace Prtmax.Colorful
         public byte[] RgbToMonoDarkness(byte[] rgbIn, uint width, uint height)
         {
             var output = new byte[checked((int)width * (int)height)];
-            int rc = NativeMethods.colorful_img_rgb_to_mono_darkness(
+            int rc = NativeMethods.colorocket_img_rgb_to_mono_darkness(
                 rgbIn, width, height, output, (UIntPtr)output.Length);
             NativeMethods.ThrowIfError(rc);
             return output;
@@ -1220,7 +1220,7 @@ namespace Prtmax.Colorful
         public byte[] VerticalLineBeautify(byte[] rgbaIn, uint width, uint height)
         {
             var output = new byte[checked((int)width * (int)height * 4)];
-            int rc = NativeMethods.colorful_img_vertical_line_beautify(
+            int rc = NativeMethods.colorocket_img_vertical_line_beautify(
                 rgbaIn, width, height, output, (UIntPtr)output.Length);
             NativeMethods.ThrowIfError(rc);
             return output;
@@ -1240,7 +1240,7 @@ namespace Prtmax.Colorful
                 SrcHeight = request.SrcHeight,
                 RoundPageDims = request.RoundPageDims ? 1 : 0,
             };
-            int rc = NativeMethods.colorful_img_canvas_geometry(ref rawReq, out var raw);
+            int rc = NativeMethods.colorocket_img_canvas_geometry(ref rawReq, out var raw);
             NativeMethods.ThrowIfError(rc);
 
             int count = (int)Math.Min(raw.SlotCount, (uint)NativeMethods.MaxNupSlots);
@@ -1275,7 +1275,7 @@ namespace Prtmax.Colorful
 
         public int ExifOrientation(byte[] data)
         {
-            int rc = NativeMethods.colorful_img_exif_orientation(data, (UIntPtr)data.Length, out int orientation);
+            int rc = NativeMethods.colorocket_img_exif_orientation(data, (UIntPtr)data.Length, out int orientation);
             NativeMethods.ThrowIfError(rc);
             return orientation;
         }
@@ -1283,14 +1283,14 @@ namespace Prtmax.Colorful
         public (byte[] Rgb, int Width, int Height) ApplyOrientation(byte[] rgb, int width, int height, int orientation)
         {
             var output = new byte[checked(width * height * 3)];
-            int rc = NativeMethods.colorful_img_apply_orientation(
+            int rc = NativeMethods.colorocket_img_apply_orientation(
                 rgb, width, height, orientation, output, (UIntPtr)output.Length, out int ow, out int oh);
             NativeMethods.ThrowIfError(rc);
             return (output, ow, oh);
         }
     }
 
-    // MARK: - 3. Halftone Namespace (`colorful_halftone_*`)
+    // MARK: - 3. Halftone Namespace (`colorocket_halftone_*`)
 
     public sealed class HalftoneNamespace
     {
@@ -1303,7 +1303,7 @@ namespace Prtmax.Colorful
             byte threshold = 128)
         {
             var output = new byte[checked((int)width * (int)height * channels)];
-            int rc = NativeMethods.colorful_halftone_dither(
+            int rc = NativeMethods.colorocket_halftone_dither(
                 (int)algo, bufIn, width, height, channels, threshold, output, (UIntPtr)output.Length);
             NativeMethods.ThrowIfError(rc);
             return output;
@@ -1322,7 +1322,7 @@ namespace Prtmax.Colorful
         {
             int totalRows = checked((int)rows + (hasNextRow ? 1 : 0));
             var output = new byte[checked(totalRows * (int)width * channels)];
-            int rc = NativeMethods.colorful_halftone_dither_strip(
+            int rc = NativeMethods.colorocket_halftone_dither_strip(
                 (int)algo,
                 bufIn,
                 width,
@@ -1341,10 +1341,10 @@ namespace Prtmax.Colorful
 
         public PackedBitPlane PackBitsMsb(byte[] channelIn, uint width, uint rows, byte threshold = 128)
         {
-            int rc = NativeMethods.colorful_halftone_pack_bits_msb(channelIn, width, rows, threshold, out var raw);
+            int rc = NativeMethods.colorocket_halftone_pack_bits_msb(channelIn, width, rows, threshold, out var raw);
             if (rc != NativeMethods.Ok)
             {
-                NativeMethods.colorful_buffer_free(ref raw.PackedBits);
+                NativeMethods.colorocket_buffer_free(ref raw.PackedBits);
                 NativeMethods.ThrowIfError(rc);
             }
             var packed = NativeMethods.CopyAndFreeBuffer(ref raw.PackedBits);
@@ -1369,7 +1369,7 @@ namespace Prtmax.Colorful
                     Rows = plane.Rows,
                     DotCount = plane.DotCount,
                 };
-                int rc = NativeMethods.colorful_halftone_unpack_bits_msb(ref raw, width, output, (UIntPtr)output.Length);
+                int rc = NativeMethods.colorocket_halftone_unpack_bits_msb(ref raw, width, output, (UIntPtr)output.Length);
                 NativeMethods.ThrowIfError(rc);
                 return output;
             }
@@ -1380,7 +1380,7 @@ namespace Prtmax.Colorful
         }
     }
 
-    // MARK: - 4. Codec Namespace (`colorful_codec_*`)
+    // MARK: - 4. Codec Namespace (`colorocket_codec_*`)
 
     public sealed class CodecNamespace
     {
@@ -1390,11 +1390,11 @@ namespace Prtmax.Colorful
             uint rows,
             T82Options options = T82Options.Default)
         {
-            int rc = NativeMethods.colorful_codec_t82_encode_band(
+            int rc = NativeMethods.colorocket_codec_t82_encode_band(
                 packedBits, (UIntPtr)packedBits.Length, alignedWidth, rows, (uint)options, out var outBuf);
             if (rc != NativeMethods.Ok)
             {
-                NativeMethods.colorful_buffer_free(ref outBuf);
+                NativeMethods.colorocket_buffer_free(ref outBuf);
                 NativeMethods.ThrowIfError(rc);
             }
             return NativeMethods.CopyAndFreeBuffer(ref outBuf);
@@ -1407,7 +1407,7 @@ namespace Prtmax.Colorful
             T82Options options = T82Options.Default)
         {
             var output = new byte[checked((int)(alignedWidth / 8) * (int)rows)];
-            int rc = NativeMethods.colorful_codec_t82_decode_band(
+            int rc = NativeMethods.colorocket_codec_t82_decode_band(
                 jbigPayload,
                 (UIntPtr)jbigPayload.Length,
                 alignedWidth,
@@ -1421,10 +1421,10 @@ namespace Prtmax.Colorful
 
         public byte[] Lzo1xCompress(byte[] input)
         {
-            int rc = NativeMethods.colorful_codec_lzo1x_compress(input, (UIntPtr)input.Length, out var outBuf);
+            int rc = NativeMethods.colorocket_codec_lzo1x_compress(input, (UIntPtr)input.Length, out var outBuf);
             if (rc != NativeMethods.Ok)
             {
-                NativeMethods.colorful_buffer_free(ref outBuf);
+                NativeMethods.colorocket_buffer_free(ref outBuf);
                 NativeMethods.ThrowIfError(rc);
             }
             return NativeMethods.CopyAndFreeBuffer(ref outBuf);
@@ -1433,14 +1433,14 @@ namespace Prtmax.Colorful
         public byte[] Lzo1xDecompress(byte[] input, int expectedLen)
         {
             var output = new byte[expectedLen];
-            int rc = NativeMethods.colorful_codec_lzo1x_decompress(
+            int rc = NativeMethods.colorocket_codec_lzo1x_decompress(
                 input, (UIntPtr)input.Length, (UIntPtr)expectedLen, output, (UIntPtr)output.Length);
             NativeMethods.ThrowIfError(rc);
             return output;
         }
     }
 
-    // MARK: - 5. Sublimation Namespace (`colorful_sublim_*`)
+    // MARK: - 5. Sublimation Namespace (`colorocket_sublim_*`)
 
     public sealed class SublimationNamespace
     {
@@ -1450,7 +1450,7 @@ namespace Prtmax.Colorful
             var y = new byte[planeSize];
             var m = new byte[planeSize];
             var c = new byte[planeSize];
-            int rc = NativeMethods.colorful_sublim_encode_ymc(
+            int rc = NativeMethods.colorocket_sublim_encode_ymc(
                 rgba, width, height, y, m, c, (UIntPtr)planeSize);
             NativeMethods.ThrowIfError(rc);
             return new YmcPlanes(y, m, c, (int)width, (int)height);
@@ -1458,10 +1458,10 @@ namespace Prtmax.Colorful
 
         public byte[] EncodeKPlane(byte[] gray, uint width, uint height)
         {
-            int rc = NativeMethods.colorful_sublim_encode_k_plane(gray, width, height, out var outBuf);
+            int rc = NativeMethods.colorocket_sublim_encode_k_plane(gray, width, height, out var outBuf);
             if (rc != NativeMethods.Ok)
             {
-                NativeMethods.colorful_buffer_free(ref outBuf);
+                NativeMethods.colorocket_buffer_free(ref outBuf);
                 NativeMethods.ThrowIfError(rc);
             }
             return NativeMethods.CopyAndFreeBuffer(ref outBuf);
@@ -1470,10 +1470,10 @@ namespace Prtmax.Colorful
         public byte[] EncodeOPlane(RibbonPlaneSpec spec)
         {
             var rawSpec = spec.ToNative();
-            int rc = NativeMethods.colorful_sublim_encode_o_plane(ref rawSpec, out var outBuf);
+            int rc = NativeMethods.colorocket_sublim_encode_o_plane(ref rawSpec, out var outBuf);
             if (rc != NativeMethods.Ok)
             {
-                NativeMethods.colorful_buffer_free(ref outBuf);
+                NativeMethods.colorocket_buffer_free(ref outBuf);
                 NativeMethods.ThrowIfError(rc);
             }
             return NativeMethods.CopyAndFreeBuffer(ref outBuf);
@@ -1482,11 +1482,11 @@ namespace Prtmax.Colorful
         public byte[] EncodeSPlane(byte[] gray, RibbonPlaneSpec spec)
         {
             var rawSpec = spec.ToNative();
-            int rc = NativeMethods.colorful_sublim_encode_s_plane(
+            int rc = NativeMethods.colorocket_sublim_encode_s_plane(
                 gray, (UIntPtr)gray.Length, ref rawSpec, out var outBuf);
             if (rc != NativeMethods.Ok)
             {
-                NativeMethods.colorful_buffer_free(ref outBuf);
+                NativeMethods.colorocket_buffer_free(ref outBuf);
                 NativeMethods.ThrowIfError(rc);
             }
             return NativeMethods.CopyAndFreeBuffer(ref outBuf);
@@ -1495,28 +1495,28 @@ namespace Prtmax.Colorful
         public byte[] EncodeWPlane(byte[] gray, RibbonPlaneSpec spec)
         {
             var rawSpec = spec.ToNative();
-            int rc = NativeMethods.colorful_sublim_encode_w_plane(
+            int rc = NativeMethods.colorocket_sublim_encode_w_plane(
                 gray, (UIntPtr)gray.Length, ref rawSpec, out var outBuf);
             if (rc != NativeMethods.Ok)
             {
-                NativeMethods.colorful_buffer_free(ref outBuf);
+                NativeMethods.colorocket_buffer_free(ref outBuf);
                 NativeMethods.ThrowIfError(rc);
             }
             return NativeMethods.CopyAndFreeBuffer(ref outBuf);
         }
     }
 
-    // MARK: - 6. Thermal Namespace (`colorful_thermal_*`)
+    // MARK: - 6. Thermal Namespace (`colorocket_thermal_*`)
 
     public sealed class ThermalNamespace
     {
-        public ColorfulThermalEngine CreateEngine(
+        public ColorocketThermalEngine CreateEngine(
             ThermalOptions? options = null,
             byte[]? srcIcc = null,
             byte[]? dstIcc = null,
             IccBackend backend = IccBackend.Default)
         {
-            return new ColorfulThermalEngine(options, srcIcc, dstIcc, backend);
+            return new ColorocketThermalEngine(options, srcIcc, dstIcc, backend);
         }
 
         public ThermalOutput Convert(ThermalOptions? options, byte[] rgb, int width, int height)
@@ -1529,7 +1529,7 @@ namespace Prtmax.Colorful
                 int guessH = raw.FitEnabled != 0 ? raw.FrameHeight : height;
                 int cap = Math.Max(checked(guessW * guessH), checked(width * height)) * 3;
                 var output = new byte[cap];
-                int rc = NativeMethods.colorful_thermal_convert(
+                int rc = NativeMethods.colorocket_thermal_convert(
                     ref raw, rgb, width, height, output, (UIntPtr)output.Length, out int aw, out int ah);
                 NativeMethods.ThrowIfError(rc);
                 int exact = checked(aw * ah * 3);
@@ -1548,11 +1548,11 @@ namespace Prtmax.Colorful
         }
     }
 
-    public sealed class ColorfulThermalEngine : IDisposable
+    public sealed class ColorocketThermalEngine : IDisposable
     {
         private IntPtr _handle;
 
-        public ColorfulThermalEngine(
+        public ColorocketThermalEngine(
             ThermalOptions? options = null,
             byte[]? srcIcc = null,
             byte[]? dstIcc = null,
@@ -1580,12 +1580,12 @@ namespace Prtmax.Colorful
                 int rc;
                 if (backend == IccBackend.Default && srcPtr == IntPtr.Zero && dstPtr == IntPtr.Zero)
                 {
-                    _handle = NativeMethods.colorful_thermal_create(ref raw);
-                    rc = _handle != IntPtr.Zero ? NativeMethods.Ok : NativeMethods.colorful_last_error_code();
+                    _handle = NativeMethods.colorocket_thermal_create(ref raw);
+                    rc = _handle != IntPtr.Zero ? NativeMethods.Ok : NativeMethods.colorocket_last_error_code();
                 }
                 else if (backend == IccBackend.Default)
                 {
-                    rc = NativeMethods.colorful_thermal_create_ex(
+                    rc = NativeMethods.colorocket_thermal_create_ex(
                         ref raw,
                         srcPtr,
                         (UIntPtr)(srcIcc?.Length ?? 0),
@@ -1595,7 +1595,7 @@ namespace Prtmax.Colorful
                 }
                 else
                 {
-                    rc = NativeMethods.colorful_thermal_create_with_backend(
+                    rc = NativeMethods.colorocket_thermal_create_with_backend(
                         ref raw,
                         srcPtr,
                         (UIntPtr)(srcIcc?.Length ?? 0),
@@ -1618,16 +1618,16 @@ namespace Prtmax.Colorful
 
         public string Describe => _handle == IntPtr.Zero
             ? string.Empty
-            : NativeMethods.PtrToUtf8(NativeMethods.colorful_thermal_describe(_handle));
+            : NativeMethods.PtrToUtf8(NativeMethods.colorocket_thermal_describe(_handle));
 
         public string Notes => _handle == IntPtr.Zero
             ? string.Empty
-            : NativeMethods.PtrToUtf8(NativeMethods.colorful_thermal_notes(_handle));
+            : NativeMethods.PtrToUtf8(NativeMethods.colorocket_thermal_notes(_handle));
 
         public (int Width, int Height) OutSize(int inWidth, int inHeight)
         {
             EnsureOpen();
-            int rc = NativeMethods.colorful_thermal_out_size(_handle, inWidth, inHeight, out int w, out int h);
+            int rc = NativeMethods.colorocket_thermal_out_size(_handle, inWidth, inHeight, out int w, out int h);
             NativeMethods.ThrowIfError(rc);
             return (w, h);
         }
@@ -1637,7 +1637,7 @@ namespace Prtmax.Colorful
             EnsureOpen();
             var (ow, oh) = OutSize(width, height);
             var output = new byte[checked(ow * oh * 3)];
-            int rc = NativeMethods.colorful_thermal_run(
+            int rc = NativeMethods.colorocket_thermal_run(
                 _handle, rgb, width, height, output, (UIntPtr)output.Length, out int aw, out int ah);
             NativeMethods.ThrowIfError(rc);
             return new ThermalOutput(output, aw, ah, Notes);
@@ -1653,7 +1653,7 @@ namespace Prtmax.Colorful
             EnsureOpen();
             var (ow, oh) = OutSize(width, height);
             var output = new byte[checked(ow * oh * 3)];
-            int rc = NativeMethods.colorful_thermal_run_ex(
+            int rc = NativeMethods.colorocket_thermal_run_ex(
                 _handle, pixels, width, height, (UIntPtr)stride, (int)format,
                 output, (UIntPtr)output.Length, out int aw, out int ah);
             NativeMethods.ThrowIfError(rc);
@@ -1668,7 +1668,7 @@ namespace Prtmax.Colorful
             EnsureOpen();
             var rgbOut = new byte[checked(width * height * 3)];
             var methodBuf = new byte[64];
-            int rc = NativeMethods.colorful_thermal_preview(
+            int rc = NativeMethods.colorocket_thermal_preview(
                 _handle,
                 planes,
                 width,
@@ -1684,26 +1684,49 @@ namespace Prtmax.Colorful
         private void EnsureOpen()
         {
             if (_handle == IntPtr.Zero)
-                throw new ObjectDisposedException(nameof(ColorfulThermalEngine));
+                throw new ObjectDisposedException(nameof(ColorocketThermalEngine));
         }
 
         public void Dispose()
         {
             if (_handle != IntPtr.Zero)
             {
-                NativeMethods.colorful_thermal_destroy(_handle);
+                NativeMethods.colorocket_thermal_destroy(_handle);
                 _handle = IntPtr.Zero;
             }
             GC.SuppressFinalize(this);
         }
 
-        ~ColorfulThermalEngine()
+        ~ColorocketThermalEngine()
         {
             if (_handle != IntPtr.Zero)
             {
-                NativeMethods.colorful_thermal_destroy(_handle);
+                NativeMethods.colorocket_thermal_destroy(_handle);
                 _handle = IntPtr.Zero;
             }
         }
+    }
+
+    // MARK: - Blazor WebAssembly (JSImport) Bridge Interface
+
+    /// <summary>
+    /// Optional bridge interface for Blazor WebAssembly (<c>browser-wasm</c>) hosts.
+    /// In browser environments where native P/Invoke (<c>libcolorocket</c>) is unavailable,
+    /// load <c>colorocket_wasm.wasm</c> via JS interop (<c>[JSImport]</c> on .NET 7+ /
+    /// <c>IJSInProcessRuntime</c>) and bind calls to the exported wasm-bindgen functions
+    /// (<c>version</c>, <c>iccTransformRgba</c>, <c>rgbToCmykPlanes</c>, <c>dither</c>,
+    /// <c>t82EncodeBand</c>, <c>lzo1xCompress</c>, <c>sublimationEncodeYmc</c>,
+    /// <c>thermalConvertRgba</c>, etc.).
+    /// </summary>
+    public interface IColorocketWasmBridge
+    {
+        string Version();
+        byte[] RgbaToRgbWhite(byte[] rgbaIn, int pixelCount);
+        byte[] RgbToMonoDarkness(byte[] rgbIn, uint width, uint height);
+        byte[] Dither(DitherAlgorithm algo, byte[] bufIn, uint width, uint height, byte channels, byte threshold = 128);
+        byte[] Lzo1xCompress(byte[] input);
+        byte[] Lzo1xDecompress(byte[] input, int expectedLen);
+        string ComputeCanvasGeometryJson(string requestJson);
+        byte[] ThermalConvertRgba(byte[] pixels, uint width, uint height, int stride, PixelFormat format, byte[] dstIcc, string optionsJson);
     }
 }

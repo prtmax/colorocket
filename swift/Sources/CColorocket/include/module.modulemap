@@ -1,4 +1,4 @@
-module CColorful {
+module CColorocket {
     header "bridge.h"
     export *
 }

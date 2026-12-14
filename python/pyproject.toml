@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "colorful-sdk"
-version = "2.0.0"
-description = "Python ctypes SDK for the colorful v2.0 unified print compute & thermal color library"
+name = "colorocket"
+version = "2.0.1"
+description = "Python ctypes SDK for the colorocket v2.0 unified print compute & thermal color library"
 readme = "../README.md"
 license = { text = "MIT" }
 requires-python = ">=3.9"
@@ -20,9 +20,9 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/prtmax/colorful"
-Repository = "https://github.com/prtmax/colorful"
+Homepage = "https://github.com/prtmax/colorocket"
+Repository = "https://github.com/prtmax/colorocket"
 
 [tool.setuptools.packages.find]
 where = ["."]
-include = ["colorful*"]
+include = ["colorocket*"]

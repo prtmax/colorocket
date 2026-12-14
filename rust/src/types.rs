@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-/// Runtime ICC backend selector (`COLORFUL_BACKEND_*`).
+/// Runtime ICC backend selector (`COLOROCKET_BACKEND_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum IccBackend {
@@ -10,7 +10,7 @@ pub enum IccBackend {
     Lcms2 = 2,
 }
 
-/// ICC rendering intents (`COLORFUL_INTENT_*`).
+/// ICC rendering intents (`COLOROCKET_INTENT_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum IccIntent {
@@ -21,7 +21,7 @@ pub enum IccIntent {
     AbsoluteColorimetric = 3,
 }
 
-/// Input pixel layout (`COLORFUL_PIXEL_*`).
+/// Input pixel layout (`COLOROCKET_PIXEL_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum PixelFormat {
@@ -41,7 +41,7 @@ impl PixelFormat {
     }
 }
 
-/// K-channel handling for CMYK destination profiles (`COLORFUL_BLACK_*`).
+/// K-channel handling for CMYK destination profiles (`COLOROCKET_BLACK_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum BlackMode {
@@ -50,7 +50,7 @@ pub enum BlackMode {
     Drop = 1,
 }
 
-/// Geometry scaling basis axis (`COLORFUL_FIT_BASIS_*`).
+/// Geometry scaling basis axis (`COLOROCKET_FIT_BASIS_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum FitBasis {
@@ -59,7 +59,7 @@ pub enum FitBasis {
     Width = 1,
 }
 
-/// Thermal history subtraction mode (`COLORFUL_THERMAL_*`).
+/// Thermal history subtraction mode (`COLOROCKET_THERMAL_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum ThermalMode {
@@ -68,7 +68,7 @@ pub enum ThermalMode {
     Relative = 1,
 }
 
-/// Halftoning / dithering algorithm (`COLORFUL_DITHER_*`).
+/// Halftoning / dithering algorithm (`COLOROCKET_DITHER_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Default)]
 #[repr(i32)]
 pub enum DitherAlgorithm {
@@ -82,7 +82,7 @@ pub enum DitherAlgorithm {
     TextLineEnhance = 6,
 }
 
-/// ITU-T T.82 (JBIG-1) option bitflags (`COLORFUL_T82_*`).
+/// ITU-T T.82 (JBIG-1) option bitflags (`COLOROCKET_T82_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub struct T82Options(pub u32);
 
@@ -110,18 +110,18 @@ impl std::ops::BitOr for T82Options {
     }
 }
 
-/// Configuration for opening `Colorful`.
+/// Configuration for opening `Colorocket`.
 #[derive(Debug, Clone, Default)]
 pub struct Config {
-    /// Library release version (default: crate version `"2.0.0"`).
+    /// Library release version (default: crate version `"2.0.1"`).
     pub version: Option<String>,
     /// Prebuilt binary ICC variant: `"moxcms"` (default), `"lcms2"`, or `"dual"`.
     pub variant: Option<String>,
-    /// Base URL for release downloads (overrides `COLORFUL_REGISTRY` and default GitHub Releases).
+    /// Base URL for release downloads (overrides `COLOROCKET_REGISTRY` and default GitHub Releases).
     pub registry: Option<String>,
-    /// Local cache directory (overrides `COLORFUL_CACHE_DIR` and `~/.cache/colorful`).
+    /// Local cache directory (overrides `COLOROCKET_CACHE_DIR` and `~/.cache/colorocket`).
     pub cache_dir: Option<PathBuf>,
-    /// Direct path to an existing `libcolorful.so` / `libcolorful.dylib` / `colorful.dll`.
+    /// Direct path to an existing `libcolorocket.so` / `libcolorocket.dylib` / `colorocket.dll`.
     pub lib_path: Option<PathBuf>,
     /// Directory containing the platform shared library.
     pub lib_dir: Option<PathBuf>,

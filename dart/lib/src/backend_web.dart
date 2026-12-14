@@ -7,16 +7,16 @@ import 'backend.dart';
 import 'registry.dart';
 import 'types.dart';
 
-@JS('globalThis.colorfulWasm')
-external JSObject? get _globalColorfulWasm;
+@JS('globalThis.colorocketWasm')
+external JSObject? get _globalColorocketWasm;
 
 T _wrapWasm<T>(T Function() fn) {
   try {
     return fn();
-  } on ColorfulException {
+  } on ColorocketException {
     rethrow;
   } catch (e) {
-    throw ColorfulException(ColorfulErrorCode.run, e.toString());
+    throw ColorocketException(ColorocketErrorCode.run, e.toString());
   }
 }
 
@@ -25,12 +25,12 @@ Uint8List _callUint8List(JSObject wasm, String method, List<JSAny?> args) {
   return result.toDart;
 }
 
-class WebColorfulBackend implements ColorfulBackend {
-  WebColorfulBackend({required this.config, required JSObject wasm})
+class WebColorocketBackend implements ColorocketBackend {
+  WebColorocketBackend({required this.config, required JSObject wasm})
       : _wasm = wasm;
 
   @override
-  final ColorfulConfig config;
+  final ColorocketConfig config;
   final JSObject _wasm;
 
   @override
@@ -140,8 +140,8 @@ class WebColorfulBackend implements ColorfulBackend {
     IccBackend backend = IccBackend.defaultBackend,
   }) {
     if (iccData.length < 128) {
-      throw const ColorfulException(
-        ColorfulErrorCode.config,
+      throw const ColorocketException(
+        ColorocketErrorCode.config,
         'ICC profile header must be at least 128 bytes',
       );
     }
@@ -296,7 +296,7 @@ class WebColorfulBackend implements ColorfulBackend {
 
   @override
   int exifOrientationSync(Uint8List encodedBytes) =>
-      throw UnsupportedError('exifOrientation is not exported by colorful_wasm');
+      throw UnsupportedError('exifOrientation is not exported by colorocket_wasm');
 
   @override
   Future<int> exifOrientation(Uint8List encodedBytes) async =>
@@ -309,7 +309,7 @@ class WebColorfulBackend implements ColorfulBackend {
     int height,
     int orientation,
   ) =>
-      throw UnsupportedError('applyOrientation is not exported by colorful_wasm');
+      throw UnsupportedError('applyOrientation is not exported by colorocket_wasm');
 
   @override
   Future<OrientedImage> applyOrientation(
@@ -649,7 +649,7 @@ class WebColorfulBackend implements ColorfulBackend {
 
   // ---- thermal ----
   @override
-  ColorfulThermalEngineBackend createThermalEngine({
+  ColorocketThermalEngineBackend createThermalEngine({
     ThermalOptions? options,
     Uint8List? srcIcc,
     Uint8List? dstIcc,
@@ -663,7 +663,7 @@ class WebColorfulBackend implements ColorfulBackend {
   }
 }
 
-class WebThermalEngineBackend implements ColorfulThermalEngineBackend {
+class WebThermalEngineBackend implements ColorocketThermalEngineBackend {
   WebThermalEngineBackend({
     required JSObject wasm,
     required ThermalOptions? options,
@@ -685,7 +685,7 @@ class WebThermalEngineBackend implements ColorfulThermalEngineBackend {
 
   void _checkAlive() {
     if (_disposed) {
-      throw StateError('ColorfulThermalEngine has already been disposed');
+      throw StateError('ColorocketThermalEngine has already been disposed');
     }
   }
 
@@ -792,7 +792,7 @@ class WebThermalEngineBackend implements ColorfulThermalEngineBackend {
   @override
   String describe() {
     _checkAlive();
-    return 'ColorfulThermalEngine(wasm/moxcms, options=$_optionsJson)';
+    return 'ColorocketThermalEngine(wasm/moxcms, options=$_optionsJson)';
   }
 
   @override
@@ -807,7 +807,7 @@ class WebThermalEngineBackend implements ColorfulThermalEngineBackend {
   }
 }
 
-ColorfulBackend openBackend({
+ColorocketBackend openBackend({
   String? registry,
   String? variant,
   String? version,
@@ -815,31 +815,31 @@ ColorfulBackend openBackend({
   String? wasmUrl,
   Object? wasmModule,
 }) {
-  final resolvedRegistry = ColorfulRegistry.resolveRegistryUrl(
+  final resolvedRegistry = ColorocketRegistry.resolveRegistryUrl(
     registry: registry,
   );
-  final resolvedVersion = ColorfulRegistry.normalizeVersion(version);
-  final resolvedVariant = ColorfulRegistry.resolveVariant(
+  final resolvedVersion = ColorocketRegistry.normalizeVersion(version);
+  final resolvedVariant = ColorocketRegistry.resolveVariant(
     variant: variant ?? 'moxcms',
   );
   final resolvedWasmUrl = wasmUrl ??
-      ColorfulRegistry.wasmUrl(
+      ColorocketRegistry.wasmUrl(
         registry: resolvedRegistry,
         version: resolvedVersion,
       );
 
-  final module = (wasmModule as JSObject?) ?? _globalColorfulWasm;
+  final module = (wasmModule as JSObject?) ?? _globalColorocketWasm;
   if (module == null) {
-    throw ColorfulException(
-      ColorfulErrorCode.config,
-      'colorful_wasm.wasm is not initialized. Load $resolvedWasmUrl via '
-      'wasm-bindgen and expose it on globalThis.colorfulWasm or pass wasmModule '
-      'to Colorful.open().',
+    throw ColorocketException(
+      ColorocketErrorCode.config,
+      'colorocket_wasm.wasm is not initialized. Load $resolvedWasmUrl via '
+      'wasm-bindgen and expose it on globalThis.colorocketWasm or pass wasmModule '
+      'to Colorocket.open().',
     );
   }
 
-  return WebColorfulBackend(
-    config: ColorfulConfig(
+  return WebColorocketBackend(
+    config: ColorocketConfig(
       registry: resolvedRegistry,
       version: resolvedVersion,
       variant: resolvedVariant,

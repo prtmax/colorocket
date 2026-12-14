@@ -3,22 +3,22 @@ use std::net::TcpListener;
 use std::path::PathBuf;
 use std::thread;
 
-use colorful::{
-    CanvasGeometryRequest, CmyPlanes, Colorful, Config, DitherAlgorithm, Error, IccBackend,
+use colorocket::{
+    CanvasGeometryRequest, CmyPlanes, Colorocket, Config, DitherAlgorithm, Error, IccBackend,
     PixelFormat, Registry, RibbonPlaneSpec, StatusCode, T82Options,
 };
 use flate2::write::GzEncoder;
 use flate2::Compression;
 use sha2::{Digest, Sha256};
 
-fn open_sdk() -> Colorful {
-    Colorful::open(Config::default()).expect("failed to open libcolorful (set COLORFUL_LIB_PATH)")
+fn open_sdk() -> Colorocket {
+    Colorocket::open(Config::default()).expect("failed to open libcolorocket (set COLOROCKET_LIB_PATH)")
 }
 
 fn find_test_icc_profile() -> Option<(PathBuf, Vec<u8>)> {
     let candidates = [
-        std::env::var("COLORFUL_TEST_PROFILE").ok().map(PathBuf::from),
-        std::env::var("COLORFUL_TEST_ICC").ok().map(PathBuf::from),
+        std::env::var("COLOROCKET_TEST_PROFILE").ok().map(PathBuf::from),
+        std::env::var("COLOROCKET_TEST_ICC").ok().map(PathBuf::from),
     ];
     for path in candidates.into_iter().flatten() {
         if let Ok(bytes) = std::fs::read(&path) {
@@ -62,7 +62,7 @@ fn make_jpeg_with_exif_orientation(orientation: u16) -> Vec<u8> {
 #[test]
 fn test_core_metadata() {
     let sdk = open_sdk();
-    assert_eq!(sdk.version(), "2.0.0");
+    assert_eq!(sdk.version(), "2.0.1");
     let dir = sdk.module_dir().expect("module_dir should succeed");
     assert!(!dir.is_empty(), "module_dir should be non-empty");
     assert_eq!(sdk.last_error_code(), Some(StatusCode::Ok));
@@ -481,14 +481,14 @@ fn test_thermal_namespace() {
 #[test]
 fn test_mock_http_registry_download_and_sha256_verification() {
     let lib_path = PathBuf::from(
-        std::env::var("COLORFUL_LIB_PATH")
-            .expect("COLORFUL_LIB_PATH must be set for registry test"),
+        std::env::var("COLOROCKET_LIB_PATH")
+            .expect("COLOROCKET_LIB_PATH must be set for registry test"),
     );
-    let lib_bytes = std::fs::read(&lib_path).expect("failed to read libcolorful binary");
+    let lib_bytes = std::fs::read(&lib_path).expect("failed to read libcolorocket binary");
 
     let (_, _, _, lib_name) = Registry::platform_info();
     let artifact_name =
-        Registry::artifact_name("2.0.0", "moxcms").expect("artifact_name should succeed");
+        Registry::artifact_name("2.0.1", "moxcms").expect("artifact_name should succeed");
 
     // Package the real shared library into a `.tar.gz` archive in memory.
     let mut archive_bytes = Vec::new();
@@ -517,17 +517,17 @@ fn test_mock_http_registry_download_and_sha256_verification() {
     }
     let valid_sums = format!("{sha_hex}  {artifact_name}\n").into_bytes();
     let bad_artifact_name =
-        Registry::artifact_name("2.0.0-bad", "moxcms").expect("bad artifact_name should succeed");
+        Registry::artifact_name("2.0.1-bad", "moxcms").expect("bad artifact_name should succeed");
     let bad_sums = format!("{}  {bad_artifact_name}\n", "0".repeat(64)).into_bytes();
 
     // Start a mock HTTP server using std::net::TcpListener.
     let listener = TcpListener::bind("127.0.0.1:0").expect("bind mock registry");
     let addr = listener.local_addr().expect("local_addr");
 
-    let expected_archive_path = format!("/v2.0.0/{artifact_name}");
-    let expected_sums_path = "/v2.0.0/SHA256SUMS".to_owned();
-    let bad_archive_path = format!("/v2.0.0-bad/{bad_artifact_name}");
-    let bad_sums_path = "/v2.0.0-bad/SHA256SUMS".to_owned();
+    let expected_archive_path = format!("/v2.0.1/{artifact_name}");
+    let expected_sums_path = "/v2.0.1/SHA256SUMS".to_owned();
+    let bad_archive_path = format!("/v2.0.1-bad/{bad_artifact_name}");
+    let bad_sums_path = "/v2.0.1-bad/SHA256SUMS".to_owned();
 
     let server_archive = archive_bytes.clone();
     let server_handle = thread::spawn(move || {
@@ -567,31 +567,31 @@ fn test_mock_http_registry_download_and_sha256_verification() {
 
     let base_url = format!("http://{addr}");
     let temp_cache =
-        std::env::temp_dir().join(format!("colorful-rust-sdk-test-{}", std::process::id()));
+        std::env::temp_dir().join(format!("colorocket-rust-sdk-test-{}", std::process::id()));
     let _ = std::fs::remove_dir_all(&temp_cache);
 
     // 1. Valid download + SHA-256 verification + extraction + dynamic loading
     let cached_path =
-        Registry::ensure_library("2.0.0", "moxcms", Some(&base_url), Some(&temp_cache))
+        Registry::ensure_library("2.0.1", "moxcms", Some(&base_url), Some(&temp_cache))
             .expect("Registry::ensure_library should succeed");
     assert!(cached_path.is_file());
 
-    let loaded = Colorful::open(Config {
+    let loaded = Colorocket::open(Config {
         lib_path: Some(cached_path.clone()),
         ..Default::default()
     })
-    .expect("should load downloaded libcolorful");
-    assert_eq!(loaded.version(), "2.0.0");
+    .expect("should load downloaded libcolorocket");
+    assert_eq!(loaded.version(), "2.0.1");
 
     // 2. Second call hits cache (no extra HTTP requests)
     let cached_again =
-        Registry::ensure_library("2.0.0", "moxcms", Some(&base_url), Some(&temp_cache))
+        Registry::ensure_library("2.0.1", "moxcms", Some(&base_url), Some(&temp_cache))
             .expect("cached lookup should succeed");
     assert_eq!(cached_again, cached_path);
 
     // 3. Tampered SHA256SUMS must fail verification
     let mismatch = Registry::ensure_library(
-        "2.0.0-bad",
+        "2.0.1-bad",
         "moxcms",
         Some(&base_url),
         Some(&temp_cache),

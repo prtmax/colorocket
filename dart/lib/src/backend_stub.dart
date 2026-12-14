@@ -1,6 +1,6 @@
 import 'backend.dart';
 
-ColorfulBackend openBackend({
+ColorocketBackend openBackend({
   String? registry,
   String? variant,
   String? version,
@@ -9,6 +9,6 @@ ColorfulBackend openBackend({
   Object? wasmModule,
 }) {
   throw UnsupportedError(
-    'Colorful requires either dart:ffi (native) or dart:js_interop (web).',
+    'Colorocket requires either dart:ffi (native) or dart:js_interop (web).',
   );
 }

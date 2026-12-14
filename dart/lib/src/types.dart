@@ -1,16 +1,16 @@
 import 'dart:typed_data';
 
 /// C ABI version expected by this SDK.
-const int colorfulAbiVersion = 2;
+const int colorocketAbiVersion = 2;
 
 /// SDK version string.
-const String colorfulSdkVersion = '2.0.0';
+const String colorocketSdkVersion = '2.0.1';
 
 /// Maximum number of inline N-up slot rectangles in [CanvasGeometry].
-const int colorfulMaxNupSlots = 64;
+const int colorocketMaxNupSlots = 64;
 
-/// Unified status and error codes matching `COLORFUL_OK` / `COLORFUL_E_*`.
-enum ColorfulErrorCode {
+/// Unified status and error codes matching `COLOROCKET_OK` / `COLOROCKET_E_*`.
+enum ColorocketErrorCode {
   ok(0),
   arg(1),
   buffer(2),
@@ -19,29 +19,29 @@ enum ColorfulErrorCode {
   io(5),
   codec(6);
 
-  const ColorfulErrorCode(this.value);
+  const ColorocketErrorCode(this.value);
   final int value;
 
-  static ColorfulErrorCode fromValue(int value) {
+  static ColorocketErrorCode fromValue(int value) {
     for (final code in values) {
       if (code.value == value) return code;
     }
-    return ColorfulErrorCode.run;
+    return ColorocketErrorCode.run;
   }
 }
 
-/// Exception thrown when a Colorful native or WASM call fails.
-class ColorfulException implements Exception {
-  const ColorfulException(this.code, this.message);
+/// Exception thrown when a Colorocket native or WASM call fails.
+class ColorocketException implements Exception {
+  const ColorocketException(this.code, this.message);
 
-  final ColorfulErrorCode code;
+  final ColorocketErrorCode code;
   final String message;
 
   @override
-  String toString() => 'ColorfulException(${code.name}, code=${code.value}): $message';
+  String toString() => 'ColorocketException(${code.name}, code=${code.value}): $message';
 }
 
-/// Input pixel layout matching `COLORFUL_PIXEL_*`.
+/// Input pixel layout matching `COLOROCKET_PIXEL_*`.
 enum PixelFormat {
   rgb8(0),
   rgba8(1),
@@ -54,7 +54,7 @@ enum PixelFormat {
   int get bytesPerPixel => this == PixelFormat.rgb8 ? 3 : 4;
 }
 
-/// Runtime ICC backend selector matching `COLORFUL_BACKEND_*`.
+/// Runtime ICC backend selector matching `COLOROCKET_BACKEND_*`.
 enum IccBackend {
   defaultBackend(0),
   moxcms(1),
@@ -64,7 +64,7 @@ enum IccBackend {
   final int value;
 }
 
-/// ICC rendering intent matching `COLORFUL_INTENT_*`.
+/// ICC rendering intent matching `COLOROCKET_INTENT_*`.
 enum IccIntent {
   perceptual(0),
   relativeColorimetric(1),
@@ -75,7 +75,7 @@ enum IccIntent {
   final int value;
 }
 
-/// K-channel handling for CMYK destination profiles matching `COLORFUL_BLACK_*`.
+/// K-channel handling for CMYK destination profiles matching `COLOROCKET_BLACK_*`.
 enum BlackMode {
   fold(0),
   drop(1);
@@ -84,7 +84,7 @@ enum BlackMode {
   final int value;
 }
 
-/// Geometry scaling basis axis matching `COLORFUL_FIT_BASIS_*`.
+/// Geometry scaling basis axis matching `COLOROCKET_FIT_BASIS_*`.
 enum FitBasis {
   height(0),
   width(1);
@@ -93,7 +93,7 @@ enum FitBasis {
   final int value;
 }
 
-/// Thermal history subtraction mode matching `COLORFUL_THERMAL_*`.
+/// Thermal history subtraction mode matching `COLOROCKET_THERMAL_*`.
 enum ThermalMode {
   additive(0),
   relative(1);
@@ -102,7 +102,7 @@ enum ThermalMode {
   final int value;
 }
 
-/// Halftoning / dithering algorithms matching `COLORFUL_DITHER_*`.
+/// Halftoning / dithering algorithms matching `COLOROCKET_DITHER_*`.
 enum DitherAlgorithm {
   threshold(0),
   floydSteinberg(1),
@@ -116,7 +116,7 @@ enum DitherAlgorithm {
   final int value;
 }
 
-/// ITU-T T.82 (JBIG-1) option bitflags matching `COLORFUL_T82_*`.
+/// ITU-T T.82 (JBIG-1) option bitflags matching `COLOROCKET_T82_*`.
 abstract final class T82Options {
   static const int tpbon = 8;
   static const int lrltwo = 64;
@@ -291,7 +291,7 @@ class CanvasRect {
   String toString() => 'CanvasRect(x: $x, y: $y, width: $width, height: $height)';
 }
 
-/// Request parameters for [ColorfulImage.computeCanvasGeometry].
+/// Request parameters for [ColorocketImage.computeCanvasGeometry].
 class CanvasGeometryRequest {
   const CanvasGeometryRequest({
     required this.paperWidthMm,
@@ -428,7 +428,7 @@ class ThermalChannelParams {
 /// Configuration options for the thermal `rgb2cmy` engine.
 ///
 /// Any `null` field inherits the native engine default initialized via
-/// `colorful_thermal_options_init_ex`.
+/// `colorocket_thermal_options_init_ex`.
 class ThermalOptions {
   const ThermalOptions({
     this.frameWidth,
@@ -507,7 +507,7 @@ class ThermalOptions {
       };
 }
 
-/// Output dimensions returned by [ColorfulThermalEngine.outSize].
+/// Output dimensions returned by [ColorocketThermalEngine.outSize].
 class ThermalSize {
   const ThermalSize({required this.width, required this.height});
 
@@ -529,7 +529,7 @@ class ThermalSize {
   String toString() => 'ThermalSize($width x $height)';
 }
 
-/// Output planes returned by [ColorfulThermalEngine.run] / [ColorfulThermalEngine.runEx].
+/// Output planes returned by [ColorocketThermalEngine.run] / [ColorocketThermalEngine.runEx].
 class ThermalOutput {
   const ThermalOutput({
     required this.planes,

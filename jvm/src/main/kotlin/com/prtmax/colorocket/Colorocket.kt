@@ -1,4 +1,4 @@
-package com.prtmax.colorful
+package com.prtmax.colorocket
 
 import com.sun.jna.IntegerType
 import com.sun.jna.Library
@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets
 
 // MARK: - Enums & Error
 
-enum class ColorfulErrorCode(val value: Int) {
+enum class ColorocketErrorCode(val value: Int) {
     OK(0),
     ARG(1),
     BUFFER(2),
@@ -74,11 +74,11 @@ object T82Options {
     const val DEFAULT: Int = 72
 }
 
-class ColorfulException(val code: Int, message: String) : RuntimeException("[colorful error $code] $message")
+class ColorocketException(val code: Int, message: String) : RuntimeException("[colorocket error $code] $message")
 
 class SizeT @JvmOverloads constructor(value: Long = 0L) : IntegerType(Native.SIZE_T_SIZE, value, true)
 
-// MARK: - Native JNA Structures (matching colorful.h v2.0.0)
+// MARK: - Native JNA Structures (matching colorocket.h v2.0.1)
 
 @Structure.FieldOrder("data", "len")
 open class NativeBuffer : Structure() {
@@ -224,23 +224,23 @@ open class NativeThermalOptions : Structure() {
 
 // MARK: - JNA Native Interface (All 42 C ABI Symbols)
 
-interface ColorfulNative : Library {
+interface ColorocketNative : Library {
     // Core / Memory (5)
-    fun colorful_version(): String
-    fun colorful_last_error(): String
-    fun colorful_last_error_code(): Int
-    fun colorful_module_dir(buf: ByteArray, bufSize: Int): Int
-    fun colorful_buffer_free(buf: NativeBuffer)
+    fun colorocket_version(): String
+    fun colorocket_last_error(): String
+    fun colorocket_last_error_code(): Int
+    fun colorocket_module_dir(buf: ByteArray, bufSize: Int): Int
+    fun colorocket_buffer_free(buf: NativeBuffer)
 
     // General ICC (3)
-    fun colorful_icc_probe(
+    fun colorocket_icc_probe(
         iccData: ByteArray,
         iccLen: SizeT,
         backend: Int,
         outInfo: NativeProfileInfo,
     ): Int
 
-    fun colorful_icc_transform_rgba(
+    fun colorocket_icc_transform_rgba(
         srcIcc: ByteArray?,
         srcIccLen: SizeT,
         dstIcc: ByteArray,
@@ -255,7 +255,7 @@ interface ColorfulNative : Library {
         rgbaOutSize: SizeT,
     ): Int
 
-    fun colorful_icc_cmy_to_srgb_preview(
+    fun colorocket_icc_cmy_to_srgb_preview(
         dstIcc: ByteArray?,
         dstIccLen: SizeT,
         c: ByteArray,
@@ -271,14 +271,14 @@ interface ColorfulNative : Library {
     ): Int
 
     // General Image & Geometry (8)
-    fun colorful_img_rgba_to_rgb_white(
+    fun colorocket_img_rgba_to_rgb_white(
         rgbaIn: ByteArray,
         pixelCount: SizeT,
         rgbOut: ByteArray,
         rgbOutSize: SizeT,
     ): Int
 
-    fun colorful_img_rgb_to_cmyk_planes(
+    fun colorocket_img_rgb_to_cmyk_planes(
         rgbIn: ByteArray,
         width: Int,
         height: Int,
@@ -289,7 +289,7 @@ interface ColorfulNative : Library {
         planeSize: SizeT,
     ): Int
 
-    fun colorful_img_rgb_to_cmy_planes(
+    fun colorocket_img_rgb_to_cmy_planes(
         rgbIn: ByteArray,
         width: Int,
         height: Int,
@@ -299,7 +299,7 @@ interface ColorfulNative : Library {
         planeSize: SizeT,
     ): Int
 
-    fun colorful_img_rgb_to_mono_darkness(
+    fun colorocket_img_rgb_to_mono_darkness(
         rgbIn: ByteArray,
         width: Int,
         height: Int,
@@ -307,7 +307,7 @@ interface ColorfulNative : Library {
         outSize: SizeT,
     ): Int
 
-    fun colorful_img_vertical_line_beautify(
+    fun colorocket_img_vertical_line_beautify(
         rgbaIn: ByteArray,
         width: Int,
         height: Int,
@@ -315,18 +315,18 @@ interface ColorfulNative : Library {
         rgbaOutSize: SizeT,
     ): Int
 
-    fun colorful_img_canvas_geometry(
+    fun colorocket_img_canvas_geometry(
         req: NativeCanvasGeometryRequest,
         outGeom: NativeCanvasGeometry,
     ): Int
 
-    fun colorful_img_exif_orientation(
+    fun colorocket_img_exif_orientation(
         data: ByteArray,
         size: SizeT,
         orientation: IntByReference,
     ): Int
 
-    fun colorful_img_apply_orientation(
+    fun colorocket_img_apply_orientation(
         rgb: ByteArray,
         w: Int,
         h: Int,
@@ -338,7 +338,7 @@ interface ColorfulNative : Library {
     ): Int
 
     // Halftoning & Bit Packing (4)
-    fun colorful_halftone_dither(
+    fun colorocket_halftone_dither(
         algo: Int,
         bufIn: ByteArray,
         width: Int,
@@ -349,7 +349,7 @@ interface ColorfulNative : Library {
         bufOutSize: SizeT,
     ): Int
 
-    fun colorful_halftone_dither_strip(
+    fun colorocket_halftone_dither_strip(
         algo: Int,
         bufIn: ByteArray,
         width: Int,
@@ -364,7 +364,7 @@ interface ColorfulNative : Library {
         bufOutSize: SizeT,
     ): Int
 
-    fun colorful_halftone_pack_bits_msb(
+    fun colorocket_halftone_pack_bits_msb(
         channelIn: ByteArray,
         width: Int,
         rows: Int,
@@ -372,7 +372,7 @@ interface ColorfulNative : Library {
         outPlane: NativePackedBitPlane,
     ): Int
 
-    fun colorful_halftone_unpack_bits_msb(
+    fun colorocket_halftone_unpack_bits_msb(
         plane: NativePackedBitPlane,
         width: Int,
         outChannel: ByteArray,
@@ -380,7 +380,7 @@ interface ColorfulNative : Library {
     ): Int
 
     // Print Compression Codecs (4)
-    fun colorful_codec_t82_encode_band(
+    fun colorocket_codec_t82_encode_band(
         packedBits: ByteArray,
         packedLen: SizeT,
         alignedWidth: Int,
@@ -389,7 +389,7 @@ interface ColorfulNative : Library {
         outBuf: NativeBuffer,
     ): Int
 
-    fun colorful_codec_t82_decode_band(
+    fun colorocket_codec_t82_decode_band(
         jbigPayload: ByteArray,
         jbigLen: SizeT,
         alignedWidth: Int,
@@ -399,13 +399,13 @@ interface ColorfulNative : Library {
         outSize: SizeT,
     ): Int
 
-    fun colorful_codec_lzo1x_compress(
+    fun colorocket_codec_lzo1x_compress(
         input: ByteArray,
         inputLen: SizeT,
         outBuf: NativeBuffer,
     ): Int
 
-    fun colorful_codec_lzo1x_decompress(
+    fun colorocket_codec_lzo1x_decompress(
         input: ByteArray,
         inputLen: SizeT,
         expectedLen: SizeT,
@@ -414,7 +414,7 @@ interface ColorfulNative : Library {
     ): Int
 
     // Sublimation Planes (5)
-    fun colorful_sublim_encode_ymc(
+    fun colorocket_sublim_encode_ymc(
         rgba: ByteArray,
         width: Int,
         height: Int,
@@ -424,26 +424,26 @@ interface ColorfulNative : Library {
         planeSize: SizeT,
     ): Int
 
-    fun colorful_sublim_encode_k_plane(
+    fun colorocket_sublim_encode_k_plane(
         gray: ByteArray,
         width: Int,
         height: Int,
         outBuf: NativeBuffer,
     ): Int
 
-    fun colorful_sublim_encode_o_plane(
+    fun colorocket_sublim_encode_o_plane(
         spec: NativeRibbonPlaneSpec,
         outBuf: NativeBuffer,
     ): Int
 
-    fun colorful_sublim_encode_s_plane(
+    fun colorocket_sublim_encode_s_plane(
         gray: ByteArray,
         grayLen: SizeT,
         spec: NativeRibbonPlaneSpec,
         outBuf: NativeBuffer,
     ): Int
 
-    fun colorful_sublim_encode_w_plane(
+    fun colorocket_sublim_encode_w_plane(
         gray: ByteArray,
         grayLen: SizeT,
         spec: NativeRibbonPlaneSpec,
@@ -451,11 +451,11 @@ interface ColorfulNative : Library {
     ): Int
 
     // Proprietary Thermal rgb2cmy (13)
-    fun colorful_thermal_options_init(opt: NativeThermalOptions)
-    fun colorful_thermal_options_init_ex(opt: NativeThermalOptions, structSize: SizeT)
-    fun colorful_thermal_create(opt: NativeThermalOptions): Pointer?
+    fun colorocket_thermal_options_init(opt: NativeThermalOptions)
+    fun colorocket_thermal_options_init_ex(opt: NativeThermalOptions, structSize: SizeT)
+    fun colorocket_thermal_create(opt: NativeThermalOptions): Pointer?
 
-    fun colorful_thermal_create_ex(
+    fun colorocket_thermal_create_ex(
         opt: NativeThermalOptions,
         srcIcc: Pointer?,
         srcIccSize: SizeT,
@@ -464,7 +464,7 @@ interface ColorfulNative : Library {
         outEngine: PointerByReference,
     ): Int
 
-    fun colorful_thermal_create_with_backend(
+    fun colorocket_thermal_create_with_backend(
         opt: NativeThermalOptions,
         srcIcc: Pointer?,
         srcIccSize: SizeT,
@@ -474,11 +474,11 @@ interface ColorfulNative : Library {
         outEngine: PointerByReference,
     ): Int
 
-    fun colorful_thermal_destroy(engine: Pointer)
-    fun colorful_thermal_describe(engine: Pointer): String
-    fun colorful_thermal_notes(engine: Pointer): String
+    fun colorocket_thermal_destroy(engine: Pointer)
+    fun colorocket_thermal_describe(engine: Pointer): String
+    fun colorocket_thermal_notes(engine: Pointer): String
 
-    fun colorful_thermal_out_size(
+    fun colorocket_thermal_out_size(
         engine: Pointer,
         inW: Int,
         inH: Int,
@@ -486,7 +486,7 @@ interface ColorfulNative : Library {
         outH: IntByReference,
     ): Int
 
-    fun colorful_thermal_run(
+    fun colorocket_thermal_run(
         engine: Pointer,
         rgb: ByteArray,
         w: Int,
@@ -497,7 +497,7 @@ interface ColorfulNative : Library {
         outH: IntByReference,
     ): Int
 
-    fun colorful_thermal_run_ex(
+    fun colorocket_thermal_run_ex(
         engine: Pointer,
         pixels: ByteArray,
         w: Int,
@@ -510,7 +510,7 @@ interface ColorfulNative : Library {
         outH: IntByReference,
     ): Int
 
-    fun colorful_thermal_preview(
+    fun colorocket_thermal_preview(
         engine: Pointer,
         planes: ByteArray,
         w: Int,
@@ -521,7 +521,7 @@ interface ColorfulNative : Library {
         methodBufSize: SizeT,
     ): Int
 
-    fun colorful_thermal_convert(
+    fun colorocket_thermal_convert(
         opt: NativeThermalOptions,
         rgb: ByteArray,
         w: Int,
@@ -536,11 +536,11 @@ interface ColorfulNative : Library {
         const val OK = 0
         const val MAX_NUP_SLOTS = 64
 
-        fun load(libraryPath: String? = null): ColorfulNative {
+        fun load(libraryPath: String? = null): ColorocketNative {
             val target = libraryPath?.takeIf { it.isNotBlank() }
-                ?: System.getenv("COLORFUL_LIB_PATH")?.takeIf { it.isNotBlank() }
-                ?: "colorful"
-            return Native.load(target, ColorfulNative::class.java)
+                ?: System.getenv("COLOROCKET_LIB_PATH")?.takeIf { it.isNotBlank() }
+                ?: "colorocket"
+            return Native.load(target, ColorocketNative::class.java)
         }
     }
 }
@@ -657,39 +657,39 @@ data class ThermalOutput(
 
 // MARK: - Registry & Loader Configuration
 
-data class ColorfulConfig(
-    val version: String = ColorfulRegistry.DEFAULT_VERSION,
-    val variant: String = ColorfulRegistry.DEFAULT_VARIANT,
+data class ColorocketConfig(
+    val version: String = ColorocketRegistry.DEFAULT_VERSION,
+    val variant: String = ColorocketRegistry.DEFAULT_VARIANT,
     val registry: String? = null,
     val libraryPath: String? = null,
 )
 
-object ColorfulRegistry {
-    const val DEFAULT_REGISTRY = "https://github.com/prtmax/colorful/releases/download"
-    const val DEFAULT_NATIVE_VERSION = "2.0.0"
+object ColorocketRegistry {
+    const val DEFAULT_REGISTRY = "https://github.com/prtmax/colorocket/releases/download"
+    const val DEFAULT_NATIVE_VERSION = "2.0.1"
     const val DEFAULT_VERSION = DEFAULT_NATIVE_VERSION
     const val DEFAULT_VARIANT = "moxcms"
 
     fun resolve(registry: String? = null): String {
         val base = registry?.takeIf { it.isNotBlank() }
-            ?: System.getenv("COLORFUL_REGISTRY")?.takeIf { it.isNotBlank() }
+            ?: System.getenv("COLOROCKET_REGISTRY")?.takeIf { it.isNotBlank() }
             ?: DEFAULT_REGISTRY
         return base.trimEnd('/')
     }
 
     fun resolveVariant(variant: String? = null): String {
         val v = (variant?.takeIf { it.isNotBlank() }
-            ?: System.getenv("COLORFUL_VARIANT")?.takeIf { it.isNotBlank() }
+            ?: System.getenv("COLOROCKET_VARIANT")?.takeIf { it.isNotBlank() }
             ?: DEFAULT_VARIANT).trim().lowercase()
         require(v == "moxcms" || v == "lcms2" || v == "dual") {
-            "Unsupported COLORFUL_VARIANT '$v'. Expected moxcms, lcms2, or dual."
+            "Unsupported COLOROCKET_VARIANT '$v'. Expected moxcms, lcms2, or dual."
         }
         return v
     }
 
     fun resolveVersion(version: String? = null): String {
         val v = (version?.takeIf { it.isNotBlank() }
-            ?: System.getenv("COLORFUL_NATIVE_VERSION")?.takeIf { it.isNotBlank() }
+            ?: System.getenv("COLOROCKET_NATIVE_VERSION")?.takeIf { it.isNotBlank() }
             ?: DEFAULT_NATIVE_VERSION).trim()
         return v.removePrefix("v")
     }
@@ -704,7 +704,7 @@ object ColorfulRegistry {
         val ver = resolveVersion(version)
         val v = resolveVariant(variant)
         val ext = if (platform.equals("windows", ignoreCase = true)) "zip" else "tar.gz"
-        return "${resolve(registry)}/v$ver/colorful-v$ver-$platform-$arch-$v.$ext"
+        return "${resolve(registry)}/v$ver/colorocket-v$ver-$platform-$arch-$v.$ext"
     }
 }
 
@@ -716,27 +716,27 @@ private fun cStringBytes(bytes: ByteArray): String {
     return if (len == 0) "" else String(bytes, 0, len, StandardCharsets.UTF_8)
 }
 
-private fun checkRc(lib: ColorfulNative, rc: Int) {
-    if (rc != ColorfulNative.OK) {
-        throw ColorfulException(rc, lib.colorful_last_error())
+private fun checkRc(lib: ColorocketNative, rc: Int) {
+    if (rc != ColorocketNative.OK) {
+        throw ColorocketException(rc, lib.colorocket_last_error())
     }
 }
 
-private fun copyAndFreeBuffer(lib: ColorfulNative, buf: NativeBuffer): ByteArray {
+private fun copyAndFreeBuffer(lib: ColorocketNative, buf: NativeBuffer): ByteArray {
     return try {
         val ptr = buf.data
         val len = buf.len.toInt()
         if (ptr == null || len <= 0) ByteArray(0) else ptr.getByteArray(0L, len)
     } finally {
-        lib.colorful_buffer_free(buf)
+        lib.colorocket_buffer_free(buf)
     }
 }
 
-// MARK: - Unified Root Handle (`Colorful`) & 6 Isolated Namespaces
+// MARK: - Unified Root Handle (`Colorocket`) & 6 Isolated Namespaces
 
-class Colorful private constructor(
-    private val lib: ColorfulNative,
-    val config: ColorfulConfig,
+class Colorocket private constructor(
+    private val lib: ColorocketNative,
+    val config: ColorocketConfig,
 ) {
     val color: ColorNamespace = ColorNamespace(lib)
     val image: ImageNamespace = ImageNamespace(lib)
@@ -745,31 +745,31 @@ class Colorful private constructor(
     val sublimation: SublimationNamespace = SublimationNamespace(lib)
     val thermal: ThermalNamespace = ThermalNamespace(lib)
 
-    fun version(): String = lib.colorful_version()
-    fun lastError(): String = lib.colorful_last_error()
-    fun lastErrorCode(): Int = lib.colorful_last_error_code()
+    fun version(): String = lib.colorocket_version()
+    fun lastError(): String = lib.colorocket_last_error()
+    fun lastErrorCode(): Int = lib.colorocket_last_error_code()
 
     fun moduleDir(): String {
         val buf = ByteArray(4096)
-        checkRc(lib, lib.colorful_module_dir(buf, buf.size))
+        checkRc(lib, lib.colorocket_module_dir(buf, buf.size))
         return cStringBytes(buf)
     }
 
     companion object {
         @JvmStatic
         @JvmOverloads
-        fun open(config: ColorfulConfig = ColorfulConfig()): Colorful {
-            return Colorful(ColorfulNative.load(config.libraryPath), config)
+        fun open(config: ColorocketConfig = ColorocketConfig()): Colorocket {
+            return Colorocket(ColorocketNative.load(config.libraryPath), config)
         }
     }
 }
 
-// MARK: - 1. Color Namespace (`colorful_icc_*`)
+// MARK: - 1. Color Namespace (`colorocket_icc_*`)
 
-class ColorNamespace internal constructor(private val lib: ColorfulNative) {
+class ColorNamespace internal constructor(private val lib: ColorocketNative) {
     fun probeProfile(iccData: ByteArray, backend: IccBackend = IccBackend.DEFAULT): ProfileInfo {
         val raw = NativeProfileInfo()
-        checkRc(lib, lib.colorful_icc_probe(iccData, SizeT(iccData.size.toLong()), backend.value, raw))
+        checkRc(lib, lib.colorocket_icc_probe(iccData, SizeT(iccData.size.toLong()), backend.value, raw))
         return ProfileInfo(
             colorspace = cStringBytes(raw.colorspace),
             deviceClass = cStringBytes(raw.device_class),
@@ -792,7 +792,7 @@ class ColorNamespace internal constructor(private val lib: ColorfulNative) {
         val out = ByteArray(width * height * 4)
         checkRc(
             lib,
-            lib.colorful_icc_transform_rgba(
+            lib.colorocket_icc_transform_rgba(
                 srcIcc,
                 SizeT((srcIcc?.size ?: 0).toLong()),
                 dstIcc,
@@ -823,7 +823,7 @@ class ColorNamespace internal constructor(private val lib: ColorfulNative) {
         val methodBuf = ByteArray(64)
         checkRc(
             lib,
-            lib.colorful_icc_cmy_to_srgb_preview(
+            lib.colorocket_icc_cmy_to_srgb_preview(
                 dstIcc,
                 SizeT((dstIcc?.size ?: 0).toLong()),
                 c,
@@ -842,14 +842,14 @@ class ColorNamespace internal constructor(private val lib: ColorfulNative) {
     }
 }
 
-// MARK: - 2. Image Namespace (`colorful_img_*`)
+// MARK: - 2. Image Namespace (`colorocket_img_*`)
 
-class ImageNamespace internal constructor(private val lib: ColorfulNative) {
+class ImageNamespace internal constructor(private val lib: ColorocketNative) {
     fun rgbaToRgbWhite(rgbaIn: ByteArray, pixelCount: Int): ByteArray {
         val out = ByteArray(pixelCount * 3)
         checkRc(
             lib,
-            lib.colorful_img_rgba_to_rgb_white(
+            lib.colorocket_img_rgba_to_rgb_white(
                 rgbaIn,
                 SizeT(pixelCount.toLong()),
                 out,
@@ -867,7 +867,7 @@ class ImageNamespace internal constructor(private val lib: ColorfulNative) {
         val k = ByteArray(planeSize)
         checkRc(
             lib,
-            lib.colorful_img_rgb_to_cmyk_planes(
+            lib.colorocket_img_rgb_to_cmyk_planes(
                 rgbIn, width, height, c, m, y, k, SizeT(planeSize.toLong())
             )
         )
@@ -881,7 +881,7 @@ class ImageNamespace internal constructor(private val lib: ColorfulNative) {
         val y = ByteArray(planeSize)
         checkRc(
             lib,
-            lib.colorful_img_rgb_to_cmy_planes(
+            lib.colorocket_img_rgb_to_cmy_planes(
                 rgbIn, width, height, c, m, y, SizeT(planeSize.toLong())
             )
         )
@@ -892,7 +892,7 @@ class ImageNamespace internal constructor(private val lib: ColorfulNative) {
         val out = ByteArray(width * height)
         checkRc(
             lib,
-            lib.colorful_img_rgb_to_mono_darkness(
+            lib.colorocket_img_rgb_to_mono_darkness(
                 rgbIn, width, height, out, SizeT(out.size.toLong())
             )
         )
@@ -903,7 +903,7 @@ class ImageNamespace internal constructor(private val lib: ColorfulNative) {
         val out = ByteArray(width * height * 4)
         checkRc(
             lib,
-            lib.colorful_img_vertical_line_beautify(
+            lib.colorocket_img_vertical_line_beautify(
                 rgbaIn, width, height, out, SizeT(out.size.toLong())
             )
         )
@@ -923,8 +923,8 @@ class ImageNamespace internal constructor(private val lib: ColorfulNative) {
             it.round_page_dims = if (request.roundPageDims) 1 else 0
         }
         val rawOut = NativeCanvasGeometry()
-        checkRc(lib, lib.colorful_img_canvas_geometry(rawReq, rawOut))
-        val count = rawOut.slot_count.coerceIn(0, ColorfulNative.MAX_NUP_SLOTS)
+        checkRc(lib, lib.colorocket_img_canvas_geometry(rawReq, rawOut))
+        val count = rawOut.slot_count.coerceIn(0, ColorocketNative.MAX_NUP_SLOTS)
         val slots = (0 until count).map { i ->
             val r = rawOut.slot_rects[i]
             CanvasRect(r.x, r.y, r.width, r.height)
@@ -951,7 +951,7 @@ class ImageNamespace internal constructor(private val lib: ColorfulNative) {
 
     fun exifOrientation(data: ByteArray): Int {
         val ori = IntByReference(1)
-        checkRc(lib, lib.colorful_img_exif_orientation(data, SizeT(data.size.toLong()), ori))
+        checkRc(lib, lib.colorocket_img_exif_orientation(data, SizeT(data.size.toLong()), ori))
         return ori.value
     }
 
@@ -961,7 +961,7 @@ class ImageNamespace internal constructor(private val lib: ColorfulNative) {
         val oh = IntByReference()
         checkRc(
             lib,
-            lib.colorful_img_apply_orientation(
+            lib.colorocket_img_apply_orientation(
                 rgb, width, height, orientation, out, SizeT(out.size.toLong()), ow, oh
             )
         )
@@ -969,9 +969,9 @@ class ImageNamespace internal constructor(private val lib: ColorfulNative) {
     }
 }
 
-// MARK: - 3. Halftone Namespace (`colorful_halftone_*`)
+// MARK: - 3. Halftone Namespace (`colorocket_halftone_*`)
 
-class HalftoneNamespace internal constructor(private val lib: ColorfulNative) {
+class HalftoneNamespace internal constructor(private val lib: ColorocketNative) {
     fun dither(
         algo: DitherAlgorithm,
         bufIn: ByteArray,
@@ -983,7 +983,7 @@ class HalftoneNamespace internal constructor(private val lib: ColorfulNative) {
         val out = ByteArray(width * height * channels)
         checkRc(
             lib,
-            lib.colorful_halftone_dither(
+            lib.colorocket_halftone_dither(
                 algo.value,
                 bufIn,
                 width,
@@ -1012,7 +1012,7 @@ class HalftoneNamespace internal constructor(private val lib: ColorfulNative) {
         val out = ByteArray(totalRows * width * channels)
         checkRc(
             lib,
-            lib.colorful_halftone_dither_strip(
+            lib.colorocket_halftone_dither_strip(
                 algo.value,
                 bufIn,
                 width,
@@ -1037,13 +1037,13 @@ class HalftoneNamespace internal constructor(private val lib: ColorfulNative) {
         threshold: Int = 128,
     ): PackedBitPlane {
         val raw = NativePackedBitPlane()
-        val rc = lib.colorful_halftone_pack_bits_msb(channelIn, width, rows, threshold.toByte(), raw)
+        val rc = lib.colorocket_halftone_pack_bits_msb(channelIn, width, rows, threshold.toByte(), raw)
         val freeBuf = NativeBuffer().also {
             it.data = raw.packed_bits.data
             it.len = raw.packed_bits.len
         }
-        if (rc != ColorfulNative.OK) {
-            lib.colorful_buffer_free(freeBuf)
+        if (rc != ColorocketNative.OK) {
+            lib.colorocket_buffer_free(freeBuf)
             checkRc(lib, rc)
         }
         val bytes = copyAndFreeBuffer(lib, freeBuf)
@@ -1073,14 +1073,14 @@ class HalftoneNamespace internal constructor(private val lib: ColorfulNative) {
             it.rows = plane.rows
             it.dot_count = plane.dotCount
         }
-        checkRc(lib, lib.colorful_halftone_unpack_bits_msb(raw, width, out, SizeT(out.size.toLong())))
+        checkRc(lib, lib.colorocket_halftone_unpack_bits_msb(raw, width, out, SizeT(out.size.toLong())))
         return out
     }
 }
 
-// MARK: - 4. Codec Namespace (`colorful_codec_*`)
+// MARK: - 4. Codec Namespace (`colorocket_codec_*`)
 
-class CodecNamespace internal constructor(private val lib: ColorfulNative) {
+class CodecNamespace internal constructor(private val lib: ColorocketNative) {
     fun t82EncodeBand(
         packedBits: ByteArray,
         alignedWidth: Int,
@@ -1088,7 +1088,7 @@ class CodecNamespace internal constructor(private val lib: ColorfulNative) {
         options: Int = T82Options.DEFAULT,
     ): ByteArray {
         val outBuf = NativeBuffer()
-        val rc = lib.colorful_codec_t82_encode_band(
+        val rc = lib.colorocket_codec_t82_encode_band(
             packedBits,
             SizeT(packedBits.size.toLong()),
             alignedWidth,
@@ -1096,8 +1096,8 @@ class CodecNamespace internal constructor(private val lib: ColorfulNative) {
             options,
             outBuf,
         )
-        if (rc != ColorfulNative.OK) {
-            lib.colorful_buffer_free(outBuf)
+        if (rc != ColorocketNative.OK) {
+            lib.colorocket_buffer_free(outBuf)
             checkRc(lib, rc)
         }
         return copyAndFreeBuffer(lib, outBuf)
@@ -1112,7 +1112,7 @@ class CodecNamespace internal constructor(private val lib: ColorfulNative) {
         val out = ByteArray((alignedWidth / 8) * rows)
         checkRc(
             lib,
-            lib.colorful_codec_t82_decode_band(
+            lib.colorocket_codec_t82_decode_band(
                 jbigPayload,
                 SizeT(jbigPayload.size.toLong()),
                 alignedWidth,
@@ -1127,9 +1127,9 @@ class CodecNamespace internal constructor(private val lib: ColorfulNative) {
 
     fun lzo1xCompress(input: ByteArray): ByteArray {
         val outBuf = NativeBuffer()
-        val rc = lib.colorful_codec_lzo1x_compress(input, SizeT(input.size.toLong()), outBuf)
-        if (rc != ColorfulNative.OK) {
-            lib.colorful_buffer_free(outBuf)
+        val rc = lib.colorocket_codec_lzo1x_compress(input, SizeT(input.size.toLong()), outBuf)
+        if (rc != ColorocketNative.OK) {
+            lib.colorocket_buffer_free(outBuf)
             checkRc(lib, rc)
         }
         return copyAndFreeBuffer(lib, outBuf)
@@ -1139,7 +1139,7 @@ class CodecNamespace internal constructor(private val lib: ColorfulNative) {
         val out = ByteArray(expectedLen)
         checkRc(
             lib,
-            lib.colorful_codec_lzo1x_decompress(
+            lib.colorocket_codec_lzo1x_decompress(
                 input,
                 SizeT(input.size.toLong()),
                 SizeT(expectedLen.toLong()),
@@ -1151,9 +1151,9 @@ class CodecNamespace internal constructor(private val lib: ColorfulNative) {
     }
 }
 
-// MARK: - 5. Sublimation Namespace (`colorful_sublim_*`)
+// MARK: - 5. Sublimation Namespace (`colorocket_sublim_*`)
 
-class SublimationNamespace internal constructor(private val lib: ColorfulNative) {
+class SublimationNamespace internal constructor(private val lib: ColorocketNative) {
     fun encodeYmc(rgba: ByteArray, width: Int, height: Int): YmcPlanes {
         val planeSize = width * height
         val y = ByteArray(planeSize)
@@ -1161,7 +1161,7 @@ class SublimationNamespace internal constructor(private val lib: ColorfulNative)
         val c = ByteArray(planeSize)
         checkRc(
             lib,
-            lib.colorful_sublim_encode_ymc(
+            lib.colorocket_sublim_encode_ymc(
                 rgba, width, height, y, m, c, SizeT(planeSize.toLong())
             )
         )
@@ -1170,9 +1170,9 @@ class SublimationNamespace internal constructor(private val lib: ColorfulNative)
 
     fun encodeKPlane(gray: ByteArray, width: Int, height: Int): ByteArray {
         val outBuf = NativeBuffer()
-        val rc = lib.colorful_sublim_encode_k_plane(gray, width, height, outBuf)
-        if (rc != ColorfulNative.OK) {
-            lib.colorful_buffer_free(outBuf)
+        val rc = lib.colorocket_sublim_encode_k_plane(gray, width, height, outBuf)
+        if (rc != ColorocketNative.OK) {
+            lib.colorocket_buffer_free(outBuf)
             checkRc(lib, rc)
         }
         return copyAndFreeBuffer(lib, outBuf)
@@ -1180,9 +1180,9 @@ class SublimationNamespace internal constructor(private val lib: ColorfulNative)
 
     fun encodeOPlane(spec: RibbonPlaneSpec): ByteArray {
         val outBuf = NativeBuffer()
-        val rc = lib.colorful_sublim_encode_o_plane(spec.toNative(), outBuf)
-        if (rc != ColorfulNative.OK) {
-            lib.colorful_buffer_free(outBuf)
+        val rc = lib.colorocket_sublim_encode_o_plane(spec.toNative(), outBuf)
+        if (rc != ColorocketNative.OK) {
+            lib.colorocket_buffer_free(outBuf)
             checkRc(lib, rc)
         }
         return copyAndFreeBuffer(lib, outBuf)
@@ -1190,9 +1190,9 @@ class SublimationNamespace internal constructor(private val lib: ColorfulNative)
 
     fun encodeSPlane(gray: ByteArray, spec: RibbonPlaneSpec): ByteArray {
         val outBuf = NativeBuffer()
-        val rc = lib.colorful_sublim_encode_s_plane(gray, SizeT(gray.size.toLong()), spec.toNative(), outBuf)
-        if (rc != ColorfulNative.OK) {
-            lib.colorful_buffer_free(outBuf)
+        val rc = lib.colorocket_sublim_encode_s_plane(gray, SizeT(gray.size.toLong()), spec.toNative(), outBuf)
+        if (rc != ColorocketNative.OK) {
+            lib.colorocket_buffer_free(outBuf)
             checkRc(lib, rc)
         }
         return copyAndFreeBuffer(lib, outBuf)
@@ -1200,21 +1200,21 @@ class SublimationNamespace internal constructor(private val lib: ColorfulNative)
 
     fun encodeWPlane(gray: ByteArray, spec: RibbonPlaneSpec): ByteArray {
         val outBuf = NativeBuffer()
-        val rc = lib.colorful_sublim_encode_w_plane(gray, SizeT(gray.size.toLong()), spec.toNative(), outBuf)
-        if (rc != ColorfulNative.OK) {
-            lib.colorful_buffer_free(outBuf)
+        val rc = lib.colorocket_sublim_encode_w_plane(gray, SizeT(gray.size.toLong()), spec.toNative(), outBuf)
+        if (rc != ColorocketNative.OK) {
+            lib.colorocket_buffer_free(outBuf)
             checkRc(lib, rc)
         }
         return copyAndFreeBuffer(lib, outBuf)
     }
 }
 
-// MARK: - 6. Thermal Namespace (`colorful_thermal_*`)
+// MARK: - 6. Thermal Namespace (`colorocket_thermal_*`)
 
-class ThermalNamespace internal constructor(private val lib: ColorfulNative) {
+class ThermalNamespace internal constructor(private val lib: ColorocketNative) {
     fun defaultOptions(): NativeThermalOptions {
         val opt = NativeThermalOptions()
-        lib.colorful_thermal_options_init_ex(opt, SizeT(opt.size().toLong()))
+        lib.colorocket_thermal_options_init_ex(opt, SizeT(opt.size().toLong()))
         return opt
     }
 
@@ -1223,7 +1223,7 @@ class ThermalNamespace internal constructor(private val lib: ColorfulNative) {
         srcIcc: ByteArray? = null,
         dstIcc: ByteArray? = null,
         backend: IccBackend = IccBackend.DEFAULT,
-    ): ColorfulThermalEngine {
+    ): ColorocketThermalEngine {
         val srcMem = srcIcc?.takeIf { it.isNotEmpty() }?.let { bytes ->
             Memory(bytes.size.toLong()).apply { write(0L, bytes, 0, bytes.size) }
         }
@@ -1231,13 +1231,13 @@ class ThermalNamespace internal constructor(private val lib: ColorfulNative) {
             Memory(bytes.size.toLong()).apply { write(0L, bytes, 0, bytes.size) }
         }
         if (backend == IccBackend.DEFAULT && srcMem == null && dstMem == null) {
-            val ptr = lib.colorful_thermal_create(options)
-                ?: throw ColorfulException(lib.colorful_last_error_code(), lib.colorful_last_error())
-            return ColorfulThermalEngine(lib, ptr)
+            val ptr = lib.colorocket_thermal_create(options)
+                ?: throw ColorocketException(lib.colorocket_last_error_code(), lib.colorocket_last_error())
+            return ColorocketThermalEngine(lib, ptr)
         }
         val outPtr = PointerByReference()
         val rc = if (backend == IccBackend.DEFAULT) {
-            lib.colorful_thermal_create_ex(
+            lib.colorocket_thermal_create_ex(
                 options,
                 srcMem,
                 SizeT((srcIcc?.size ?: 0).toLong()),
@@ -1246,7 +1246,7 @@ class ThermalNamespace internal constructor(private val lib: ColorfulNative) {
                 outPtr,
             )
         } else {
-            lib.colorful_thermal_create_with_backend(
+            lib.colorocket_thermal_create_with_backend(
                 options,
                 srcMem,
                 SizeT((srcIcc?.size ?: 0).toLong()),
@@ -1257,7 +1257,7 @@ class ThermalNamespace internal constructor(private val lib: ColorfulNative) {
             )
         }
         checkRc(lib, rc)
-        return ColorfulThermalEngine(lib, outPtr.value)
+        return ColorocketThermalEngine(lib, outPtr.value)
     }
 
     fun convert(
@@ -1274,7 +1274,7 @@ class ThermalNamespace internal constructor(private val lib: ColorfulNative) {
         val ah = IntByReference()
         checkRc(
             lib,
-            lib.colorful_thermal_convert(
+            lib.colorocket_thermal_convert(
                 options, rgb, width, height, out, SizeT(out.size.toLong()), aw, ah
             )
         )
@@ -1284,22 +1284,22 @@ class ThermalNamespace internal constructor(private val lib: ColorfulNative) {
     }
 }
 
-class ColorfulThermalEngine internal constructor(
-    private val lib: ColorfulNative,
+class ColorocketThermalEngine internal constructor(
+    private val lib: ColorocketNative,
     private var handle: Pointer?,
 ) : Closeable {
 
     val describe: String
-        get() = handle?.let { lib.colorful_thermal_describe(it) } ?: ""
+        get() = handle?.let { lib.colorocket_thermal_describe(it) } ?: ""
 
     val notes: String
-        get() = handle?.let { lib.colorful_thermal_notes(it) } ?: ""
+        get() = handle?.let { lib.colorocket_thermal_notes(it) } ?: ""
 
     fun outSize(width: Int, height: Int): Pair<Int, Int> {
         val h = requireHandle()
         val ow = IntByReference()
         val oh = IntByReference()
-        checkRc(lib, lib.colorful_thermal_out_size(h, width, height, ow, oh))
+        checkRc(lib, lib.colorocket_thermal_out_size(h, width, height, ow, oh))
         return ow.value to oh.value
     }
 
@@ -1311,7 +1311,7 @@ class ColorfulThermalEngine internal constructor(
         val actualH = IntByReference()
         checkRc(
             lib,
-            lib.colorful_thermal_run(
+            lib.colorocket_thermal_run(
                 h, rgb, width, height, out, SizeT(out.size.toLong()), actualW, actualH
             )
         )
@@ -1332,7 +1332,7 @@ class ColorfulThermalEngine internal constructor(
         val actualH = IntByReference()
         checkRc(
             lib,
-            lib.colorful_thermal_run_ex(
+            lib.colorocket_thermal_run_ex(
                 h, pixels, width, height, SizeT(stride), format.value,
                 out, SizeT(out.size.toLong()), actualW, actualH
             )
@@ -1349,7 +1349,7 @@ class ColorfulThermalEngine internal constructor(
         val methodBuf = ByteArray(64)
         checkRc(
             lib,
-            lib.colorful_thermal_preview(
+            lib.colorocket_thermal_preview(
                 h,
                 planes,
                 width,
@@ -1365,11 +1365,11 @@ class ColorfulThermalEngine internal constructor(
 
     override fun close() {
         handle?.let {
-            lib.colorful_thermal_destroy(it)
+            lib.colorocket_thermal_destroy(it)
             handle = null
         }
     }
 
     private fun requireHandle(): Pointer =
-        handle ?: throw IllegalStateException("ColorfulThermalEngine has been closed")
+        handle ?: throw IllegalStateException("ColorocketThermalEngine has been closed")
 }

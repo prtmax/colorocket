@@ -1,6 +1,8 @@
-// Package colorful provides zero-cgo Go bindings over the colorful C ABI (`libcolorful`)
+//go:build !wasm
+
+// Package colorocket provides zero-cgo Go bindings over the colorocket C ABI (`libcolorocket`)
 // using runtime dynamic loading via github.com/ebitengine/purego.
-package colorful
+package colorocket
 
 import (
 	"fmt"
@@ -9,9 +11,9 @@ import (
 	"unsafe"
 )
 
-// Colorful is the root handle to a dynamically loaded libcolorful instance,
+// Colorocket is the root handle to a dynamically loaded libcolorocket instance,
 // exposing all six isolated API namespaces.
-type Colorful struct {
+type Colorocket struct {
 	Color       *ColorAPI
 	Image       *ImageAPI
 	Halftone    *HalftoneAPI
@@ -26,18 +28,18 @@ type Colorful struct {
 }
 
 // Open resolves (downloading and SHA-256 verifying via EnsureLibrary if needed)
-// and dynamically loads libcolorful at runtime with zero cgo dependency.
-func Open(cfg Config) (*Colorful, error) {
+// and dynamically loads libcolorocket at runtime with zero cgo dependency.
+func Open(cfg Config) (*Colorocket, error) {
 	libPath, err := resolveLibPath(cfg)
 	if err != nil {
 		return nil, err
 	}
 	handle, err := openLibrary(libPath)
 	if err != nil {
-		return nil, fmt.Errorf("failed to load libcolorful from %q: %w", libPath, err)
+		return nil, fmt.Errorf("failed to load libcolorocket from %q: %w", libPath, err)
 	}
 	native := bindNativeLib(handle)
-	c := &Colorful{
+	c := &Colorocket{
 		libPath: libPath,
 		native:  native,
 	}
@@ -50,16 +52,16 @@ func Open(cfg Config) (*Colorful, error) {
 	return c, nil
 }
 
-// Version returns the native libcolorful version string.
-func (c *Colorful) Version() string {
+// Version returns the native libcolorocket version string.
+func (c *Colorocket) Version() string {
 	if c == nil || c.native == nil {
 		return ""
 	}
 	return cStringToGo(c.native.version())
 }
 
-// ModuleDir returns the directory containing the loaded libcolorful shared library.
-func (c *Colorful) ModuleDir() (string, error) {
+// ModuleDir returns the directory containing the loaded libcolorocket shared library.
+func (c *Colorocket) ModuleDir() (string, error) {
 	if c == nil || c.native == nil {
 		return "", &Error{Code: CodeRun, Message: "library is closed"}
 	}
@@ -72,7 +74,7 @@ func (c *Colorful) ModuleDir() (string, error) {
 }
 
 // LibPath returns the resolved filesystem path of the loaded shared library.
-func (c *Colorful) LibPath() string {
+func (c *Colorocket) LibPath() string {
 	if c == nil {
 		return ""
 	}
@@ -80,7 +82,7 @@ func (c *Colorful) LibPath() string {
 }
 
 // Close releases the underlying dynamic library handle.
-func (c *Colorful) Close() error {
+func (c *Colorocket) Close() error {
 	if c == nil {
 		return nil
 	}
@@ -99,7 +101,7 @@ func (c *Colorful) Close() error {
 }
 
 // ---------------------------------------------------------------------------
-// 1. Color Namespace (`colorful_icc_*`)
+// 1. Color Namespace (`colorocket_icc_*`)
 // ---------------------------------------------------------------------------
 
 // ColorAPI provides general ICC color management operations.
@@ -191,7 +193,7 @@ func (a *ColorAPI) CmyToSrgbPreview(
 }
 
 // ---------------------------------------------------------------------------
-// 2. Image Namespace (`colorful_img_*`)
+// 2. Image Namespace (`colorocket_img_*`)
 // ---------------------------------------------------------------------------
 
 // ImageAPI provides general print image processing, orientation, and canvas geometry primitives.
@@ -359,7 +361,7 @@ func (a *ImageAPI) ApplyOrientation(rgb []byte, width, height, orientation int32
 }
 
 // ---------------------------------------------------------------------------
-// 3. Halftone Namespace (`colorful_halftone_*`)
+// 3. Halftone Namespace (`colorocket_halftone_*`)
 // ---------------------------------------------------------------------------
 
 // HalftoneAPI provides dithering and MSB-first 1-bit plane packing/unpacking.
@@ -471,7 +473,7 @@ func (a *HalftoneAPI) UnpackBitsMsb(plane *PackedBitPlane, width uint32) ([]byte
 }
 
 // ---------------------------------------------------------------------------
-// 4. Codec Namespace (`colorful_codec_*`)
+// 4. Codec Namespace (`colorocket_codec_*`)
 // ---------------------------------------------------------------------------
 
 // CodecAPI provides ITU-T T.82 (JBIG-1) and LZO1X compression/decompression codecs.
@@ -542,7 +544,7 @@ func (a *CodecAPI) Lzo1xDecompress(input []byte, expectedLen int) ([]byte, error
 }
 
 // ---------------------------------------------------------------------------
-// 5. Sublimation Namespace (`colorful_sublim_*`)
+// 5. Sublimation Namespace (`colorocket_sublim_*`)
 // ---------------------------------------------------------------------------
 
 // SublimationAPI provides dye-sublimation ribbon plane encoders (Y/M/C/K/O/S/W).
@@ -628,7 +630,7 @@ func (a *SublimationAPI) EncodeWPlane(gray []byte, spec RibbonPlaneSpec) ([]byte
 }
 
 // ---------------------------------------------------------------------------
-// 6. Thermal Namespace (`colorful_thermal_*`)
+// 6. Thermal Namespace (`colorocket_thermal_*`)
 // ---------------------------------------------------------------------------
 
 // ThermalAPI provides the isolated proprietary thermal rgb2cmy pipeline.
@@ -636,7 +638,7 @@ type ThermalAPI struct {
 	n *nativeLib
 }
 
-// DefaultOptions queries colorful_thermal_options_init_ex() and returns a Go ThermalOptions struct.
+// DefaultOptions queries colorocket_thermal_options_init_ex() and returns a Go ThermalOptions struct.
 func (a *ThermalAPI) DefaultOptions() ThermalOptions {
 	var raw cThermalOptions
 	a.n.thermalOptionsInitEx(&raw, unsafe.Sizeof(raw))
@@ -795,7 +797,7 @@ func (a *ThermalAPI) Convert(opts ThermalOptions, rgb []byte, width, height int3
 	return &ThermalResult{Planes: out, Width: ow, Height: oh}, nil
 }
 
-// ThermalEngine wraps an opaque native `colorful_thermal_engine` handle.
+// ThermalEngine wraps an opaque native `colorocket_thermal_engine` handle.
 type ThermalEngine struct {
 	n      *nativeLib
 	handle uintptr

@@ -11,25 +11,25 @@ import 'package:path/path.dart' as p;
 import '../registry.dart';
 
 /// Decoupled default native library release version.
-const String kDefaultNativeVersion = ColorfulRegistry.defaultNativeVersion;
+const String kDefaultNativeVersion = ColorocketRegistry.defaultNativeVersion;
 
 /// Native asset identifier emitted by `hook/build.dart`.
-const String kColorfulAssetName = 'colorful_native';
+const String kColorocketAssetName = 'colorocket_native';
 
 /// User-define / environment variable keys honored by `hook/build.dart`.
-const List<String> kColorfulHookConfigKeys = <String>[
-  ColorfulRegistry.envVariant,
-  ColorfulRegistry.envRegistry,
-  ColorfulRegistry.envNativeVersion,
-  ColorfulRegistry.envLibPath,
-  ColorfulRegistry.envLibDir,
-  ColorfulRegistry.envCacheDir,
-  ColorfulRegistry.envOffline,
+const List<String> kColorocketHookConfigKeys = <String>[
+  ColorocketRegistry.envVariant,
+  ColorocketRegistry.envRegistry,
+  ColorocketRegistry.envNativeVersion,
+  ColorocketRegistry.envLibPath,
+  ColorocketRegistry.envLibDir,
+  ColorocketRegistry.envCacheDir,
+  ColorocketRegistry.envOffline,
 ];
 
 /// Base exception for native binary resolution errors.
-sealed class ColorfulResolverException implements Exception {
-  const ColorfulResolverException(this.message);
+sealed class ColorocketResolverException implements Exception {
+  const ColorocketResolverException(this.message);
 
   final String message;
 
@@ -37,27 +37,27 @@ sealed class ColorfulResolverException implements Exception {
   String toString() => '$runtimeType: $message';
 }
 
-/// Thrown when `COLORFUL_OFFLINE=1` is set and no verified local cache exists.
-final class OfflineCacheMissException extends ColorfulResolverException {
+/// Thrown when `COLOROCKET_OFFLINE=1` is set and no verified local cache exists.
+final class OfflineCacheMissException extends ColorocketResolverException {
   const OfflineCacheMissException(super.message);
 }
 
 /// Thrown when a downloaded artifact's SHA-256 does not match `SHA256SUMS`.
-final class ChecksumMismatchException extends ColorfulResolverException {
+final class ChecksumMismatchException extends ColorocketResolverException {
   const ChecksumMismatchException(super.message);
 }
 
 /// Thrown when an archive violates path safety rules (traversal, symlinks, etc.).
-final class ArchiveSafetyException extends ColorfulResolverException {
+final class ArchiveSafetyException extends ColorocketResolverException {
   const ArchiveSafetyException(super.message);
 }
 
 /// Thrown when local overrides or network downloads fail.
-final class NativeResolutionFailedException extends ColorfulResolverException {
+final class NativeResolutionFailedException extends ColorocketResolverException {
   const NativeResolutionFailedException(super.message);
 }
 
-/// Outcome returned by [ColorfulNativeResolver.resolve].
+/// Outcome returned by [ColorocketNativeResolver.resolve].
 final class ResolvedNativeLibrary {
   const ResolvedNativeLibrary({
     required this.file,
@@ -67,7 +67,7 @@ final class ResolvedNativeLibrary {
   });
 
   final File file;
-  final ColorfulTargetSpec target;
+  final ColorocketTargetSpec target;
   final LinkMode linkMode;
 
   /// True when [file] is a static archive (e.g., Apple iOS `.a` or static
@@ -76,8 +76,8 @@ final class ResolvedNativeLibrary {
 }
 
 /// Describes target naming and layout for a single native platform/arch pair.
-final class ColorfulTargetSpec {
-  const ColorfulTargetSpec({
+final class ColorocketTargetSpec {
+  const ColorocketTargetSpec({
     required this.targetId,
     required this.platform,
     required this.arch,
@@ -102,19 +102,19 @@ final class ColorfulTargetSpec {
     required String version,
     required String variant,
   }) {
-    final ver = ColorfulRegistry.normalizeVersion(version);
-    final v = ColorfulRegistry.resolveVariant(variant: variant);
+    final ver = ColorocketRegistry.normalizeVersion(version);
+    final v = ColorocketRegistry.resolveVariant(variant: variant);
     if (isXcframework) {
-      return v == ColorfulRegistry.defaultVariant
-          ? 'Colorful.xcframework.zip'
-          : 'Colorful-$v.xcframework.zip';
+      return v == ColorocketRegistry.defaultVariant
+          ? 'Colorocket.xcframework.zip'
+          : 'Colorocket-$v.xcframework.zip';
     }
     final ext = isTarGz ? 'tar.gz' : 'zip';
-    return 'colorful-v$ver-$platform-$arch-$v.$ext';
+    return 'colorocket-v$ver-$platform-$arch-$v.$ext';
   }
 
   /// Maps Dart Native Assets `(os, arch, iosSdk)` to a release target spec.
-  static ColorfulTargetSpec? forTarget(
+  static ColorocketTargetSpec? forTarget(
     OS os,
     Architecture arch, {
     IOSSdk? iosSdk,
@@ -127,12 +127,12 @@ final class ColorfulTargetSpec {
         _ => null,
       };
       if (archName == null) return null;
-      return ColorfulTargetSpec(
+      return ColorocketTargetSpec(
         targetId: 'linux-$archName',
         platform: 'linux',
         arch: archName,
         isTarGz: true,
-        libraryFileName: 'libcolorful.so',
+        libraryFileName: 'libcolorocket.so',
       );
     }
 
@@ -144,12 +144,12 @@ final class ColorfulTargetSpec {
         _ => null,
       };
       if (archName == null) return null;
-      return ColorfulTargetSpec(
+      return ColorocketTargetSpec(
         targetId: 'windows-$archName',
         platform: 'windows',
         arch: archName,
         isTarGz: false,
-        libraryFileName: 'colorful.dll',
+        libraryFileName: 'colorocket.dll',
       );
     }
 
@@ -162,12 +162,12 @@ final class ColorfulTargetSpec {
         _ => null,
       };
       if (abi == null) return null;
-      return ColorfulTargetSpec(
+      return ColorocketTargetSpec(
         targetId: 'android-$abi',
         platform: 'android',
         arch: abi,
         isTarGz: true,
-        libraryFileName: 'libcolorful.so',
+        libraryFileName: 'libcolorocket.so',
       );
     }
 
@@ -175,12 +175,12 @@ final class ColorfulTargetSpec {
       if (arch != Architecture.arm64 && arch != Architecture.x64) {
         return null;
       }
-      return const ColorfulTargetSpec(
+      return const ColorocketTargetSpec(
         targetId: 'macos-universal',
         platform: 'macos',
         arch: 'universal',
         isTarGz: true,
-        libraryFileName: 'libcolorful.dylib',
+        libraryFileName: 'libcolorocket.dylib',
         appleSdk: 'macosx',
       );
     }
@@ -191,12 +191,12 @@ final class ColorfulTargetSpec {
         return null;
       }
       final slice = simulator ? 'ios-arm64_x86_64-simulator' : 'ios-arm64';
-      return ColorfulTargetSpec(
+      return ColorocketTargetSpec(
         targetId: 'ios-$slice',
         platform: 'ios',
         arch: slice,
         isTarGz: false,
-        libraryFileName: 'libcolorful.dylib',
+        libraryFileName: 'libcolorocket.dylib',
         isXcframework: true,
         appleSdk: simulator ? 'iphonesimulator' : 'iphoneos',
         appleSlice: slice,
@@ -297,12 +297,12 @@ Future<bool> isStaticArchiveFile(File file) async {
 /// Prebuilt-only native library resolver for `hook/build.dart`.
 ///
 /// Contains ZERO build-from-source logic. Resolution order:
-/// 1. `COLORFUL_LIB_PATH`
-/// 2. `COLORFUL_LIB_DIR` (`{dir}/{variant}/{lib}` then `{dir}/{lib}`)
+/// 1. `COLOROCKET_LIB_PATH`
+/// 2. `COLOROCKET_LIB_DIR` (`{dir}/{variant}/{lib}` then `{dir}/{lib}`)
 /// 3. Verified local cache (`{cacheDir}/v{version}/{variant}/{targetId}`)
-/// 4. Download from `COLORFUL_REGISTRY` + verify SHA-256 against `SHA256SUMS`
-final class ColorfulNativeResolver {
-  ColorfulNativeResolver({
+/// 4. Download from `COLOROCKET_REGISTRY` + verify SHA-256 against `SHA256SUMS`
+final class ColorocketNativeResolver {
+  ColorocketNativeResolver({
     Map<String, String>? environment,
     HttpClient Function()? httpClientFactory,
   })  : environment = environment ?? Platform.environment,
@@ -311,52 +311,52 @@ final class ColorfulNativeResolver {
   final Map<String, String> environment;
   final HttpClient Function() _httpClientFactory;
 
-  /// Effective native version (`COLORFUL_NATIVE_VERSION` or [kDefaultNativeVersion]).
-  String get version => ColorfulRegistry.resolveVersion(environment: environment);
+  /// Effective native version (`COLOROCKET_NATIVE_VERSION` or [kDefaultNativeVersion]).
+  String get version => ColorocketRegistry.resolveVersion(environment: environment);
 
-  /// Effective ICC variant (`COLORFUL_VARIANT` or `moxcms`).
-  String get variant => ColorfulRegistry.resolveVariant(environment: environment);
+  /// Effective ICC variant (`COLOROCKET_VARIANT` or `moxcms`).
+  String get variant => ColorocketRegistry.resolveVariant(environment: environment);
 
-  /// Effective download registry base URL (`COLORFUL_REGISTRY` or GitHub Releases).
+  /// Effective download registry base URL (`COLOROCKET_REGISTRY` or GitHub Releases).
   String get registry =>
-      ColorfulRegistry.resolveRegistryUrl(environment: environment);
+      ColorocketRegistry.resolveRegistryUrl(environment: environment);
 
-  /// Whether offline mode is enabled (`COLORFUL_OFFLINE=1|true`).
+  /// Whether offline mode is enabled (`COLOROCKET_OFFLINE=1|true`).
   bool get isOffline {
-    final raw = environment[ColorfulRegistry.envOffline]?.trim().toLowerCase() ?? '';
+    final raw = environment[ColorocketRegistry.envOffline]?.trim().toLowerCase() ?? '';
     return raw == '1' || raw == 'true';
   }
 
-  /// Resolves the cache root honoring `COLORFUL_CACHE_DIR`.
+  /// Resolves the cache root honoring `COLOROCKET_CACHE_DIR`.
   Directory cacheDirectory() {
-    final override = environment[ColorfulRegistry.envCacheDir]?.trim();
+    final override = environment[ColorocketRegistry.envCacheDir]?.trim();
     if (override != null && override.isNotEmpty) {
       return Directory(override);
     }
     if (Platform.isMacOS) {
       final home = environment['HOME'] ?? '.';
-      return Directory(p.join(home, 'Library', 'Caches', 'colorful'));
+      return Directory(p.join(home, 'Library', 'Caches', 'colorocket'));
     }
     if (Platform.isWindows) {
       final localAppData =
           environment['LOCALAPPDATA'] ?? environment['USERPROFILE'] ?? '.';
-      return Directory(p.join(localAppData, 'colorful', 'cache'));
+      return Directory(p.join(localAppData, 'colorocket', 'cache'));
     }
     final home = environment['HOME'] ?? '.';
-    return Directory(p.join(home, '.cache', 'colorful'));
+    return Directory(p.join(home, '.cache', 'colorocket'));
   }
 
   /// Resolves the prebuilt native library for [target].
   Future<ResolvedNativeLibrary> resolve({
-    required ColorfulTargetSpec target,
+    required ColorocketTargetSpec target,
   }) async {
-    // 1. Direct file override: COLORFUL_LIB_PATH
-    final libPath = environment[ColorfulRegistry.envLibPath]?.trim();
+    // 1. Direct file override: COLOROCKET_LIB_PATH
+    final libPath = environment[ColorocketRegistry.envLibPath]?.trim();
     if (libPath != null && libPath.isNotEmpty) {
       final file = File(libPath);
       if (!file.existsSync()) {
         throw NativeResolutionFailedException(
-          'COLORFUL_LIB_PATH does not exist: $libPath',
+          'COLOROCKET_LIB_PATH does not exist: $libPath',
         );
       }
       final isStatic = await isStaticArchiveFile(file);
@@ -368,14 +368,14 @@ final class ColorfulNativeResolver {
       );
     }
 
-    // 2. Directory override: COLORFUL_LIB_DIR
-    final libDir = environment[ColorfulRegistry.envLibDir]?.trim();
+    // 2. Directory override: COLOROCKET_LIB_DIR
+    final libDir = environment[ColorocketRegistry.envLibDir]?.trim();
     if (libDir != null && libDir.isNotEmpty) {
       final candidates = <String>[
         p.join(libDir, variant, target.libraryFileName),
         p.join(libDir, target.libraryFileName),
-        if (target.isXcframework) p.join(libDir, variant, 'libcolorful.a'),
-        if (target.isXcframework) p.join(libDir, 'libcolorful.a'),
+        if (target.isXcframework) p.join(libDir, variant, 'libcolorocket.a'),
+        if (target.isXcframework) p.join(libDir, 'libcolorocket.a'),
       ];
       for (final candidate in candidates) {
         final file = File(candidate);
@@ -390,7 +390,7 @@ final class ColorfulNativeResolver {
         }
       }
       throw NativeResolutionFailedException(
-        'COLORFUL_LIB_DIR ($libDir) is missing ${target.libraryFileName}',
+        'COLOROCKET_LIB_DIR ($libDir) is missing ${target.libraryFileName}',
       );
     }
 
@@ -430,7 +430,7 @@ final class ColorfulNativeResolver {
 
       if (isOffline) {
         throw OfflineCacheMissException(
-          'COLORFUL_OFFLINE=1 and no verified cache exists at ${dest.path}',
+          'COLOROCKET_OFFLINE=1 and no verified cache exists at ${dest.path}',
         );
       }
 
@@ -452,7 +452,7 @@ final class ColorfulNativeResolver {
 
   Future<File?> _findVerifiedCache(
     Directory dest,
-    ColorfulTargetSpec target,
+    ColorocketTargetSpec target,
   ) async {
     final marker = File(p.join(dest.path, '.complete'));
     if (!marker.existsSync()) {
@@ -482,7 +482,7 @@ final class ColorfulNativeResolver {
   Future<File> _downloadVerifyAndExtract({
     required Directory cache,
     required Directory dest,
-    required ColorfulTargetSpec target,
+    required ColorocketTargetSpec target,
   }) async {
     final asset = target.archiveName(version: version, variant: variant);
     final archiveUrl = Uri.parse('$registry/v$version/$asset');
@@ -550,7 +550,7 @@ final class ColorfulNativeResolver {
   Future<String> _extractTargetLibrary({
     required File archiveFile,
     required Directory destination,
-    required ColorfulTargetSpec target,
+    required ColorocketTargetSpec target,
   }) async {
     final bytes = await archiveFile.readAsBytes();
     final Archive archive;
@@ -594,7 +594,7 @@ final class ColorfulNativeResolver {
     final outFileName = target.isXcframework
         ? (matchedParts.last.endsWith('.a')
             ? matchedParts.last
-            : 'libcolorful.a')
+            : 'libcolorocket.a')
         : target.libraryFileName;
     final targetPath = p.join(destRoot, outFileName);
     if (!p.isWithin(destRoot, targetPath)) {
@@ -610,7 +610,7 @@ final class ColorfulNativeResolver {
   bool _matchesTargetPayload(
     String relPosix,
     List<String> parts,
-    ColorfulTargetSpec target,
+    ColorocketTargetSpec target,
   ) {
     final baseName = parts.last;
     if (!target.isXcframework) {
@@ -620,9 +620,9 @@ final class ColorfulNativeResolver {
     if (slice != null && !parts.contains(slice)) {
       return false;
     }
-    // Match static library (`libcolorful.a`) or framework binary (`Colorful`).
-    return baseName == 'libcolorful.a' ||
-        baseName == 'Colorful' ||
+    // Match static library (`libcolorocket.a`) or framework binary (`Colorocket`).
+    return baseName == 'libcolorocket.a' ||
+        baseName == 'Colorocket' ||
         baseName == target.libraryFileName;
   }
 

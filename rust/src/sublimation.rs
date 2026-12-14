@@ -1,8 +1,8 @@
 use crate::error::{Error, Result};
-use crate::ffi::{ColorfulBuffer, ColorfulRibbonPlaneSpec, RawLibrary, COLORFUL_OK};
+use crate::ffi::{ColorocketBuffer, ColorocketRibbonPlaneSpec, RawLibrary, COLOROCKET_OK};
 use crate::types::{RibbonPlaneSpec, YmcPlanes};
 
-/// Dye-sublimation ribbon plane encoding namespace (`colorful_sublim_*`).
+/// Dye-sublimation ribbon plane encoding namespace (`colorocket_sublim_*`).
 pub struct Sublimation<'a> {
     pub(crate) raw: &'a RawLibrary,
 }
@@ -57,11 +57,11 @@ impl<'a> Sublimation<'a> {
                 gray.len()
             )));
         }
-        let mut out_buf = ColorfulBuffer::default();
+        let mut out_buf = ColorocketBuffer::default();
         let rc = unsafe {
             (self.raw.sublim_encode_k_plane)(gray.as_ptr(), width, height, &mut out_buf)
         };
-        if rc != COLORFUL_OK {
+        if rc != COLOROCKET_OK {
             let _ = self.raw.take_buffer(out_buf);
             return Err(self.raw.check(rc).unwrap_err());
         }
@@ -71,9 +71,9 @@ impl<'a> Sublimation<'a> {
     /// Encode a solid overcoat (O) ribbon plane.
     pub fn encode_o_plane(&self, spec: &RibbonPlaneSpec) -> Result<Vec<u8>> {
         let raw_spec = to_raw_spec(spec);
-        let mut out_buf = ColorfulBuffer::default();
+        let mut out_buf = ColorocketBuffer::default();
         let rc = unsafe { (self.raw.sublim_encode_o_plane)(&raw_spec, &mut out_buf) };
-        if rc != COLORFUL_OK {
+        if rc != COLOROCKET_OK {
             let _ = self.raw.take_buffer(out_buf);
             return Err(self.raw.check(rc).unwrap_err());
         }
@@ -83,11 +83,11 @@ impl<'a> Sublimation<'a> {
     /// Encode a silver (S) ribbon plane from an 8-bit grayscale mask.
     pub fn encode_s_plane(&self, gray: &[u8], spec: &RibbonPlaneSpec) -> Result<Vec<u8>> {
         let raw_spec = to_raw_spec(spec);
-        let mut out_buf = ColorfulBuffer::default();
+        let mut out_buf = ColorocketBuffer::default();
         let rc = unsafe {
             (self.raw.sublim_encode_s_plane)(gray.as_ptr(), gray.len(), &raw_spec, &mut out_buf)
         };
-        if rc != COLORFUL_OK {
+        if rc != COLOROCKET_OK {
             let _ = self.raw.take_buffer(out_buf);
             return Err(self.raw.check(rc).unwrap_err());
         }
@@ -97,11 +97,11 @@ impl<'a> Sublimation<'a> {
     /// Encode a white (W) ribbon plane from an 8-bit grayscale mask.
     pub fn encode_w_plane(&self, gray: &[u8], spec: &RibbonPlaneSpec) -> Result<Vec<u8>> {
         let raw_spec = to_raw_spec(spec);
-        let mut out_buf = ColorfulBuffer::default();
+        let mut out_buf = ColorocketBuffer::default();
         let rc = unsafe {
             (self.raw.sublim_encode_w_plane)(gray.as_ptr(), gray.len(), &raw_spec, &mut out_buf)
         };
-        if rc != COLORFUL_OK {
+        if rc != COLOROCKET_OK {
             let _ = self.raw.take_buffer(out_buf);
             return Err(self.raw.check(rc).unwrap_err());
         }
@@ -109,8 +109,8 @@ impl<'a> Sublimation<'a> {
     }
 }
 
-fn to_raw_spec(spec: &RibbonPlaneSpec) -> ColorfulRibbonPlaneSpec {
-    ColorfulRibbonPlaneSpec {
+fn to_raw_spec(spec: &RibbonPlaneSpec) -> ColorocketRibbonPlaneSpec {
+    ColorocketRibbonPlaneSpec {
         print_side: spec.print_side,
         width: spec.width,
         height: spec.height,

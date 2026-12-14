@@ -1,9 +1,9 @@
-import CColorful
+import CColorocket
 import Foundation
 
 // MARK: - Error & Enums
 
-public enum ColorfulError: Error, LocalizedError, Equatable {
+public enum ColorocketError: Error, LocalizedError, Equatable {
     case invalidArgument(String)
     case bufferTooSmall(String)
     case configuration(String)
@@ -25,20 +25,20 @@ public enum ColorfulError: Error, LocalizedError, Equatable {
         }
     }
 
-    internal static func fromCode(_ code: Int32) -> ColorfulError {
-        let msg = Colorful.lastError()
+    internal static func fromCode(_ code: Int32) -> ColorocketError {
+        let msg = Colorocket.lastError()
         switch code {
-        case COLORFUL_E_ARG:
+        case COLOROCKET_E_ARG:
             return .invalidArgument(msg)
-        case COLORFUL_E_BUFFER:
+        case COLOROCKET_E_BUFFER:
             return .bufferTooSmall(msg)
-        case COLORFUL_E_CONFIG:
+        case COLOROCKET_E_CONFIG:
             return .configuration(msg)
-        case COLORFUL_E_RUN:
+        case COLOROCKET_E_RUN:
             return .runtime(msg)
-        case COLORFUL_E_IO:
+        case COLOROCKET_E_IO:
             return .io(msg)
-        case COLORFUL_E_CODEC:
+        case COLOROCKET_E_CODEC:
             return .codec(msg)
         default:
             return .unknown(code, msg)
@@ -100,9 +100,9 @@ public struct T82Options: OptionSet, Equatable {
         self.rawValue = rawValue
     }
 
-    public static let tpbon = T82Options(rawValue: UInt32(COLORFUL_T82_TPBON))
-    public static let lrltwo = T82Options(rawValue: UInt32(COLORFUL_T82_LRLTWO))
-    public static let `default` = T82Options(rawValue: UInt32(COLORFUL_T82_DEFAULT))
+    public static let tpbon = T82Options(rawValue: UInt32(COLOROCKET_T82_TPBON))
+    public static let lrltwo = T82Options(rawValue: UInt32(COLOROCKET_T82_LRLTWO))
+    public static let `default` = T82Options(rawValue: UInt32(COLOROCKET_T82_DEFAULT))
 }
 
 // MARK: - Shared Data Structures
@@ -114,7 +114,7 @@ public struct ProfileInfo: Equatable {
     public let description: String
     public let channels: UInt32
 
-    internal init(raw: colorful_profile_info) {
+    internal init(raw: colorocket_profile_info) {
         self.colorspace = cCharTupleToString(raw.colorspace)
         self.deviceClass = cCharTupleToString(raw.device_class)
         self.pcs = cCharTupleToString(raw.pcs)
@@ -190,7 +190,7 @@ public struct CanvasRect: Equatable {
         self.height = height
     }
 
-    internal init(raw: colorful_canvas_rect) {
+    internal init(raw: colorocket_canvas_rect) {
         self.x = raw.x
         self.y = raw.y
         self.width = raw.width
@@ -231,8 +231,8 @@ public struct CanvasGeometryRequest: Equatable {
         self.roundPageDims = roundPageDims
     }
 
-    internal func toRaw() -> colorful_canvas_geometry_request {
-        var raw = colorful_canvas_geometry_request()
+    internal func toRaw() -> colorocket_canvas_geometry_request {
+        var raw = colorocket_canvas_geometry_request()
         raw.paper_width_mm = paperWidthMm
         raw.paper_height_mm = paperHeightMm
         raw.dpi_x = dpiX
@@ -259,7 +259,7 @@ public struct CanvasGeometry: Equatable {
     public let slotRects: [CanvasRect]
     public let rotateSource: Bool
 
-    internal init(raw: colorful_canvas_geometry) {
+    internal init(raw: colorocket_canvas_geometry) {
         self.pageWidthPx = raw.page_width_px
         self.pageHeightPx = raw.page_height_px
         self.alignedWidthPx = raw.aligned_width_px
@@ -271,11 +271,11 @@ public struct CanvasGeometry: Equatable {
         self.printableRect = CanvasRect(raw: raw.printable_rect)
         self.rotateSource = raw.rotate_source != 0
 
-        let count = min(Int(raw.slot_count), Int(COLORFUL_MAX_NUP_SLOTS))
+        let count = min(Int(raw.slot_count), Int(COLOROCKET_MAX_NUP_SLOTS))
         var slots: [CanvasRect] = []
         slots.reserveCapacity(count)
         withUnsafeBytes(of: raw.slot_rects) { rawBuf in
-            let ptr = rawBuf.bindMemory(to: colorful_canvas_rect.self)
+            let ptr = rawBuf.bindMemory(to: colorocket_canvas_rect.self)
             for i in 0..<count {
                 slots.append(CanvasRect(raw: ptr[i]))
             }
@@ -308,8 +308,8 @@ public struct RibbonPlaneSpec: Equatable {
         self.halfOffset = halfOffset
     }
 
-    internal func toRaw() -> colorful_ribbon_plane_spec {
-        var raw = colorful_ribbon_plane_spec()
+    internal func toRaw() -> colorocket_ribbon_plane_spec {
+        var raw = colorocket_ribbon_plane_spec()
         raw.print_side = printSide
         raw.width = width
         raw.height = height
@@ -335,7 +335,7 @@ public struct ThermalConfig: Equatable {
     public var cur: Double
     public var dn: Double
 
-    internal init(raw: colorful_thermal) {
+    internal init(raw: colorocket_thermal) {
         self.enabled = raw.enabled != 0
         self.mode = ThermalMode(rawValue: raw.mode) ?? .additive
         self.weight = raw.weight
@@ -349,8 +349,8 @@ public struct ThermalConfig: Equatable {
         self.dn = raw.dn
     }
 
-    internal func toRaw() -> colorful_thermal {
-        var t = colorful_thermal()
+    internal func toRaw() -> colorocket_thermal {
+        var t = colorocket_thermal()
         t.enabled = enabled ? 1 : 0
         t.mode = mode.rawValue
         t.weight = weight
@@ -395,8 +395,8 @@ public struct ThermalOptions {
     public var thermal: (ThermalConfig, ThermalConfig, ThermalConfig)
 
     public init() {
-        var raw = colorful_thermal_options()
-        colorful_thermal_options_init(&raw)
+        var raw = colorocket_thermal_options()
+        colorocket_thermal_options_init(&raw)
         self.frameWidth = raw.frame_width
         self.frameHeight = raw.frame_height
         self.fitEnabled = raw.fit_enabled != 0
@@ -429,9 +429,9 @@ public struct ThermalOptions {
         )
     }
 
-    internal func withRawOptions<R>(_ body: (UnsafePointer<colorful_thermal_options>) throws -> R) rethrows -> R {
-        var raw = colorful_thermal_options()
-        colorful_thermal_options_init_ex(&raw, MemoryLayout<colorful_thermal_options>.size)
+    internal func withRawOptions<R>(_ body: (UnsafePointer<colorocket_thermal_options>) throws -> R) rethrows -> R {
+        var raw = colorocket_thermal_options()
+        colorocket_thermal_options_init_ex(&raw, MemoryLayout<colorocket_thermal_options>.size)
         raw.frame_width = frameWidth
         raw.frame_height = frameHeight
         raw.fit_enabled = fitEnabled ? 1 : 0
@@ -475,7 +475,7 @@ public struct ThermalOptions {
     }
 }
 
-public typealias ColorfulOptions = ThermalOptions
+public typealias ColorocketOptions = ThermalOptions
 
 public struct ThermalOutput: Equatable {
     public let planes: Data
@@ -486,7 +486,7 @@ public struct ThermalOutput: Equatable {
     public var planeSize: Int { width * height }
 }
 
-public typealias ColorfulOutput = ThermalOutput
+public typealias ColorocketOutput = ThermalOutput
 
 // MARK: - Internal Helpers
 
@@ -498,8 +498,8 @@ private func cCharTupleToString<T>(_ tuple: T) -> String {
     }
 }
 
-private func copyAndFreeBuffer(_ buf: inout colorful_buffer) -> Data {
-    defer { colorful_buffer_free(&buf) }
+private func copyAndFreeBuffer(_ buf: inout colorocket_buffer) -> Data {
+    defer { colorocket_buffer_free(&buf) }
     guard let ptr = buf.data, buf.len > 0 else {
         return Data()
     }
@@ -507,8 +507,8 @@ private func copyAndFreeBuffer(_ buf: inout colorful_buffer) -> Data {
 }
 
 private func checkRc(_ rc: Int32) throws {
-    if rc != COLORFUL_OK {
-        throw ColorfulError.fromCode(rc)
+    if rc != COLOROCKET_OK {
+        throw ColorocketError.fromCode(rc)
     }
 }
 
@@ -532,12 +532,12 @@ private func withOptionalRawBytes<R>(_ data: Data?, _ body: (UnsafeRawPointer?, 
 
 // MARK: - Unified Root Handle & 6 Isolated Namespaces
 
-public final class Colorful {
-    public static let defaultRegistry = "https://github.com/prtmax/colorful/releases/download"
-    public static let defaultVersion = "2.0.0"
+public final class Colorocket {
+    public static let defaultRegistry = "https://github.com/prtmax/colorocket/releases/download"
+    public static let defaultVersion = "2.0.1"
     public static let defaultVariant = "moxcms"
 
-    public static let shared = Colorful()
+    public static let shared = Colorocket()
 
     public let color = ColorNamespace()
     public let image = ImageNamespace()
@@ -549,7 +549,7 @@ public final class Colorful {
     public init() {}
 
     public static func resolveRegistry(_ override: String? = nil) -> String {
-        let env = ProcessInfo.processInfo.environment["COLORFUL_REGISTRY"]
+        let env = ProcessInfo.processInfo.environment["COLOROCKET_REGISTRY"]
         let base = (override?.isEmpty == false ? override : nil)
             ?? (env?.isEmpty == false ? env : nil)
             ?? defaultRegistry
@@ -562,27 +562,27 @@ public final class Colorful {
         registry: String? = nil
     ) -> String {
         let ver = version.hasPrefix("v") ? String(version.dropFirst()) : version
-        return "\(resolveRegistry(registry))/v\(ver)/Colorful-v\(ver)-\(variant).xcframework.zip"
+        return "\(resolveRegistry(registry))/v\(ver)/Colorocket-v\(ver)-\(variant).xcframework.zip"
     }
 
     public static func version() -> String {
-        guard let ptr = colorful_version() else { return "" }
+        guard let ptr = colorocket_version() else { return "" }
         return String(cString: ptr)
     }
 
     public static func lastError() -> String {
-        guard let ptr = colorful_last_error() else { return "" }
+        guard let ptr = colorocket_last_error() else { return "" }
         return String(cString: ptr)
     }
 
     public static func lastErrorCode() -> Int32 {
-        colorful_last_error_code()
+        colorocket_last_error_code()
     }
 
     public static func moduleDir() throws -> String {
         var buf = [CChar](repeating: 0, count: 4096)
         let rc = buf.withUnsafeMutableBufferPointer { ptr in
-            colorful_module_dir(ptr.baseAddress, Int32(ptr.count))
+            colorocket_module_dir(ptr.baseAddress, Int32(ptr.count))
         }
         try checkRc(rc)
         return String(cString: buf)
@@ -594,7 +594,7 @@ public final class Colorful {
     public func moduleDir() throws -> String { try Self.moduleDir() }
 }
 
-// MARK: - 1. Color Namespace (`colorful_icc_*`)
+// MARK: - 1. Color Namespace (`colorocket_icc_*`)
 
 public struct ColorNamespace {
     public init() {}
@@ -603,9 +603,9 @@ public struct ColorNamespace {
         iccData: Data,
         backend: IccBackend = .default
     ) throws -> ProfileInfo {
-        var raw = colorful_profile_info()
+        var raw = colorocket_profile_info()
         let rc = iccData.withUnsafeBytes { buf in
-            colorful_icc_probe(
+            colorocket_icc_probe(
                 buf.bindMemory(to: UInt8.self).baseAddress,
                 buf.count,
                 backend.rawValue,
@@ -631,7 +631,7 @@ public struct ColorNamespace {
             dstIcc.withUnsafeBytes { dstBuf in
                 rgbaIn.withUnsafeBytes { inBuf in
                     out.withUnsafeMutableBytes { outBuf in
-                        colorful_icc_transform_rgba(
+                        colorocket_icc_transform_rgba(
                             srcPtr,
                             srcLen,
                             dstBuf.bindMemory(to: UInt8.self).baseAddress,
@@ -670,7 +670,7 @@ public struct ColorNamespace {
                     y.withUnsafeBytes { yBuf in
                         rgbOut.withUnsafeMutableBytes { outBuf in
                             methodBuf.withUnsafeMutableBufferPointer { mPtr in
-                                colorful_icc_cmy_to_srgb_preview(
+                                colorocket_icc_cmy_to_srgb_preview(
                                     iccPtr,
                                     iccLen,
                                     cBuf.bindMemory(to: UInt8.self).baseAddress,
@@ -700,7 +700,7 @@ public struct ColorNamespace {
     }
 }
 
-// MARK: - 2. Image Namespace (`colorful_img_*`)
+// MARK: - 2. Image Namespace (`colorocket_img_*`)
 
 public struct ImageNamespace {
     public init() {}
@@ -709,7 +709,7 @@ public struct ImageNamespace {
         var out = Data(count: pixelCount * 3)
         let rc = rgbaIn.withUnsafeBytes { inBuf in
             out.withUnsafeMutableBytes { outBuf in
-                colorful_img_rgba_to_rgb_white(
+                colorocket_img_rgba_to_rgb_white(
                     inBuf.bindMemory(to: UInt8.self).baseAddress,
                     pixelCount,
                     outBuf.bindMemory(to: UInt8.self).baseAddress,
@@ -732,7 +732,7 @@ public struct ImageNamespace {
                 m.withUnsafeMutableBytes { mBuf in
                     y.withUnsafeMutableBytes { yBuf in
                         k.withUnsafeMutableBytes { kBuf in
-                            colorful_img_rgb_to_cmyk_planes(
+                            colorocket_img_rgb_to_cmyk_planes(
                                 inBuf.bindMemory(to: UInt8.self).baseAddress,
                                 width,
                                 height,
@@ -760,7 +760,7 @@ public struct ImageNamespace {
             c.withUnsafeMutableBytes { cBuf in
                 m.withUnsafeMutableBytes { mBuf in
                     y.withUnsafeMutableBytes { yBuf in
-                        colorful_img_rgb_to_cmy_planes(
+                        colorocket_img_rgb_to_cmy_planes(
                             inBuf.bindMemory(to: UInt8.self).baseAddress,
                             width,
                             height,
@@ -781,7 +781,7 @@ public struct ImageNamespace {
         var out = Data(count: Int(width) * Int(height))
         let rc = rgbIn.withUnsafeBytes { inBuf in
             out.withUnsafeMutableBytes { outBuf in
-                colorful_img_rgb_to_mono_darkness(
+                colorocket_img_rgb_to_mono_darkness(
                     inBuf.bindMemory(to: UInt8.self).baseAddress,
                     width,
                     height,
@@ -798,7 +798,7 @@ public struct ImageNamespace {
         var out = Data(count: Int(width) * Int(height) * 4)
         let rc = rgbaIn.withUnsafeBytes { inBuf in
             out.withUnsafeMutableBytes { outBuf in
-                colorful_img_vertical_line_beautify(
+                colorocket_img_vertical_line_beautify(
                     inBuf.bindMemory(to: UInt8.self).baseAddress,
                     width,
                     height,
@@ -813,8 +813,8 @@ public struct ImageNamespace {
 
     public func computeCanvasGeometry(_ request: CanvasGeometryRequest) throws -> CanvasGeometry {
         var rawReq = request.toRaw()
-        var rawOut = colorful_canvas_geometry()
-        let rc = colorful_img_canvas_geometry(&rawReq, &rawOut)
+        var rawOut = colorocket_canvas_geometry()
+        let rc = colorocket_img_canvas_geometry(&rawReq, &rawOut)
         try checkRc(rc)
         return CanvasGeometry(raw: rawOut)
     }
@@ -822,7 +822,7 @@ public struct ImageNamespace {
     public func exifOrientation(data: Data) throws -> Int32 {
         var orientation: Int32 = 1
         let rc = data.withUnsafeBytes { rawBuf in
-            colorful_img_exif_orientation(rawBuf.baseAddress, rawBuf.count, &orientation)
+            colorocket_img_exif_orientation(rawBuf.baseAddress, rawBuf.count, &orientation)
         }
         try checkRc(rc)
         return orientation
@@ -839,7 +839,7 @@ public struct ImageNamespace {
         var outH: Int32 = 0
         let rc = rgb.withUnsafeBytes { srcBuf in
             out.withUnsafeMutableBytes { dstBuf in
-                colorful_img_apply_orientation(
+                colorocket_img_apply_orientation(
                     srcBuf.bindMemory(to: UInt8.self).baseAddress,
                     width,
                     height,
@@ -856,7 +856,7 @@ public struct ImageNamespace {
     }
 }
 
-// MARK: - 3. Halftone Namespace (`colorful_halftone_*`)
+// MARK: - 3. Halftone Namespace (`colorocket_halftone_*`)
 
 public struct HalftoneNamespace {
     public init() {}
@@ -872,7 +872,7 @@ public struct HalftoneNamespace {
         var out = Data(count: Int(width) * Int(height) * Int(channels))
         let rc = bufIn.withUnsafeBytes { inBuf in
             out.withUnsafeMutableBytes { outBuf in
-                colorful_halftone_dither(
+                colorocket_halftone_dither(
                     algo.rawValue,
                     inBuf.bindMemory(to: UInt8.self).baseAddress,
                     width,
@@ -904,7 +904,7 @@ public struct HalftoneNamespace {
         let rc: Int32 = bufIn.withUnsafeBytes { inBuf in
             out.withUnsafeMutableBytes { outBuf in
                 if carryErrRow.isEmpty {
-                    return colorful_halftone_dither_strip(
+                    return colorocket_halftone_dither_strip(
                         algo.rawValue,
                         inBuf.bindMemory(to: UInt8.self).baseAddress,
                         width,
@@ -920,7 +920,7 @@ public struct HalftoneNamespace {
                     )
                 }
                 return carryErrRow.withUnsafeMutableBufferPointer { carryBuf in
-                    colorful_halftone_dither_strip(
+                    colorocket_halftone_dither_strip(
                         algo.rawValue,
                         inBuf.bindMemory(to: UInt8.self).baseAddress,
                         width,
@@ -971,9 +971,9 @@ public struct HalftoneNamespace {
         rows: UInt32,
         threshold: UInt8 = 128
     ) throws -> PackedBitPlane {
-        var raw = colorful_packed_bit_plane()
+        var raw = colorocket_packed_bit_plane()
         let rc = channelIn.withUnsafeBytes { inBuf in
-            colorful_halftone_pack_bits_msb(
+            colorocket_halftone_pack_bits_msb(
                 inBuf.bindMemory(to: UInt8.self).baseAddress,
                 width,
                 rows,
@@ -981,9 +981,9 @@ public struct HalftoneNamespace {
                 &raw
             )
         }
-        if rc != COLORFUL_OK {
-            colorful_buffer_free(&raw.packed_bits)
-            throw ColorfulError.fromCode(rc)
+        if rc != COLOROCKET_OK {
+            colorocket_buffer_free(&raw.packed_bits)
+            throw ColorocketError.fromCode(rc)
         }
         let packed = copyAndFreeBuffer(&raw.packed_bits)
         return PackedBitPlane(
@@ -999,8 +999,8 @@ public struct HalftoneNamespace {
         var out = Data(count: Int(width) * Int(plane.rows))
         let rc = plane.packedBits.withUnsafeBytes { bitsBuf in
             out.withUnsafeMutableBytes { outBuf in
-                var raw = colorful_packed_bit_plane()
-                raw.packed_bits = colorful_buffer(
+                var raw = colorocket_packed_bit_plane()
+                raw.packed_bits = colorocket_buffer(
                     data: UnsafeMutablePointer(mutating: bitsBuf.bindMemory(to: UInt8.self).baseAddress),
                     len: bitsBuf.count
                 )
@@ -1008,7 +1008,7 @@ public struct HalftoneNamespace {
                 raw.stride = plane.stride
                 raw.rows = plane.rows
                 raw.dot_count = plane.dotCount
-                return colorful_halftone_unpack_bits_msb(
+                return colorocket_halftone_unpack_bits_msb(
                     &raw,
                     width,
                     outBuf.bindMemory(to: UInt8.self).baseAddress,
@@ -1021,7 +1021,7 @@ public struct HalftoneNamespace {
     }
 }
 
-// MARK: - 4. Codec Namespace (`colorful_codec_*`)
+// MARK: - 4. Codec Namespace (`colorocket_codec_*`)
 
 public struct CodecNamespace {
     public init() {}
@@ -1032,9 +1032,9 @@ public struct CodecNamespace {
         rows: UInt32,
         options: T82Options = .default
     ) throws -> Data {
-        var outBuf = colorful_buffer()
+        var outBuf = colorocket_buffer()
         let rc = packedBits.withUnsafeBytes { inBuf in
-            colorful_codec_t82_encode_band(
+            colorocket_codec_t82_encode_band(
                 inBuf.bindMemory(to: UInt8.self).baseAddress,
                 inBuf.count,
                 alignedWidth,
@@ -1043,9 +1043,9 @@ public struct CodecNamespace {
                 &outBuf
             )
         }
-        if rc != COLORFUL_OK {
-            colorful_buffer_free(&outBuf)
-            throw ColorfulError.fromCode(rc)
+        if rc != COLOROCKET_OK {
+            colorocket_buffer_free(&outBuf)
+            throw ColorocketError.fromCode(rc)
         }
         return copyAndFreeBuffer(&outBuf)
     }
@@ -1060,7 +1060,7 @@ public struct CodecNamespace {
         var out = Data(count: outSize)
         let rc = jbigPayload.withUnsafeBytes { inBuf in
             out.withUnsafeMutableBytes { outBuf in
-                colorful_codec_t82_decode_band(
+                colorocket_codec_t82_decode_band(
                     inBuf.bindMemory(to: UInt8.self).baseAddress,
                     inBuf.count,
                     alignedWidth,
@@ -1076,17 +1076,17 @@ public struct CodecNamespace {
     }
 
     public func lzo1xCompress(input: Data) throws -> Data {
-        var outBuf = colorful_buffer()
+        var outBuf = colorocket_buffer()
         let rc = input.withUnsafeBytes { inBuf in
-            colorful_codec_lzo1x_compress(
+            colorocket_codec_lzo1x_compress(
                 inBuf.bindMemory(to: UInt8.self).baseAddress,
                 inBuf.count,
                 &outBuf
             )
         }
-        if rc != COLORFUL_OK {
-            colorful_buffer_free(&outBuf)
-            throw ColorfulError.fromCode(rc)
+        if rc != COLOROCKET_OK {
+            colorocket_buffer_free(&outBuf)
+            throw ColorocketError.fromCode(rc)
         }
         return copyAndFreeBuffer(&outBuf)
     }
@@ -1095,7 +1095,7 @@ public struct CodecNamespace {
         var out = Data(count: expectedLen)
         let rc = input.withUnsafeBytes { inBuf in
             out.withUnsafeMutableBytes { outBuf in
-                colorful_codec_lzo1x_decompress(
+                colorocket_codec_lzo1x_decompress(
                     inBuf.bindMemory(to: UInt8.self).baseAddress,
                     inBuf.count,
                     expectedLen,
@@ -1109,7 +1109,7 @@ public struct CodecNamespace {
     }
 }
 
-// MARK: - 5. Sublimation Namespace (`colorful_sublim_*`)
+// MARK: - 5. Sublimation Namespace (`colorocket_sublim_*`)
 
 public struct SublimationNamespace {
     public init() {}
@@ -1123,7 +1123,7 @@ public struct SublimationNamespace {
             y.withUnsafeMutableBytes { yBuf in
                 m.withUnsafeMutableBytes { mBuf in
                     c.withUnsafeMutableBytes { cBuf in
-                        colorful_sublim_encode_ymc(
+                        colorocket_sublim_encode_ymc(
                             inBuf.bindMemory(to: UInt8.self).baseAddress,
                             width,
                             height,
@@ -1141,71 +1141,71 @@ public struct SublimationNamespace {
     }
 
     public func encodeKPlane(gray: Data, width: UInt32, height: UInt32) throws -> Data {
-        var outBuf = colorful_buffer()
+        var outBuf = colorocket_buffer()
         let rc = gray.withUnsafeBytes { inBuf in
-            colorful_sublim_encode_k_plane(
+            colorocket_sublim_encode_k_plane(
                 inBuf.bindMemory(to: UInt8.self).baseAddress,
                 width,
                 height,
                 &outBuf
             )
         }
-        if rc != COLORFUL_OK {
-            colorful_buffer_free(&outBuf)
-            throw ColorfulError.fromCode(rc)
+        if rc != COLOROCKET_OK {
+            colorocket_buffer_free(&outBuf)
+            throw ColorocketError.fromCode(rc)
         }
         return copyAndFreeBuffer(&outBuf)
     }
 
     public func encodeOPlane(spec: RibbonPlaneSpec) throws -> Data {
         var rawSpec = spec.toRaw()
-        var outBuf = colorful_buffer()
-        let rc = colorful_sublim_encode_o_plane(&rawSpec, &outBuf)
-        if rc != COLORFUL_OK {
-            colorful_buffer_free(&outBuf)
-            throw ColorfulError.fromCode(rc)
+        var outBuf = colorocket_buffer()
+        let rc = colorocket_sublim_encode_o_plane(&rawSpec, &outBuf)
+        if rc != COLOROCKET_OK {
+            colorocket_buffer_free(&outBuf)
+            throw ColorocketError.fromCode(rc)
         }
         return copyAndFreeBuffer(&outBuf)
     }
 
     public func encodeSPlane(gray: Data, spec: RibbonPlaneSpec) throws -> Data {
         var rawSpec = spec.toRaw()
-        var outBuf = colorful_buffer()
+        var outBuf = colorocket_buffer()
         let rc = gray.withUnsafeBytes { inBuf in
-            colorful_sublim_encode_s_plane(
+            colorocket_sublim_encode_s_plane(
                 inBuf.bindMemory(to: UInt8.self).baseAddress,
                 inBuf.count,
                 &rawSpec,
                 &outBuf
             )
         }
-        if rc != COLORFUL_OK {
-            colorful_buffer_free(&outBuf)
-            throw ColorfulError.fromCode(rc)
+        if rc != COLOROCKET_OK {
+            colorocket_buffer_free(&outBuf)
+            throw ColorocketError.fromCode(rc)
         }
         return copyAndFreeBuffer(&outBuf)
     }
 
     public func encodeWPlane(gray: Data, spec: RibbonPlaneSpec) throws -> Data {
         var rawSpec = spec.toRaw()
-        var outBuf = colorful_buffer()
+        var outBuf = colorocket_buffer()
         let rc = gray.withUnsafeBytes { inBuf in
-            colorful_sublim_encode_w_plane(
+            colorocket_sublim_encode_w_plane(
                 inBuf.bindMemory(to: UInt8.self).baseAddress,
                 inBuf.count,
                 &rawSpec,
                 &outBuf
             )
         }
-        if rc != COLORFUL_OK {
-            colorful_buffer_free(&outBuf)
-            throw ColorfulError.fromCode(rc)
+        if rc != COLOROCKET_OK {
+            colorocket_buffer_free(&outBuf)
+            throw ColorocketError.fromCode(rc)
         }
         return copyAndFreeBuffer(&outBuf)
     }
 }
 
-// MARK: - 6. Thermal Namespace (`colorful_thermal_*`)
+// MARK: - 6. Thermal Namespace (`colorocket_thermal_*`)
 
 public struct ThermalNamespace {
     public init() {}
@@ -1215,8 +1215,8 @@ public struct ThermalNamespace {
         srcIcc: Data? = nil,
         dstIcc: Data? = nil,
         backend: IccBackend = .default
-    ) throws -> ColorfulThermalEngine {
-        try ColorfulThermalEngine(options: options, srcIcc: srcIcc, dstIcc: dstIcc, backend: backend)
+    ) throws -> ColorocketThermalEngine {
+        try ColorocketThermalEngine(options: options, srcIcc: srcIcc, dstIcc: dstIcc, backend: backend)
     }
 
     public func convert(
@@ -1233,7 +1233,7 @@ public struct ThermalNamespace {
         let rc: Int32 = options.withRawOptions { optPtr in
             rgb.withUnsafeBytes { inBuf in
                 out.withUnsafeMutableBytes { outBuf in
-                    colorful_thermal_convert(
+                    colorocket_thermal_convert(
                         optPtr,
                         inBuf.bindMemory(to: UInt8.self).baseAddress,
                         width,
@@ -1255,7 +1255,7 @@ public struct ThermalNamespace {
     }
 }
 
-public final class ColorfulThermalEngine {
+public final class ColorocketThermalEngine {
     private var handle: OpaquePointer?
 
     public init(
@@ -1267,15 +1267,15 @@ public final class ColorfulThermalEngine {
         var ptr: OpaquePointer?
         let rc: Int32 = options.withRawOptions { optPtr in
             if backend == .default && (srcIcc == nil || srcIcc!.isEmpty) && (dstIcc == nil || dstIcc!.isEmpty) {
-                ptr = colorful_thermal_create(optPtr)
-                return ptr != nil ? COLORFUL_OK : colorful_last_error_code()
+                ptr = colorocket_thermal_create(optPtr)
+                return ptr != nil ? COLOROCKET_OK : colorocket_last_error_code()
             }
             return withOptionalRawBytes(srcIcc) { srcPtr, srcLen in
                 withOptionalRawBytes(dstIcc) { dstPtr, dstLen in
                     if backend == .default {
-                        return colorful_thermal_create_ex(optPtr, srcPtr, srcLen, dstPtr, dstLen, &ptr)
+                        return colorocket_thermal_create_ex(optPtr, srcPtr, srcLen, dstPtr, dstLen, &ptr)
                     }
-                    return colorful_thermal_create_with_backend(
+                    return colorocket_thermal_create_with_backend(
                         optPtr,
                         srcPtr,
                         srcLen,
@@ -1287,15 +1287,15 @@ public final class ColorfulThermalEngine {
                 }
             }
         }
-        if rc != COLORFUL_OK || ptr == nil {
-            throw ColorfulError.fromCode(rc == COLORFUL_OK ? COLORFUL_E_RUN : rc)
+        if rc != COLOROCKET_OK || ptr == nil {
+            throw ColorocketError.fromCode(rc == COLOROCKET_OK ? COLOROCKET_E_RUN : rc)
         }
         self.handle = ptr
     }
 
     public func close() {
         if let h = handle {
-            colorful_thermal_destroy(h)
+            colorocket_thermal_destroy(h)
             handle = nil
         }
     }
@@ -1305,20 +1305,20 @@ public final class ColorfulThermalEngine {
     }
 
     public var describe: String {
-        guard let h = handle, let ptr = colorful_thermal_describe(h) else { return "" }
+        guard let h = handle, let ptr = colorocket_thermal_describe(h) else { return "" }
         return String(cString: ptr)
     }
 
     public var notes: String {
-        guard let h = handle, let ptr = colorful_thermal_notes(h) else { return "" }
+        guard let h = handle, let ptr = colorocket_thermal_notes(h) else { return "" }
         return String(cString: ptr)
     }
 
     public func outSize(inputWidth: Int32, inputHeight: Int32) throws -> (width: Int, height: Int) {
-        guard let h = handle else { throw ColorfulError.runtime("engine destroyed") }
+        guard let h = handle else { throw ColorocketError.runtime("engine destroyed") }
         var outW: Int32 = 0
         var outH: Int32 = 0
-        let rc = colorful_thermal_out_size(h, inputWidth, inputHeight, &outW, &outH)
+        let rc = colorocket_thermal_out_size(h, inputWidth, inputHeight, &outW, &outH)
         try checkRc(rc)
         return (Int(outW), Int(outH))
     }
@@ -1328,14 +1328,14 @@ public final class ColorfulThermalEngine {
         width: Int32,
         height: Int32
     ) throws -> ThermalOutput {
-        guard let h = handle else { throw ColorfulError.runtime("engine destroyed") }
+        guard let h = handle else { throw ColorocketError.runtime("engine destroyed") }
         let (outW, outH) = try outSize(inputWidth: width, inputHeight: height)
         var out = Data(count: outW * outH * 3)
         var actualW: Int32 = 0
         var actualH: Int32 = 0
         let rc = rgb.withUnsafeBytes { srcBuf in
             out.withUnsafeMutableBytes { dstBuf in
-                colorful_thermal_run(
+                colorocket_thermal_run(
                     h,
                     srcBuf.bindMemory(to: UInt8.self).baseAddress,
                     width,
@@ -1358,14 +1358,14 @@ public final class ColorfulThermalEngine {
         stride: Int = 0,
         format: PixelFormat = .rgb8
     ) throws -> ThermalOutput {
-        guard let h = handle else { throw ColorfulError.runtime("engine destroyed") }
+        guard let h = handle else { throw ColorocketError.runtime("engine destroyed") }
         let (outW, outH) = try outSize(inputWidth: width, inputHeight: height)
         var out = Data(count: outW * outH * 3)
         var actualW: Int32 = 0
         var actualH: Int32 = 0
         let rc = pixels.withUnsafeBytes { srcBuf in
             out.withUnsafeMutableBytes { dstBuf in
-                colorful_thermal_run_ex(
+                colorocket_thermal_run_ex(
                     h,
                     srcBuf.bindMemory(to: UInt8.self).baseAddress,
                     width,
@@ -1388,13 +1388,13 @@ public final class ColorfulThermalEngine {
     }
 
     public func preview(planes: Data, width: Int32, height: Int32) throws -> PreviewImage {
-        guard let h = handle else { throw ColorfulError.runtime("engine destroyed") }
+        guard let h = handle else { throw ColorocketError.runtime("engine destroyed") }
         var rgbOut = Data(count: Int(width) * Int(height) * 3)
         var methodBuf = [CChar](repeating: 0, count: 64)
         let rc = planes.withUnsafeBytes { srcBuf in
             rgbOut.withUnsafeMutableBytes { dstBuf in
                 methodBuf.withUnsafeMutableBufferPointer { mPtr in
-                    colorful_thermal_preview(
+                    colorocket_thermal_preview(
                         h,
                         srcBuf.bindMemory(to: UInt8.self).baseAddress,
                         width,
@@ -1417,4 +1417,4 @@ public final class ColorfulThermalEngine {
     }
 }
 
-public typealias ColorfulEngine = ColorfulThermalEngine
+public typealias ColorocketEngine = ColorocketThermalEngine

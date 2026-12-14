@@ -1,4 +1,6 @@
-package colorful
+//go:build !wasm
+
+package colorocket
 
 import (
 	"bytes"
@@ -7,7 +9,7 @@ import (
 	"github.com/ebitengine/purego"
 )
 
-// C ABI struct mirrors matching c/include/colorful/colorful.h.
+// C ABI struct mirrors matching c/include/colorocket/colorocket.h.
 
 type cBuffer struct {
 	data *byte
@@ -180,60 +182,60 @@ func bindNativeLib(handle uintptr) *nativeLib {
 	n := &nativeLib{handle: handle}
 
 	// Core / Memory
-	purego.RegisterLibFunc(&n.version, handle, "colorful_version")
-	purego.RegisterLibFunc(&n.lastError, handle, "colorful_last_error")
-	purego.RegisterLibFunc(&n.lastErrorCode, handle, "colorful_last_error_code")
-	purego.RegisterLibFunc(&n.moduleDir, handle, "colorful_module_dir")
-	purego.RegisterLibFunc(&n.bufferFree, handle, "colorful_buffer_free")
+	purego.RegisterLibFunc(&n.version, handle, "colorocket_version")
+	purego.RegisterLibFunc(&n.lastError, handle, "colorocket_last_error")
+	purego.RegisterLibFunc(&n.lastErrorCode, handle, "colorocket_last_error_code")
+	purego.RegisterLibFunc(&n.moduleDir, handle, "colorocket_module_dir")
+	purego.RegisterLibFunc(&n.bufferFree, handle, "colorocket_buffer_free")
 
 	// General ICC
-	purego.RegisterLibFunc(&n.iccProbe, handle, "colorful_icc_probe")
-	purego.RegisterLibFunc(&n.iccTransformRgba, handle, "colorful_icc_transform_rgba")
-	purego.RegisterLibFunc(&n.iccCmyToSrgbPreview, handle, "colorful_icc_cmy_to_srgb_preview")
+	purego.RegisterLibFunc(&n.iccProbe, handle, "colorocket_icc_probe")
+	purego.RegisterLibFunc(&n.iccTransformRgba, handle, "colorocket_icc_transform_rgba")
+	purego.RegisterLibFunc(&n.iccCmyToSrgbPreview, handle, "colorocket_icc_cmy_to_srgb_preview")
 
 	// General Image & Geometry
-	purego.RegisterLibFunc(&n.imgRgbaToRgbWhite, handle, "colorful_img_rgba_to_rgb_white")
-	purego.RegisterLibFunc(&n.imgRgbToCmykPlanes, handle, "colorful_img_rgb_to_cmyk_planes")
-	purego.RegisterLibFunc(&n.imgRgbToCmyPlanes, handle, "colorful_img_rgb_to_cmy_planes")
-	purego.RegisterLibFunc(&n.imgRgbToMonoDarkness, handle, "colorful_img_rgb_to_mono_darkness")
-	purego.RegisterLibFunc(&n.imgVerticalLineBeautify, handle, "colorful_img_vertical_line_beautify")
-	purego.RegisterLibFunc(&n.imgCanvasGeometry, handle, "colorful_img_canvas_geometry")
-	purego.RegisterLibFunc(&n.imgExifOrientation, handle, "colorful_img_exif_orientation")
-	purego.RegisterLibFunc(&n.imgApplyOrientation, handle, "colorful_img_apply_orientation")
+	purego.RegisterLibFunc(&n.imgRgbaToRgbWhite, handle, "colorocket_img_rgba_to_rgb_white")
+	purego.RegisterLibFunc(&n.imgRgbToCmykPlanes, handle, "colorocket_img_rgb_to_cmyk_planes")
+	purego.RegisterLibFunc(&n.imgRgbToCmyPlanes, handle, "colorocket_img_rgb_to_cmy_planes")
+	purego.RegisterLibFunc(&n.imgRgbToMonoDarkness, handle, "colorocket_img_rgb_to_mono_darkness")
+	purego.RegisterLibFunc(&n.imgVerticalLineBeautify, handle, "colorocket_img_vertical_line_beautify")
+	purego.RegisterLibFunc(&n.imgCanvasGeometry, handle, "colorocket_img_canvas_geometry")
+	purego.RegisterLibFunc(&n.imgExifOrientation, handle, "colorocket_img_exif_orientation")
+	purego.RegisterLibFunc(&n.imgApplyOrientation, handle, "colorocket_img_apply_orientation")
 
 	// Halftoning & Bit Packing
-	purego.RegisterLibFunc(&n.halftoneDither, handle, "colorful_halftone_dither")
-	purego.RegisterLibFunc(&n.halftoneDitherStrip, handle, "colorful_halftone_dither_strip")
-	purego.RegisterLibFunc(&n.halftonePackBitsMsb, handle, "colorful_halftone_pack_bits_msb")
-	purego.RegisterLibFunc(&n.halftoneUnpackBitsMsb, handle, "colorful_halftone_unpack_bits_msb")
+	purego.RegisterLibFunc(&n.halftoneDither, handle, "colorocket_halftone_dither")
+	purego.RegisterLibFunc(&n.halftoneDitherStrip, handle, "colorocket_halftone_dither_strip")
+	purego.RegisterLibFunc(&n.halftonePackBitsMsb, handle, "colorocket_halftone_pack_bits_msb")
+	purego.RegisterLibFunc(&n.halftoneUnpackBitsMsb, handle, "colorocket_halftone_unpack_bits_msb")
 
 	// Print Compression Codecs
-	purego.RegisterLibFunc(&n.codecT82EncodeBand, handle, "colorful_codec_t82_encode_band")
-	purego.RegisterLibFunc(&n.codecT82DecodeBand, handle, "colorful_codec_t82_decode_band")
-	purego.RegisterLibFunc(&n.codecLzo1xCompress, handle, "colorful_codec_lzo1x_compress")
-	purego.RegisterLibFunc(&n.codecLzo1xDecompress, handle, "colorful_codec_lzo1x_decompress")
+	purego.RegisterLibFunc(&n.codecT82EncodeBand, handle, "colorocket_codec_t82_encode_band")
+	purego.RegisterLibFunc(&n.codecT82DecodeBand, handle, "colorocket_codec_t82_decode_band")
+	purego.RegisterLibFunc(&n.codecLzo1xCompress, handle, "colorocket_codec_lzo1x_compress")
+	purego.RegisterLibFunc(&n.codecLzo1xDecompress, handle, "colorocket_codec_lzo1x_decompress")
 
 	// Sublimation Planes
-	purego.RegisterLibFunc(&n.sublimEncodeYmc, handle, "colorful_sublim_encode_ymc")
-	purego.RegisterLibFunc(&n.sublimEncodeKPlane, handle, "colorful_sublim_encode_k_plane")
-	purego.RegisterLibFunc(&n.sublimEncodeOPlane, handle, "colorful_sublim_encode_o_plane")
-	purego.RegisterLibFunc(&n.sublimEncodeSPlane, handle, "colorful_sublim_encode_s_plane")
-	purego.RegisterLibFunc(&n.sublimEncodeWPlane, handle, "colorful_sublim_encode_w_plane")
+	purego.RegisterLibFunc(&n.sublimEncodeYmc, handle, "colorocket_sublim_encode_ymc")
+	purego.RegisterLibFunc(&n.sublimEncodeKPlane, handle, "colorocket_sublim_encode_k_plane")
+	purego.RegisterLibFunc(&n.sublimEncodeOPlane, handle, "colorocket_sublim_encode_o_plane")
+	purego.RegisterLibFunc(&n.sublimEncodeSPlane, handle, "colorocket_sublim_encode_s_plane")
+	purego.RegisterLibFunc(&n.sublimEncodeWPlane, handle, "colorocket_sublim_encode_w_plane")
 
 	// Proprietary Thermal rgb2cmy
-	purego.RegisterLibFunc(&n.thermalOptionsInit, handle, "colorful_thermal_options_init")
-	purego.RegisterLibFunc(&n.thermalOptionsInitEx, handle, "colorful_thermal_options_init_ex")
-	purego.RegisterLibFunc(&n.thermalCreate, handle, "colorful_thermal_create")
-	purego.RegisterLibFunc(&n.thermalCreateEx, handle, "colorful_thermal_create_ex")
-	purego.RegisterLibFunc(&n.thermalCreateWithBackend, handle, "colorful_thermal_create_with_backend")
-	purego.RegisterLibFunc(&n.thermalDestroy, handle, "colorful_thermal_destroy")
-	purego.RegisterLibFunc(&n.thermalDescribe, handle, "colorful_thermal_describe")
-	purego.RegisterLibFunc(&n.thermalNotes, handle, "colorful_thermal_notes")
-	purego.RegisterLibFunc(&n.thermalOutSize, handle, "colorful_thermal_out_size")
-	purego.RegisterLibFunc(&n.thermalRun, handle, "colorful_thermal_run")
-	purego.RegisterLibFunc(&n.thermalRunEx, handle, "colorful_thermal_run_ex")
-	purego.RegisterLibFunc(&n.thermalPreview, handle, "colorful_thermal_preview")
-	purego.RegisterLibFunc(&n.thermalConvert, handle, "colorful_thermal_convert")
+	purego.RegisterLibFunc(&n.thermalOptionsInit, handle, "colorocket_thermal_options_init")
+	purego.RegisterLibFunc(&n.thermalOptionsInitEx, handle, "colorocket_thermal_options_init_ex")
+	purego.RegisterLibFunc(&n.thermalCreate, handle, "colorocket_thermal_create")
+	purego.RegisterLibFunc(&n.thermalCreateEx, handle, "colorocket_thermal_create_ex")
+	purego.RegisterLibFunc(&n.thermalCreateWithBackend, handle, "colorocket_thermal_create_with_backend")
+	purego.RegisterLibFunc(&n.thermalDestroy, handle, "colorocket_thermal_destroy")
+	purego.RegisterLibFunc(&n.thermalDescribe, handle, "colorocket_thermal_describe")
+	purego.RegisterLibFunc(&n.thermalNotes, handle, "colorocket_thermal_notes")
+	purego.RegisterLibFunc(&n.thermalOutSize, handle, "colorocket_thermal_out_size")
+	purego.RegisterLibFunc(&n.thermalRun, handle, "colorocket_thermal_run")
+	purego.RegisterLibFunc(&n.thermalRunEx, handle, "colorocket_thermal_run_ex")
+	purego.RegisterLibFunc(&n.thermalPreview, handle, "colorocket_thermal_preview")
+	purego.RegisterLibFunc(&n.thermalConvert, handle, "colorocket_thermal_convert")
 
 	return n
 }

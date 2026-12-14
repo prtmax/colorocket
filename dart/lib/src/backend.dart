@@ -7,8 +7,8 @@ import 'registry.dart';
 import 'types.dart';
 
 /// Platform-agnostic backend contract implemented by native FFI and Web WASM.
-abstract class ColorfulBackend {
-  ColorfulConfig get config;
+abstract class ColorocketBackend {
+  ColorocketConfig get config;
 
   String version();
 
@@ -215,7 +215,7 @@ abstract class ColorfulBackend {
   Future<Uint8List> encodeWPlane(Uint8List gray, RibbonPlaneSpec spec);
 
   // ---- thermal ----
-  ColorfulThermalEngineBackend createThermalEngine({
+  ColorocketThermalEngineBackend createThermalEngine({
     ThermalOptions? options,
     Uint8List? srcIcc,
     Uint8List? dstIcc,
@@ -224,7 +224,7 @@ abstract class ColorfulBackend {
 }
 
 /// Platform-agnostic backend contract for an isolated thermal `rgb2cmy` engine.
-abstract class ColorfulThermalEngineBackend {
+abstract class ColorocketThermalEngineBackend {
   bool get isDisposed;
 
   ThermalSize outSize(int inWidth, int inHeight);
@@ -256,8 +256,8 @@ abstract class ColorfulThermalEngineBackend {
   void dispose();
 }
 
-/// Opens the platform-appropriate [ColorfulBackend] (native FFI or Web WASM).
-ColorfulBackend openPlatformBackend({
+/// Opens the platform-appropriate [ColorocketBackend] (native FFI or Web WASM).
+ColorocketBackend openPlatformBackend({
   String? registry,
   String? variant,
   String? version,

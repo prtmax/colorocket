@@ -1,6 +1,6 @@
-//go:build unix
+//go:build unix && !wasm
 
-package colorful
+package colorocket
 
 import "github.com/ebitengine/purego"
 

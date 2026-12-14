@@ -1,18 +1,18 @@
 #!/usr/bin/env node
 /**
- * HarmonyOS (OHOS) build-time native library staging helper for Colorful.
+ * HarmonyOS (OHOS) build-time native library staging helper for Colorocket.
  *
- * Downloads prebuilt `colorful-v{ver}-ohos-{abi}-{variant}.tar.gz` archives
- * (`arm64-v8a` and `x86_64`) from `COLORFUL_REGISTRY`, verifies SHA-256 against
- * `SHA256SUMS`, caches locally, and extracts `libcolorful.so` into
- * `<outDir>/<abi>/libcolorful.so` (default: `entry/libs/<abi>/libcolorful.so`).
+ * Downloads prebuilt `colorocket-v{ver}-ohos-{abi}-{variant}.tar.gz` archives
+ * (`arm64-v8a` and `x86_64`) from `COLOROCKET_REGISTRY`, verifies SHA-256 against
+ * `SHA256SUMS`, caches locally, and extracts `libcolorocket.so` into
+ * `<outDir>/<abi>/libcolorocket.so` (default: `entry/libs/<abi>/libcolorocket.so`).
  *
  * Usage in `hvigorfile.ts`:
  *   import { stageOhosLibraries } from './node_modules/.../stage_ohos.mjs';
  *   await stageOhosLibraries({ outDir: 'entry/libs' });
  *
  * CLI usage:
- *   node dart/ohos/stage_ohos.mjs [--out-dir entry/libs] [--variant moxcms] [--version 2.0.0]
+ *   node dart/ohos/stage_ohos.mjs [--out-dir entry/libs] [--variant moxcms] [--version 2.0.1]
  */
 
 import { createHash } from 'node:crypto';
@@ -29,19 +29,19 @@ import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const DEFAULT_NATIVE_VERSION = '2.0.0';
+export const DEFAULT_NATIVE_VERSION = '2.0.1';
 export const DEFAULT_REGISTRY =
-  'https://github.com/prtmax/colorful/releases/download';
+  'https://github.com/prtmax/colorocket/releases/download';
 export const DEFAULT_VARIANT = 'moxcms';
 export const SUPPORTED_VARIANTS = new Set(['moxcms', 'lcms2', 'dual']);
 export const DEFAULT_ABIS = ['arm64-v8a', 'x86_64'];
 
 function resolveCacheDir(cacheDir) {
   if (cacheDir && cacheDir.trim()) return cacheDir.trim();
-  if (process.env.COLORFUL_CACHE_DIR?.trim()) {
-    return process.env.COLORFUL_CACHE_DIR.trim();
+  if (process.env.COLOROCKET_CACHE_DIR?.trim()) {
+    return process.env.COLOROCKET_CACHE_DIR.trim();
   }
-  return join(homedir(), '.cache', 'colorful');
+  return join(homedir(), '.cache', 'colorocket');
 }
 
 function sha256Buffer(buf) {
@@ -70,31 +70,31 @@ async function fetchBuffer(url) {
 }
 
 /**
- * Stages prebuilt HarmonyOS `libcolorful.so` binaries for each ABI.
+ * Stages prebuilt HarmonyOS `libcolorocket.so` binaries for each ABI.
  */
 export async function stageOhosLibraries(options = {}) {
   const version = (
     options.version ||
-    process.env.COLORFUL_NATIVE_VERSION ||
+    process.env.COLOROCKET_NATIVE_VERSION ||
     DEFAULT_NATIVE_VERSION
   )
     .trim()
     .replace(/^v/, '');
   const variant = (
     options.variant ||
-    process.env.COLORFUL_VARIANT ||
+    process.env.COLOROCKET_VARIANT ||
     DEFAULT_VARIANT
   )
     .trim()
     .toLowerCase();
   if (!SUPPORTED_VARIANTS.has(variant)) {
     throw new Error(
-      `Unsupported COLORFUL_VARIANT "${variant}". Expected one of: moxcms, lcms2, dual`
+      `Unsupported COLOROCKET_VARIANT "${variant}". Expected one of: moxcms, lcms2, dual`
     );
   }
   const registry = (
     options.registry ||
-    process.env.COLORFUL_REGISTRY ||
+    process.env.COLOROCKET_REGISTRY ||
     DEFAULT_REGISTRY
   )
     .trim()
@@ -104,16 +104,16 @@ export async function stageOhosLibraries(options = {}) {
   const cacheRoot = resolveCacheDir(options.cacheDir);
   const offline =
     options.offline === true ||
-    process.env.COLORFUL_OFFLINE === '1' ||
-    process.env.COLORFUL_OFFLINE === 'true';
+    process.env.COLOROCKET_OFFLINE === '1' ||
+    process.env.COLOROCKET_OFFLINE === 'true';
 
   let sumsText = null;
   const staged = {};
 
   for (const abi of abis) {
-    const asset = `colorful-v${version}-ohos-${abi}-${variant}.tar.gz`;
+    const asset = `colorocket-v${version}-ohos-${abi}-${variant}.tar.gz`;
     const cacheDir = join(cacheRoot, `v${version}`, variant, `ohos-${abi}`);
-    const cachedLib = join(cacheDir, 'libcolorful.so');
+    const cachedLib = join(cacheDir, 'libcolorocket.so');
     const markerFile = join(cacheDir, '.complete');
 
     let ready = false;
@@ -128,7 +128,7 @@ export async function stageOhosLibraries(options = {}) {
     if (!ready) {
       if (offline) {
         throw new Error(
-          `COLORFUL_OFFLINE=1 and no verified OHOS cache at ${cacheDir}`
+          `COLOROCKET_OFFLINE=1 and no verified OHOS cache at ${cacheDir}`
         );
       }
       if (sumsText === null) {
@@ -157,12 +157,12 @@ export async function stageOhosLibraries(options = {}) {
         mkdirSync(tmpExtract, { recursive: true });
         execFileSync('tar', ['-xzf', tmpArchive, '-C', tmpExtract]);
         const candidates = [
-          join(tmpExtract, 'lib', 'libcolorful.so'),
-          join(tmpExtract, 'libcolorful.so'),
+          join(tmpExtract, 'lib', 'libcolorocket.so'),
+          join(tmpExtract, 'libcolorocket.so'),
         ];
         const found = candidates.find((c) => existsSync(c));
         if (!found) {
-          throw new Error(`libcolorful.so not found inside ${asset}`);
+          throw new Error(`libcolorocket.so not found inside ${asset}`);
         }
         copyFileSync(found, cachedLib);
         const libHash = sha256Buffer(readFileSync(cachedLib));
@@ -175,7 +175,7 @@ export async function stageOhosLibraries(options = {}) {
 
     const destDir = join(outDir, abi);
     mkdirSync(destDir, { recursive: true });
-    const destLib = join(destDir, 'libcolorful.so');
+    const destLib = join(destDir, 'libcolorocket.so');
     copyFileSync(cachedLib, destLib);
     staged[abi] = destLib;
   }

@@ -1,14 +1,14 @@
-export declare const DEFAULT_REGISTRY: "https://github.com/prtmax/colorful/releases/download";
-export declare const DEFAULT_NATIVE_VERSION: "2.0.0";
-export declare const DEFAULT_VERSION: "2.0.0";
+export declare const DEFAULT_REGISTRY: "https://github.com/prtmax/colorocket/releases/download";
+export declare const DEFAULT_NATIVE_VERSION: "2.0.1";
+export declare const DEFAULT_VERSION: "2.0.1";
 export declare const DEFAULT_VARIANT: "moxcms";
 
-export type ColorfulVariant = "moxcms" | "lcms2" | "dual";
+export type ColorocketVariant = "moxcms" | "lcms2" | "dual";
 export declare function resolveRegistry(registry?: string): string;
-export declare function resolveVariant(variant?: string): ColorfulVariant;
+export declare function resolveVariant(variant?: string): ColorocketVariant;
 export declare function resolveVersion(version?: string): string;
 
-export declare const ColorfulErrorCode: {
+export declare const ColorocketErrorCode: {
   readonly Ok: 0;
   readonly Arg: 1;
   readonly Buffer: 2;
@@ -17,7 +17,7 @@ export declare const ColorfulErrorCode: {
   readonly Io: 5;
   readonly Codec: 6;
 };
-export type ColorfulErrorCode = (typeof ColorfulErrorCode)[keyof typeof ColorfulErrorCode];
+export type ColorocketErrorCode = (typeof ColorocketErrorCode)[keyof typeof ColorocketErrorCode];
 
 export declare const PixelFormat: {
   readonly RGB8: 0;
@@ -189,9 +189,9 @@ export interface WasmPackedBitPlane {
 }
 
 /**
- * Exact shape of the `wasm-bindgen` module exported by `colorful-wasm` (`colorful_wasm.wasm`).
+ * Exact shape of the `wasm-bindgen` module exported by `colorocket-wasm` (`colorocket_wasm.wasm`).
  */
-export interface ColorfulWasmExports {
+export interface ColorocketWasmExports {
   default?: (moduleOrPath?: unknown) => Promise<unknown>;
   version(): string;
   iccTransformRgba(
@@ -302,16 +302,16 @@ export interface ColorfulWasmExports {
   ): Uint8Array;
 }
 
-export interface ColorfulInitOptions {
+export interface ColorocketInitOptions {
   /** Pre-imported `wasm-bindgen` JS glue module. */
-  wasmModule?: ColorfulWasmExports;
-  /** URL, Response, BufferSource, or WebAssembly.Module for `colorful_wasm.wasm`. */
+  wasmModule?: ColorocketWasmExports;
+  /** URL, Response, BufferSource, or WebAssembly.Module for `colorocket_wasm.wasm`. */
   wasmUrl?: string | URL | Response | BufferSource | WebAssembly.Module;
   /** URL of the `wasm-bindgen` JS glue file when `wasmModule` is not passed directly. */
   jsUrl?: string;
-  /** Release registry base URL (overrides `COLORFUL_REGISTRY` env var). */
+  /** Release registry base URL (overrides `COLOROCKET_REGISTRY` env var). */
   registry?: string;
-  /** Release version string (default `"2.0.0"`). */
+  /** Release version string (default `"2.0.1"`). */
   version?: string;
 }
 
@@ -398,7 +398,7 @@ export declare class SublimationNamespace {
   encodeWPlane(gray: Uint8Array, spec: RibbonPlaneSpec): Uint8Array;
 }
 
-export declare class ColorfulThermalEngine {
+export declare class ColorocketThermalEngine {
   run(rgb: Uint8Array, width: number, height: number): Uint8Array;
   runEx(
     pixels: Uint8Array,
@@ -419,10 +419,10 @@ export declare class ThermalNamespace {
     stride?: number,
     format?: PixelFormat
   ): Uint8Array;
-  createEngine(dstIcc: Uint8Array, options?: ThermalOptions): ColorfulThermalEngine;
+  createEngine(dstIcc: Uint8Array, options?: ThermalOptions): ColorocketThermalEngine;
 }
 
-export declare class Colorful {
+export declare class Colorocket {
   readonly color: ColorNamespace;
   readonly image: ImageNamespace;
   readonly halftone: HalftoneNamespace;
@@ -430,11 +430,38 @@ export declare class Colorful {
   readonly sublimation: SublimationNamespace;
   readonly thermal: ThermalNamespace;
 
-  constructor(exports: ColorfulWasmExports);
-  static init(options?: ColorfulInitOptions): Promise<Colorful>;
+  constructor(exports: ColorocketWasmExports);
+  static init(options?: ColorocketInitOptions): Promise<Colorocket>;
   version(): string;
 }
 
 export declare function resolveRegistry(registry?: string): string;
 export declare function wasmArtifactUrl(version?: string, registry?: string): string;
 export declare function wasmBinaryUrl(version?: string, registry?: string): string;
+
+export interface ColorocketNodeInitOptions extends ColorocketInitOptions {
+  /** Explicit path to `libcolorocket.so` / `libcolorocket.dylib` / `colorocket.dll`. */
+  libPath?: string;
+  /** ICC backend variant (`"moxcms"` default, `"lcms2"`, or `"dual"`). */
+  variant?: ColorocketVariant;
+  /** Local cache directory (overrides `COLOROCKET_CACHE_DIR`). */
+  cacheDir?: string;
+  /** Force WASM backend even on Node.js. */
+  preferWasm?: boolean;
+}
+
+export declare function nativeArtifactUrl(
+  version?: string,
+  platform?: string,
+  arch?: string,
+  variant?: string,
+  registry?: string
+): string;
+
+export declare function ensureNativeLibrary(options?: {
+  version?: string;
+  variant?: string;
+  registry?: string;
+  cacheDir?: string;
+  verifySha256?: boolean;
+}): Promise<string>;

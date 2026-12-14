@@ -1,4 +1,4 @@
-module github.com/prtmax/colorful/go
+module github.com/prtmax/colorocket/go
 
 go 1.25.0
 

@@ -1,10 +1,10 @@
 use std::ffi::c_char;
 
 use crate::error::{Error, Result};
-use crate::ffi::{c_char_array_to_string, ColorfulProfileInfo, RawLibrary};
+use crate::ffi::{c_char_array_to_string, ColorocketProfileInfo, RawLibrary};
 use crate::types::{CmyPlanes, IccBackend, IccIntent, PreviewImage, ProfileInfo};
 
-/// General ICC color management namespace (`colorful_icc_*`).
+/// General ICC color management namespace (`colorocket_icc_*`).
 pub struct Color<'a> {
     pub(crate) raw: &'a RawLibrary,
 }
@@ -12,7 +12,7 @@ pub struct Color<'a> {
 impl<'a> Color<'a> {
     /// Probe read-only metadata from an in-memory ICC profile.
     pub fn probe_profile(&self, icc_data: &[u8], backend: IccBackend) -> Result<ProfileInfo> {
-        let mut info = ColorfulProfileInfo::default();
+        let mut info = ColorocketProfileInfo::default();
         let rc = unsafe {
             (self.raw.icc_probe)(
                 icc_data.as_ptr(),

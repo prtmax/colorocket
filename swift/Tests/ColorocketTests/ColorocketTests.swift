@@ -1,9 +1,9 @@
-import Colorful
+import Colorocket
 import XCTest
 
-final class ColorfulTests: XCTestCase {
+final class ColorocketTests: XCTestCase {
     func testVersionAndDefaultOptions() {
-        XCTAssertFalse(Colorful.version().isEmpty)
+        XCTAssertFalse(Colorocket.version().isEmpty)
         let opts = ThermalOptions()
         XCTAssertEqual(opts.frameWidth, 640)
         XCTAssertEqual(opts.frameHeight, 1024)
@@ -14,7 +14,7 @@ final class ColorfulTests: XCTestCase {
     }
 
     func testImageNamespace() throws {
-        let sdk = Colorful.shared
+        let sdk = Colorocket.shared
 
         let rgba = Data([255, 0, 0, 255, 0, 255, 0, 128])
         let rgb = try sdk.image.rgbaToRgbWhite(rgbaIn: rgba, pixelCount: 2)
@@ -47,7 +47,7 @@ final class ColorfulTests: XCTestCase {
     }
 
     func testHalftoneAndCodecRoundtrip() throws {
-        let sdk = Colorful.shared
+        let sdk = Colorocket.shared
         let gray = Data([0, 64, 128, 192, 255, 255, 0, 0, 128, 255, 0, 255, 64, 192, 0, 255])
         let dithered = try sdk.halftone.dither(
             algo: .floydSteinberg,
@@ -83,9 +83,9 @@ final class ColorfulTests: XCTestCase {
     }
 
     func testEndToEndThermalWithProfileIfConfigured() throws {
-        guard let profilePath = ProcessInfo.processInfo.environment["COLORFUL_TEST_PROFILE"],
+        guard let profilePath = ProcessInfo.processInfo.environment["COLOROCKET_TEST_PROFILE"],
               !profilePath.isEmpty else {
-            throw XCTSkip("Set COLORFUL_TEST_PROFILE to run end-to-end ICC conversion test.")
+            throw XCTSkip("Set COLOROCKET_TEST_PROFILE to run end-to-end ICC conversion test.")
         }
         var opts = ThermalOptions()
         opts.dstProfile = profilePath
@@ -96,7 +96,7 @@ final class ColorfulTests: XCTestCase {
         opts.thermal.1.enabled = false
         opts.thermal.2.enabled = false
 
-        let engine = try Colorful.shared.thermal.createEngine(options: opts, backend: .default)
+        let engine = try Colorocket.shared.thermal.createEngine(options: opts, backend: .default)
         defer { engine.close() }
         let rgb = Data([10, 20, 30, 200, 150, 100, 255, 255, 255, 0, 0, 0])
         let result = try engine.run(rgb: rgb, width: 2, height: 2)

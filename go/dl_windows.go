@@ -1,6 +1,6 @@
-//go:build windows
+//go:build windows && !wasm
 
-package colorful
+package colorocket
 
 import "syscall"
 

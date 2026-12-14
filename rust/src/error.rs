@@ -1,6 +1,6 @@
 use thiserror::Error;
 
-/// Unified status/error codes returned by the `libcolorful` C ABI (`COLORFUL_OK` / `COLORFUL_E_*`).
+/// Unified status/error codes returned by the `libcolorocket` C ABI (`COLOROCKET_OK` / `COLOROCKET_E_*`).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[repr(i32)]
 pub enum StatusCode {
@@ -28,10 +28,10 @@ impl StatusCode {
     }
 }
 
-/// Errors returned by the `colorful` Rust SDK.
+/// Errors returned by the `colorocket` Rust SDK.
 #[derive(Debug, Error)]
 pub enum Error {
-    #[error("colorful ABI error ({code:?}): {message}")]
+    #[error("colorocket ABI error ({code:?}): {message}")]
     Abi {
         code: Option<StatusCode>,
         raw_code: i32,
@@ -41,6 +41,7 @@ pub enum Error {
     #[error("invalid argument: {0}")]
     InvalidArgument(String),
 
+    #[cfg(not(target_arch = "wasm32"))]
     #[error("failed to load shared library '{path}': {source}")]
     LibraryLoad {
         path: String,
@@ -48,6 +49,7 @@ pub enum Error {
         source: libloading::Error,
     },
 
+    #[cfg(not(target_arch = "wasm32"))]
     #[error("failed to resolve symbol '{symbol}': {source}")]
     SymbolLoad {
         symbol: &'static str,
@@ -57,6 +59,10 @@ pub enum Error {
 
     #[error("registry error: {0}")]
     Registry(String),
+
+    #[cfg(target_arch = "wasm32")]
+    #[error("wasm bridge error: {0}")]
+    Wasm(String),
 
     #[error("I/O error: {0}")]
     Io(#[from] std::io::Error),

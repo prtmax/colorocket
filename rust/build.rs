@@ -5,18 +5,21 @@ use std::path::{Path, PathBuf};
 use flate2::read::GzDecoder;
 use sha2::{Digest, Sha256};
 
-const DEFAULT_NATIVE_VERSION: &str = "2.0.0";
-const DEFAULT_REGISTRY: &str = "https://github.com/prtmax/colorful/releases/download";
+const DEFAULT_NATIVE_VERSION: &str = "2.0.1";
+const DEFAULT_REGISTRY: &str = "https://github.com/prtmax/colorocket/releases/download";
 const DEFAULT_VARIANT: &str = "moxcms";
 
 fn main() {
-    println!("cargo:rerun-if-env-changed=COLORFUL_FETCH_ON_BUILD");
-    println!("cargo:rerun-if-env-changed=COLORFUL_VARIANT");
-    println!("cargo:rerun-if-env-changed=COLORFUL_REGISTRY");
-    println!("cargo:rerun-if-env-changed=COLORFUL_NATIVE_VERSION");
-    println!("cargo:rerun-if-env-changed=COLORFUL_CACHE_DIR");
+    if std::env::var("CARGO_CFG_TARGET_ARCH").as_deref() == Ok("wasm32") {
+        return;
+    }
+    println!("cargo:rerun-if-env-changed=COLOROCKET_FETCH_ON_BUILD");
+    println!("cargo:rerun-if-env-changed=COLOROCKET_VARIANT");
+    println!("cargo:rerun-if-env-changed=COLOROCKET_REGISTRY");
+    println!("cargo:rerun-if-env-changed=COLOROCKET_NATIVE_VERSION");
+    println!("cargo:rerun-if-env-changed=COLOROCKET_CACHE_DIR");
 
-    let fetch = std::env::var("COLORFUL_FETCH_ON_BUILD")
+    let fetch = std::env::var("COLOROCKET_FETCH_ON_BUILD")
         .unwrap_or_default()
         .trim()
         .to_ascii_lowercase();
@@ -25,18 +28,18 @@ fn main() {
     }
 
     if let Err(err) = prefetch_library() {
-        panic!("colorful build.rs pre-fetch failed (COLORFUL_FETCH_ON_BUILD=1): {err}");
+        panic!("colorocket build.rs pre-fetch failed (COLOROCKET_FETCH_ON_BUILD=1): {err}");
     }
 }
 
 fn prefetch_library() -> Result<(), String> {
-    let version = std::env::var("COLORFUL_NATIVE_VERSION")
+    let version = std::env::var("COLOROCKET_NATIVE_VERSION")
         .ok()
         .map(|s| s.trim().trim_start_matches('v').to_owned())
         .filter(|s| !s.is_empty())
         .unwrap_or_else(|| DEFAULT_NATIVE_VERSION.to_owned());
 
-    let variant = std::env::var("COLORFUL_VARIANT")
+    let variant = std::env::var("COLOROCKET_VARIANT")
         .ok()
         .map(|s| s.trim().to_ascii_lowercase())
         .filter(|s| !s.is_empty())
@@ -44,11 +47,11 @@ fn prefetch_library() -> Result<(), String> {
 
     if !matches!(variant.as_str(), "moxcms" | "lcms2" | "dual") {
         return Err(format!(
-            "invalid COLORFUL_VARIANT {variant:?}: expected moxcms, lcms2, or dual"
+            "invalid COLOROCKET_VARIANT {variant:?}: expected moxcms, lcms2, or dual"
         ));
     }
 
-    let registry = std::env::var("COLORFUL_REGISTRY")
+    let registry = std::env::var("COLOROCKET_REGISTRY")
         .ok()
         .map(|s| s.trim().trim_end_matches('/').to_owned())
         .filter(|s| !s.is_empty())
@@ -64,7 +67,7 @@ fn prefetch_library() -> Result<(), String> {
         return Ok(());
     }
 
-    let asset = format!("colorful-v{version}-{plat}-{arch}-{variant}.{ext}");
+    let asset = format!("colorocket-v{version}-{plat}-{arch}-{variant}.{ext}");
     let archive_url = format!("{registry}/v{version}/{asset}");
     let sums_url = format!("{registry}/v{version}/SHA256SUMS");
 
@@ -110,29 +113,29 @@ fn target_platform_info() -> (&'static str, &'static str, &'static str, &'static
     };
 
     match target_os.as_str() {
-        "windows" => ("windows", arch, "zip", "colorful.dll"),
-        "macos" => ("macos", "universal", "tar.gz", "libcolorful.dylib"),
-        _ => ("linux", arch, "tar.gz", "libcolorful.so"),
+        "windows" => ("windows", arch, "zip", "colorocket.dll"),
+        "macos" => ("macos", "universal", "tar.gz", "libcolorocket.dylib"),
+        _ => ("linux", arch, "tar.gz", "libcolorocket.so"),
     }
 }
 
 fn resolve_cache_dir() -> Result<PathBuf, String> {
-    if let Ok(dir) = std::env::var("COLORFUL_CACHE_DIR") {
+    if let Ok(dir) = std::env::var("COLOROCKET_CACHE_DIR") {
         let trimmed = dir.trim();
         if !trimmed.is_empty() {
             return Ok(PathBuf::from(trimmed));
         }
     }
     if let Some(dir) = dirs::cache_dir() {
-        return Ok(dir.join("colorful"));
+        return Ok(dir.join("colorocket"));
     }
     if let Ok(home) = std::env::var("HOME") {
         let trimmed = home.trim();
         if !trimmed.is_empty() {
-            return Ok(PathBuf::from(trimmed).join(".cache").join("colorful"));
+            return Ok(PathBuf::from(trimmed).join(".cache").join("colorocket"));
         }
     }
-    Err("unable to determine cache directory (set COLORFUL_CACHE_DIR)".to_owned())
+    Err("unable to determine cache directory (set COLOROCKET_CACHE_DIR)".to_owned())
 }
 
 fn http_get(url: &str) -> Result<Vec<u8>, String> {

@@ -1,27 +1,27 @@
-package colorful
+package colorocket
 
 import "fmt"
 
-// DefaultVersion is the default prebuilt libcolorful release version.
-const DefaultVersion = "2.0.0"
+// DefaultVersion is the default prebuilt libcolorocket release version.
+const DefaultVersion = "2.0.1"
 
-// ABI constants mirroring colorful.h.
+// ABI constants mirroring colorocket.h.
 const (
 	ABIVersion    = 2
 	MaxNupSlots   = 64
 )
 
-// ErrorCode represents a status/error code returned by the native library (`COLORFUL_*`).
+// ErrorCode represents a status/error code returned by the native library (`COLOROCKET_*`).
 type ErrorCode int32
 
 const (
-	CodeOK     ErrorCode = 0 // COLORFUL_OK
-	CodeArg    ErrorCode = 1 // COLORFUL_E_ARG
-	CodeBuffer ErrorCode = 2 // COLORFUL_E_BUFFER
-	CodeConfig ErrorCode = 3 // COLORFUL_E_CONFIG
-	CodeRun    ErrorCode = 4 // COLORFUL_E_RUN
-	CodeIO     ErrorCode = 5 // COLORFUL_E_IO
-	CodeCodec  ErrorCode = 6 // COLORFUL_E_CODEC
+	CodeOK     ErrorCode = 0 // COLOROCKET_OK
+	CodeArg    ErrorCode = 1 // COLOROCKET_E_ARG
+	CodeBuffer ErrorCode = 2 // COLOROCKET_E_BUFFER
+	CodeConfig ErrorCode = 3 // COLOROCKET_E_CONFIG
+	CodeRun    ErrorCode = 4 // COLOROCKET_E_RUN
+	CodeIO     ErrorCode = 5 // COLOROCKET_E_IO
+	CodeCodec  ErrorCode = 6 // COLOROCKET_E_CODEC
 )
 
 // Error represents a non-zero return code from the native library.
@@ -31,93 +31,93 @@ type Error struct {
 }
 
 func (e *Error) Error() string {
-	return fmt.Sprintf("colorful error %d: %s", e.Code, e.Message)
+	return fmt.Sprintf("colorocket error %d: %s", e.Code, e.Message)
 }
 
-// PixelFormat selects the layout of input pixels (`COLORFUL_PIXEL_*`).
+// PixelFormat selects the layout of input pixels (`COLOROCKET_PIXEL_*`).
 type PixelFormat int32
 
 const (
-	PixelRGB8  PixelFormat = 0 // COLORFUL_PIXEL_RGB8
-	PixelRGBA8 PixelFormat = 1 // COLORFUL_PIXEL_RGBA8
-	PixelBGRA8 PixelFormat = 2 // COLORFUL_PIXEL_BGRA8
-	PixelRGBX8 PixelFormat = 3 // COLORFUL_PIXEL_RGBX8
+	PixelRGB8  PixelFormat = 0 // COLOROCKET_PIXEL_RGB8
+	PixelRGBA8 PixelFormat = 1 // COLOROCKET_PIXEL_RGBA8
+	PixelBGRA8 PixelFormat = 2 // COLOROCKET_PIXEL_BGRA8
+	PixelRGBX8 PixelFormat = 3 // COLOROCKET_PIXEL_RGBX8
 )
 
-// IccBackend selects the ICC engine backend at runtime (`COLORFUL_BACKEND_*`).
+// IccBackend selects the ICC engine backend at runtime (`COLOROCKET_BACKEND_*`).
 type IccBackend int32
 
 const (
-	BackendDefault IccBackend = 0 // COLORFUL_BACKEND_DEFAULT
-	BackendMoxcms  IccBackend = 1 // COLORFUL_BACKEND_MOXCMS
-	BackendLcms2   IccBackend = 2 // COLORFUL_BACKEND_LCMS2
+	BackendDefault IccBackend = 0 // COLOROCKET_BACKEND_DEFAULT
+	BackendMoxcms  IccBackend = 1 // COLOROCKET_BACKEND_MOXCMS
+	BackendLcms2   IccBackend = 2 // COLOROCKET_BACKEND_LCMS2
 )
 
-// IccIntent selects the ICC rendering intent (`COLORFUL_INTENT_*`).
+// IccIntent selects the ICC rendering intent (`COLOROCKET_INTENT_*`).
 type IccIntent int32
 
 const (
-	IntentPerceptual           IccIntent = 0 // COLORFUL_INTENT_PERCEPTUAL
-	IntentRelativeColorimetric IccIntent = 1 // COLORFUL_INTENT_RELATIVE_COLORIMETRIC
-	IntentSaturation           IccIntent = 2 // COLORFUL_INTENT_SATURATION
-	IntentAbsoluteColorimetric IccIntent = 3 // COLORFUL_INTENT_ABSOLUTE_COLORIMETRIC
+	IntentPerceptual           IccIntent = 0 // COLOROCKET_INTENT_PERCEPTUAL
+	IntentRelativeColorimetric IccIntent = 1 // COLOROCKET_INTENT_RELATIVE_COLORIMETRIC
+	IntentSaturation           IccIntent = 2 // COLOROCKET_INTENT_SATURATION
+	IntentAbsoluteColorimetric IccIntent = 3 // COLOROCKET_INTENT_ABSOLUTE_COLORIMETRIC
 )
 
-// BlackMode controls K-channel handling for CMYK destination profiles (`COLORFUL_BLACK_*`).
+// BlackMode controls K-channel handling for CMYK destination profiles (`COLOROCKET_BLACK_*`).
 type BlackMode int32
 
 const (
-	BlackFold BlackMode = 0 // COLORFUL_BLACK_FOLD
-	BlackDrop BlackMode = 1 // COLORFUL_BLACK_DROP
+	BlackFold BlackMode = 0 // COLOROCKET_BLACK_FOLD
+	BlackDrop BlackMode = 1 // COLOROCKET_BLACK_DROP
 )
 
-// FitBasis selects the scaling basis axis (`COLORFUL_FIT_BASIS_*`).
+// FitBasis selects the scaling basis axis (`COLOROCKET_FIT_BASIS_*`).
 type FitBasis int32
 
 const (
-	FitBasisHeight FitBasis = 0 // COLORFUL_FIT_BASIS_HEIGHT
-	FitBasisWidth  FitBasis = 1 // COLORFUL_FIT_BASIS_WIDTH
+	FitBasisHeight FitBasis = 0 // COLOROCKET_FIT_BASIS_HEIGHT
+	FitBasisWidth  FitBasis = 1 // COLOROCKET_FIT_BASIS_WIDTH
 )
 
-// ThermalMode selects the thermal history subtraction mode (`COLORFUL_THERMAL_*`).
+// ThermalMode selects the thermal history subtraction mode (`COLOROCKET_THERMAL_*`).
 type ThermalMode int32
 
 const (
-	ThermalAdditive ThermalMode = 0 // COLORFUL_THERMAL_ADDITIVE
-	ThermalRelative ThermalMode = 1 // COLORFUL_THERMAL_RELATIVE
+	ThermalAdditive ThermalMode = 0 // COLOROCKET_THERMAL_ADDITIVE
+	ThermalRelative ThermalMode = 1 // COLOROCKET_THERMAL_RELATIVE
 )
 
-// DitherAlgorithm selects a halftoning/dithering algorithm (`COLORFUL_DITHER_*`).
+// DitherAlgorithm selects a halftoning/dithering algorithm (`COLOROCKET_DITHER_*`).
 type DitherAlgorithm int32
 
 const (
-	DitherThreshold           DitherAlgorithm = 0 // COLORFUL_DITHER_THRESHOLD
-	DitherFloydSteinberg      DitherAlgorithm = 1 // COLORFUL_DITHER_FLOYD_STEINBERG
-	DitherVendorRgbLut        DitherAlgorithm = 2 // COLORFUL_DITHER_VENDOR_RGB_LUT
-	DitherVendorMonoSerpentine DitherAlgorithm = 3 // COLORFUL_DITHER_VENDOR_MONO_SERPENTINE
-	DitherBayer8x8Inkjet      DitherAlgorithm = 4 // COLORFUL_DITHER_BAYER8X8_INKJET
-	DitherBayer8x8Sublimation DitherAlgorithm = 5 // COLORFUL_DITHER_BAYER8X8_SUBLIMATION
-	DitherTextLineEnhance     DitherAlgorithm = 6 // COLORFUL_DITHER_TEXT_LINE_ENHANCE
+	DitherThreshold           DitherAlgorithm = 0 // COLOROCKET_DITHER_THRESHOLD
+	DitherFloydSteinberg      DitherAlgorithm = 1 // COLOROCKET_DITHER_FLOYD_STEINBERG
+	DitherVendorRgbLut        DitherAlgorithm = 2 // COLOROCKET_DITHER_VENDOR_RGB_LUT
+	DitherVendorMonoSerpentine DitherAlgorithm = 3 // COLOROCKET_DITHER_VENDOR_MONO_SERPENTINE
+	DitherBayer8x8Inkjet      DitherAlgorithm = 4 // COLOROCKET_DITHER_BAYER8X8_INKJET
+	DitherBayer8x8Sublimation DitherAlgorithm = 5 // COLOROCKET_DITHER_BAYER8X8_SUBLIMATION
+	DitherTextLineEnhance     DitherAlgorithm = 6 // COLOROCKET_DITHER_TEXT_LINE_ENHANCE
 )
 
-// T82Options is a bitmask of ITU-T T.82 (JBIG-1) encoder/decoder option flags (`COLORFUL_T82_*`).
+// T82Options is a bitmask of ITU-T T.82 (JBIG-1) encoder/decoder option flags (`COLOROCKET_T82_*`).
 type T82Options uint32
 
 const (
-	T82Tpbon   T82Options = 0x08 // COLORFUL_T82_TPBON
-	T82Lrltwo  T82Options = 0x40 // COLORFUL_T82_LRLTWO
-	T82Default T82Options = 0x48 // COLORFUL_T82_DEFAULT (LRLTWO | TPBON)
+	T82Tpbon   T82Options = 0x08 // COLOROCKET_T82_TPBON
+	T82Lrltwo  T82Options = 0x40 // COLOROCKET_T82_LRLTWO
+	T82Default T82Options = 0x48 // COLOROCKET_T82_DEFAULT (LRLTWO | TPBON)
 )
 
-// Config configures how colorful.Open resolves and loads libcolorful at runtime.
+// Config configures how colorocket.Open resolves and loads libcolorocket at runtime.
 type Config struct {
 	// Version is the release version to download if not using a local library (defaults to DefaultVersion).
 	Version string
 	// Variant is the ICC backend build variant: "moxcms" (default), "lcms2", or "dual".
 	Variant string
-	// Registry overrides COLORFUL_REGISTRY and DefaultRegistry.
+	// Registry overrides COLOROCKET_REGISTRY and DefaultRegistry.
 	Registry string
-	// CacheDir overrides COLORFUL_CACHE_DIR and the platform user cache directory.
+	// CacheDir overrides COLOROCKET_CACHE_DIR and the platform user cache directory.
 	CacheDir string
 	// LibPath loads a specific shared library file directly, bypassing registry lookup.
 	LibPath string

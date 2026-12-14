@@ -1,13 +1,13 @@
-# colorful SDK Integration Guide
+# colorocket SDK Integration Guide
 
-`colorful` converts an input RGB/RGBA/BGRA/RGBX image into device-ready planar 8-bit thermal head drive values:
+`colorocket` converts an input RGB/RGBA/BGRA/RGBX image into device-ready planar 8-bit thermal head drive values:
 
 ```
 Camera / Album / File
       │  (1) Decode — Host responsibility (BitmapFactory, ImageIO, PIL, etc.)
       ▼
   RGB8 / RGBA8 / BGRA8 / RGBX8 pixels + row stride
-      │  (2) libcolorful (colorful_* C ABI)
+      │  (2) libcolorocket (colorocket_* C ABI)
       │      Geometry Fit → USM Sharpen → ICC (RGB→CMY) → LUT Linearization → Thermal History
       ▼
   3 contiguous planes (default 640 × 1024, Y / M / C order, 8-bit per dot)
@@ -26,14 +26,14 @@ Camera / Album / File
 
 ## ICC Variants
 
-Releases provide three prebuilt native library variants with identical C ABI (`colorful_*`):
+Releases provide three prebuilt native library variants with identical C ABI (`colorocket_*`):
 
 - **`moxcms`**: Pure-Rust ICC engine with Adobe BPC. Smallest binary, default for mobile & WASM.
 - **`lcms2`**: LittleCMS 2 backend for strict legacy parity.
-- **`dual`**: Both `moxcms` and `lcms2` linked in; choose at runtime via `colorful_thermal_create_with_backend()`.
+- **`dual`**: Both `moxcms` and `lcms2` linked in; choose at runtime via `colorocket_thermal_create_with_backend()`.
 
 ## Versioning & ABI Compatibility
 
-- Library version: `1.2.0` (`colorful_version()`)
-- C ABI version: `1` (`COLORFUL_ABI_VERSION`)
-- `colorful_options` uses `struct_size` + `abi_version` prefix reading. Always initialize with `colorful_options_init(&opt)` rather than `memset(0)`.
+- Library version: `1.2.0` (`colorocket_version()`)
+- C ABI version: `1` (`COLOROCKET_ABI_VERSION`)
+- `colorocket_options` uses `struct_size` + `abi_version` prefix reading. Always initialize with `colorocket_options_init(&opt)` rather than `memset(0)`.

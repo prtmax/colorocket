@@ -1,4 +1,6 @@
-package colorful
+//go:build !wasm
+
+package colorocket
 
 import (
 	"archive/tar"
@@ -16,7 +18,7 @@ import (
 	"testing"
 )
 
-func openTestLib(t *testing.T) *Colorful {
+func openTestLib(t *testing.T) *Colorocket {
 	t.Helper()
 	lib, err := Open(Config{})
 	if err != nil {
@@ -31,8 +33,8 @@ func openTestLib(t *testing.T) *Colorful {
 func findTestProfile(t *testing.T) (string, []byte) {
 	t.Helper()
 	candidates := []string{
-		os.Getenv("COLORFUL_TEST_PROFILE"),
-		os.Getenv("COLORFUL_TEST_ICC"),
+		os.Getenv("COLOROCKET_TEST_PROFILE"),
+		os.Getenv("COLOROCKET_TEST_ICC"),
 	}
 	for _, p := range candidates {
 		if p == "" {
@@ -42,7 +44,7 @@ func findTestProfile(t *testing.T) (string, []byte) {
 			return p, data
 		}
 	}
-	t.Skip("ICC profile not set; set COLORFUL_TEST_PROFILE to run ICC tests")
+	t.Skip("ICC profile not set; set COLOROCKET_TEST_PROFILE to run ICC tests")
 	return "", nil
 }
 
@@ -349,7 +351,7 @@ func TestCodecNamespace(t *testing.T) {
 	}
 
 	// 2. LZO1X compress + decompress round-trip
-	raw := bytes.Repeat([]byte("colorful-go-purego-lzo1x-test-payload-"), 64)
+	raw := bytes.Repeat([]byte("colorocket-go-purego-lzo1x-test-payload-"), 64)
 	compressed, err := lib.Codec.Lzo1xCompress(raw)
 	if err != nil {
 		t.Fatalf("Lzo1xCompress failed: %v", err)
@@ -542,7 +544,7 @@ func TestRegistryEnsureLibrary(t *testing.T) {
 		t.Fatalf("ArtifactName failed: %v", err)
 	}
 	_, _, _, libName := platformArchiveInfo()
-	payload := []byte("mock-colorful-shared-library")
+	payload := []byte("mock-colorocket-shared-library")
 
 	var buf bytes.Buffer
 	gz := gzip.NewWriter(&buf)
@@ -605,12 +607,12 @@ func TestRegistryEnsureLibrary(t *testing.T) {
 		t.Fatalf("expected SHA-256 mismatch error, got %v", err)
 	}
 
-	// Verify COLORFUL_LIB_DIR resolution works too.
+	// Verify COLOROCKET_LIB_DIR resolution works too.
 	dir := filepath.Dir(path1)
-	t.Setenv("COLORFUL_LIB_PATH", "")
-	t.Setenv("COLORFUL_LIB_DIR", dir)
+	t.Setenv("COLOROCKET_LIB_PATH", "")
+	t.Setenv("COLOROCKET_LIB_DIR", dir)
 	resolved, err := resolveLibPath(Config{})
 	if err != nil || resolved != path1 {
-		t.Fatalf("COLORFUL_LIB_DIR resolution failed: got %q err=%v want %q", resolved, err, path1)
+		t.Fatalf("COLOROCKET_LIB_DIR resolution failed: got %q err=%v want %q", resolved, err, path1)
 	}
 }

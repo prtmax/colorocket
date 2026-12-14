@@ -2,13 +2,13 @@ use std::ffi::c_void;
 
 use crate::error::{Error, Result};
 use crate::ffi::{
-    ColorfulCanvasGeometry, ColorfulCanvasGeometryRequest, RawLibrary, COLORFUL_MAX_NUP_SLOTS,
+    ColorocketCanvasGeometry, ColorocketCanvasGeometryRequest, RawLibrary, COLOROCKET_MAX_NUP_SLOTS,
 };
 use crate::types::{
     CanvasGeometry, CanvasGeometryRequest, CanvasRect, CmyPlanes, CmykPlanes, RgbImage,
 };
 
-/// General print image processing, EXIF orientation, and canvas geometry namespace (`colorful_img_*`).
+/// General print image processing, EXIF orientation, and canvas geometry namespace (`colorocket_img_*`).
 pub struct Image<'a> {
     pub(crate) raw: &'a RawLibrary,
 }
@@ -184,7 +184,7 @@ impl<'a> Image<'a> {
         &self,
         req: &CanvasGeometryRequest,
     ) -> Result<CanvasGeometry> {
-        let raw_req = ColorfulCanvasGeometryRequest {
+        let raw_req = ColorocketCanvasGeometryRequest {
             paper_width_mm: req.paper_width_mm,
             paper_height_mm: req.paper_height_mm,
             dpi_x: req.dpi_x,
@@ -195,11 +195,11 @@ impl<'a> Image<'a> {
             src_height: req.src_height,
             round_page_dims: i32::from(req.round_page_dims),
         };
-        let mut raw_geom = ColorfulCanvasGeometry::default();
+        let mut raw_geom = ColorocketCanvasGeometry::default();
         let rc = unsafe { (self.raw.img_canvas_geometry)(&raw_req, &mut raw_geom) };
         self.raw.check(rc)?;
 
-        let slot_count = (raw_geom.slot_count as usize).min(COLORFUL_MAX_NUP_SLOTS);
+        let slot_count = (raw_geom.slot_count as usize).min(COLOROCKET_MAX_NUP_SLOTS);
         let slot_rects = raw_geom.slot_rects[..slot_count]
             .iter()
             .map(|r| CanvasRect {

@@ -1,6 +1,6 @@
 # Third-Party Notices
 
-The prebuilt `colorful` native libraries and WebAssembly artifacts distributed via GitHub Releases statically embed the following open-source components. Their respective copyright and license notices are reproduced below.
+The prebuilt `colorocket` native libraries and WebAssembly artifacts distributed via GitHub Releases statically embed the following open-source components. Their respective copyright and license notices are reproduced below.
 
 ---
 

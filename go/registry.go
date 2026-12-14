@@ -1,4 +1,4 @@
-package colorful
+package colorocket
 
 import (
 	"archive/tar"
@@ -17,20 +17,20 @@ import (
 	"strings"
 )
 
-// DefaultNativeVersion is the decoupled default prebuilt libcolorful release version.
-const DefaultNativeVersion = "2.0.0"
+// DefaultNativeVersion is the decoupled default prebuilt libcolorocket release version.
+const DefaultNativeVersion = "2.0.1"
 
-// DefaultRegistry is the default GitHub Releases download base URL for prebuilt libcolorful archives.
-const DefaultRegistry = "https://github.com/prtmax/colorful/releases/download"
+// DefaultRegistry is the default GitHub Releases download base URL for prebuilt libcolorocket archives.
+const DefaultRegistry = "https://github.com/prtmax/colorocket/releases/download"
 
 // DefaultVariant is the default ICC engine variant.
 const DefaultVariant = "moxcms"
 
-// ResolveVariant returns the effective ICC variant (explicit > COLORFUL_VARIANT > DefaultVariant).
+// ResolveVariant returns the effective ICC variant (explicit > COLOROCKET_VARIANT > DefaultVariant).
 func ResolveVariant(variant string) (string, error) {
 	v := strings.ToLower(strings.TrimSpace(variant))
 	if v == "" {
-		v = strings.ToLower(strings.TrimSpace(os.Getenv("COLORFUL_VARIANT")))
+		v = strings.ToLower(strings.TrimSpace(os.Getenv("COLOROCKET_VARIANT")))
 	}
 	if v == "" {
 		v = DefaultVariant
@@ -41,11 +41,11 @@ func ResolveVariant(variant string) (string, error) {
 	return v, nil
 }
 
-// ResolveVersion returns the effective native library version (explicit > COLORFUL_NATIVE_VERSION > DefaultNativeVersion).
+// ResolveVersion returns the effective native library version (explicit > COLOROCKET_NATIVE_VERSION > DefaultNativeVersion).
 func ResolveVersion(version string) string {
 	v := strings.TrimSpace(version)
 	if v == "" {
-		v = strings.TrimSpace(os.Getenv("COLORFUL_NATIVE_VERSION"))
+		v = strings.TrimSpace(os.Getenv("COLOROCKET_NATIVE_VERSION"))
 	}
 	if v == "" {
 		v = DefaultNativeVersion
@@ -53,11 +53,11 @@ func ResolveVersion(version string) string {
 	return strings.TrimPrefix(v, "v")
 }
 
-// ResolveRegistry returns the effective release registry base URL (explicit > COLORFUL_REGISTRY > DefaultRegistry).
+// ResolveRegistry returns the effective release registry base URL (explicit > COLOROCKET_REGISTRY > DefaultRegistry).
 func ResolveRegistry(registry string) string {
 	base := strings.TrimSpace(registry)
 	if base == "" {
-		base = strings.TrimSpace(os.Getenv("COLORFUL_REGISTRY"))
+		base = strings.TrimSpace(os.Getenv("COLOROCKET_REGISTRY"))
 	}
 	if base == "" {
 		base = DefaultRegistry
@@ -65,27 +65,27 @@ func ResolveRegistry(registry string) string {
 	return strings.TrimRight(base, "/")
 }
 
-// DefaultCacheDir returns the platform cache directory for downloaded libcolorful binaries.
+// DefaultCacheDir returns the platform cache directory for downloaded libcolorocket binaries.
 func DefaultCacheDir() (string, error) {
-	if env := strings.TrimSpace(os.Getenv("COLORFUL_CACHE_DIR")); env != "" {
+	if env := strings.TrimSpace(os.Getenv("COLOROCKET_CACHE_DIR")); env != "" {
 		return env, nil
 	}
 	dir, err := os.UserCacheDir()
 	if err != nil {
 		return "", err
 	}
-	return filepath.Join(dir, "colorful"), nil
+	return filepath.Join(dir, "colorocket"), nil
 }
 
 func platformArchiveInfo() (plat, arch, ext, libName string) {
 	switch runtime.GOOS {
 	case "windows":
-		plat, ext, libName = "windows", "zip", "colorful.dll"
+		plat, ext, libName = "windows", "zip", "colorocket.dll"
 	case "darwin":
-		plat, arch, ext, libName = "macos", "universal", "tar.gz", "libcolorful.dylib"
+		plat, arch, ext, libName = "macos", "universal", "tar.gz", "libcolorocket.dylib"
 		return
 	default:
-		plat, ext, libName = "linux", "tar.gz", "libcolorful.so"
+		plat, ext, libName = "linux", "tar.gz", "libcolorocket.so"
 	}
 	switch runtime.GOARCH {
 	case "amd64":
@@ -110,7 +110,7 @@ func ArtifactName(version, variant string) (string, error) {
 	}
 	ver := ResolveVersion(version)
 	plat, arch, ext, _ := platformArchiveInfo()
-	return fmt.Sprintf("colorful-v%s-%s-%s-%s.%s", ver, plat, arch, v, ext), nil
+	return fmt.Sprintf("colorocket-v%s-%s-%s-%s.%s", ver, plat, arch, v, ext), nil
 }
 
 // ArtifactURL returns the full download URL for the current host archive.
@@ -255,16 +255,16 @@ func resolveLibPath(cfg Config) (string, error) {
 	if p := strings.TrimSpace(cfg.LibPath); p != "" {
 		return p, nil
 	}
-	if p := strings.TrimSpace(os.Getenv("COLORFUL_LIB_PATH")); p != "" {
+	if p := strings.TrimSpace(os.Getenv("COLOROCKET_LIB_PATH")); p != "" {
 		return p, nil
 	}
-	if dir := strings.TrimSpace(os.Getenv("COLORFUL_LIB_DIR")); dir != "" {
+	if dir := strings.TrimSpace(os.Getenv("COLOROCKET_LIB_DIR")); dir != "" {
 		_, _, _, libName := platformArchiveInfo()
 		candidate := filepath.Join(dir, libName)
 		if st, err := os.Stat(candidate); err == nil && !st.IsDir() {
 			return candidate, nil
 		}
-		return "", fmt.Errorf("libcolorful not found in COLORFUL_LIB_DIR=%q (expected %s)", dir, candidate)
+		return "", fmt.Errorf("libcolorocket not found in COLOROCKET_LIB_DIR=%q (expected %s)", dir, candidate)
 	}
 	ver := ResolveVersion(cfg.Version)
 	return EnsureLibrary(ver, cfg.Variant, cfg.Registry, cfg.CacheDir)

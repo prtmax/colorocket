@@ -3,30 +3,30 @@ import Foundation
 import PackageDescription
 
 let environment = ProcessInfo.processInfo.environment
-let defaultNativeVersion = "2.0.0"
-let defaultRegistry = "https://github.com/prtmax/colorful/releases/download"
-let registryBase = (environment["COLORFUL_REGISTRY"] ?? defaultRegistry)
+let defaultNativeVersion = "2.0.1"
+let defaultRegistry = "https://github.com/prtmax/colorocket/releases/download"
+let registryBase = (environment["COLOROCKET_REGISTRY"] ?? defaultRegistry)
     .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
 
-let variant = (environment["COLORFUL_VARIANT"] ?? "moxcms")
+let variant = (environment["COLOROCKET_VARIANT"] ?? "moxcms")
     .trimmingCharacters(in: .whitespacesAndNewlines)
     .lowercased()
 
 let selectedBinaryName: String = {
     switch variant {
     case "", "moxcms":
-        return "Colorful"
+        return "Colorocket"
     case "lcms2":
-        return "Colorful-lcms2"
+        return "Colorocket-lcms2"
     case "dual":
-        return "Colorful-dual"
+        return "Colorocket-dual"
     default:
-        fatalError("Unsupported COLORFUL_VARIANT '\(variant)'. Expected moxcms, lcms2, or dual.")
+        fatalError("Unsupported COLOROCKET_VARIANT '\(variant)'. Expected moxcms, lcms2, or dual.")
     }
 }()
 
-let localLibDir = environment["COLORFUL_LIB_DIR"]
-let localXCFrameworkPath = environment["COLORFUL_XCFRAMEWORK_PATH"]
+let localLibDir = environment["COLOROCKET_LIB_DIR"]
+let localXCFrameworkPath = environment["COLOROCKET_XCFRAMEWORK_PATH"]
 let useLocalLibDir = localLibDir != nil && !localLibDir!.isEmpty
 
 let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
@@ -35,27 +35,27 @@ let sdkPath = atRepositoryRoot ? "swift/" : ""
 let repoPath = atRepositoryRoot ? "" : "../"
 
 let releaseTargets: [Target] = [
-    // BEGIN COLORFUL NATIVE HASHES
+    // BEGIN COLOROCKET NATIVE HASHES
     .binaryTarget(
-        name: "Colorful",
-        url: "https://github.com/prtmax/colorful/releases/download/v2.0.0/Colorful.xcframework.zip",
+        name: "Colorocket",
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.1/Colorocket.xcframework.zip",
         checksum: "2a686b4914b464e7b5b52a411dbdb1c81d59fbc43f7dfe0e0ff1fad3945c28a1"
     ),
     .binaryTarget(
-        name: "Colorful-lcms2",
-        url: "https://github.com/prtmax/colorful/releases/download/v2.0.0/Colorful-lcms2.xcframework.zip",
+        name: "Colorocket-lcms2",
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.1/Colorocket-lcms2.xcframework.zip",
         checksum: "8d073fac72c90dbdc8f621bfdf971c6e7dd1d7bf4823505d73f84a5581c30979"
     ),
     .binaryTarget(
-        name: "Colorful-dual",
-        url: "https://github.com/prtmax/colorful/releases/download/v2.0.0/Colorful-dual.xcframework.zip",
+        name: "Colorocket-dual",
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.1/Colorocket-dual.xcframework.zip",
         checksum: "08e46d227b0a8b81bd47188fb8511604387a083c4ebb227b53bd69b8a23d262c"
     ),
-    // END COLORFUL NATIVE HASHES
+    // END COLOROCKET NATIVE HASHES
 ]
 
 func binary(_ name: String, pins: [Target]) -> Target {
-    let node = "ColorfulNative"
+    let node = "ColorocketNative"
     if let xcPath = localXCFrameworkPath, !xcPath.isEmpty {
         return .binaryTarget(name: node, path: xcPath)
     }
@@ -65,7 +65,7 @@ func binary(_ name: String, pins: [Target]) -> Target {
         // Pre-release fallback for local CI checkouts with a staged XCFramework.
         return .binaryTarget(name: node, path: repoPath + "dist/" + name + ".xcframework")
     }
-    let tag = environment["COLORFUL_NATIVE_VERSION"].flatMap { raw -> String? in
+    let tag = environment["COLOROCKET_NATIVE_VERSION"].flatMap { raw -> String? in
         let trimmed = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return nil }
         return trimmed.hasPrefix("v") ? trimmed : "v\(trimmed)"
@@ -82,40 +82,40 @@ func makeTargets() -> [Target] {
     if useLocalLibDir, let libDir = localLibDir {
         linkerSettings += [
             .unsafeFlags(["-L", libDir, "-Xlinker", "-rpath", "-Xlinker", libDir]),
-            .linkedLibrary("colorful")
+            .linkedLibrary("colorocket")
         ]
     } else {
-        bridgeDeps = [.target(name: "ColorfulNative")]
+        bridgeDeps = [.target(name: "ColorocketNative")]
     }
 
     return [
         .target(
-            name: "CColorful",
+            name: "CColorocket",
             dependencies: bridgeDeps,
-            path: sdkPath + "Sources/CColorful",
+            path: sdkPath + "Sources/CColorocket",
             cSettings: [
                 .headerSearchPath("../../../c/include")
             ],
             linkerSettings: linkerSettings
         ),
         .target(
-            name: "Colorful",
-            dependencies: [.target(name: "CColorful")],
-            path: sdkPath + "Sources/Colorful"
+            name: "Colorocket",
+            dependencies: [.target(name: "CColorocket")],
+            path: sdkPath + "Sources/Colorocket"
         ),
         .testTarget(
-            name: "ColorfulTests",
-            dependencies: [.target(name: "Colorful"), .target(name: "CColorful")],
-            path: sdkPath + "Tests/ColorfulTests"
+            name: "ColorocketTests",
+            dependencies: [.target(name: "Colorocket"), .target(name: "CColorocket")],
+            path: sdkPath + "Tests/ColorocketTests"
         )
     ]
 }
 
 let package = Package(
-    name: "Colorful",
+    name: "Colorocket",
     platforms: [.macOS(.v10_15), .iOS(.v13)],
     products: [
-        .library(name: "Colorful", targets: ["Colorful"])
+        .library(name: "Colorocket", targets: ["Colorocket"])
     ],
     targets: (useLocalLibDir ? [] : [binary(selectedBinaryName, pins: releaseTargets)]) + makeTargets()
 )

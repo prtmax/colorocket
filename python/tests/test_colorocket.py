@@ -1,4 +1,4 @@
-"""End-to-end dynamic-library unit tests for the `colorful` v2.0 Python SDK."""
+"""End-to-end dynamic-library unit tests for the `colorocket` v2.0 Python SDK."""
 
 from __future__ import annotations
 
@@ -17,14 +17,14 @@ PYTHON_ROOT = Path(__file__).resolve().parents[1]
 if str(PYTHON_ROOT) not in sys.path:
     sys.path.insert(0, str(PYTHON_ROOT))
 
-from colorful import (  # noqa: E402
-    COLORFUL_E_ARG,
-    COLORFUL_E_CONFIG,
+from colorocket import (  # noqa: E402
+    COLOROCKET_E_ARG,
+    COLOROCKET_E_CONFIG,
     DEFAULT_REGISTRY,
     CanvasGeometryRequest,
-    Colorful,
-    ColorfulError,
-    ColorfulResolver,
+    Colorocket,
+    ColorocketError,
+    ColorocketResolver,
     DitherAlgorithm,
     IccBackend,
     IccIntent,
@@ -35,16 +35,16 @@ from colorful import (  # noqa: E402
     ThermalOptions,
     resolve_registry,
 )
-from colorful.resolver import platform_lib_names  # noqa: E402
+from colorocket.resolver import platform_lib_names  # noqa: E402
 
 
 def _find_test_profile() -> Path:
-    for var in ("COLORFUL_TEST_PROFILE", "COLORFUL_TEST_ICC"):
+    for var in ("COLOROCKET_TEST_PROFILE", "COLOROCKET_TEST_ICC"):
         env_p = os.environ.get(var)
         if env_p and Path(env_p).exists():
             return Path(env_p)
     raise unittest.SkipTest(
-        "ICC profile not set; set COLORFUL_TEST_PROFILE=/path/to/profile.icm"
+        "ICC profile not set; set COLOROCKET_TEST_PROFILE=/path/to/profile.icm"
     )
 
 
@@ -68,10 +68,10 @@ def _make_sample_rgba(w: int, h: int, alpha: int = 255) -> bytes:
     return bytes(out)
 
 
-class ColorfulSdkV2Tests(unittest.TestCase):
+class ColorocketSdkV2Tests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.sdk = Colorful.open()
+        cls.sdk = Colorocket.open()
         cls.profile_path = _find_test_profile()
         cls.profile_bytes = cls.profile_path.read_bytes()
 
@@ -107,15 +107,15 @@ class ColorfulSdkV2Tests(unittest.TestCase):
         self.assertEqual(prev_fallback.rgb[2], 255 - y[0])
 
         # Verify icc_transform_rgba preserves alpha when an RGB profile is available,
-        # or raises ColorfulError(COLORFUL_E_CONFIG) on non-RGB dst profile.
+        # or raises ColorocketError(COLOROCKET_E_CONFIG) on non-RGB dst profile.
         try:
             out_rgba = self.sdk.color.icc_transform_rgba(
                 rgba, w, h, self.profile_bytes, intent=IccIntent.PERCEPTUAL, bpc=True
             )
             self.assertEqual(len(out_rgba), len(rgba))
             self.assertEqual(out_rgba[3], 200)
-        except ColorfulError as exc:
-            self.assertIn(exc.code, (COLORFUL_E_CONFIG, COLORFUL_E_ARG))
+        except ColorocketError as exc:
+            self.assertIn(exc.code, (COLOROCKET_E_CONFIG, COLOROCKET_E_ARG))
 
     def test_image_namespace(self) -> None:
         w, h = 8, 6
@@ -215,7 +215,7 @@ class ColorfulSdkV2Tests(unittest.TestCase):
         self.assertEqual(decoded_bits, plane.packed_bits)
 
         # LZO1X compress/decompress roundtrip
-        payload = (b"COLORFUL-V2-LZO1X-ROUNDTRIP-" * 40) + bytes(range(256))
+        payload = (b"COLOROCKET-V2-LZO1X-ROUNDTRIP-" * 40) + bytes(range(256))
         compressed = self.sdk.codec.lzo1x_compress(payload)
         self.assertGreater(len(compressed), 0)
         self.assertLess(len(compressed), len(payload))
@@ -309,37 +309,37 @@ class ColorfulSdkV2Tests(unittest.TestCase):
 
     def test_error_handling(self) -> None:
         bad_opts = ThermalOptions(dst_profile="nonexistent_profile_12345.icm")
-        with self.assertRaises(ColorfulError) as ctx:
+        with self.assertRaises(ColorocketError) as ctx:
             self.sdk.thermal.create_engine(bad_opts)
-        self.assertEqual(ctx.exception.code, COLORFUL_E_CONFIG)
+        self.assertEqual(ctx.exception.code, COLOROCKET_E_CONFIG)
 
         bad_order = ThermalOptions(dst_profile=self.profile_path, channel_order=(0, 0, 2))
-        with self.assertRaises(ColorfulError) as ctx2:
+        with self.assertRaises(ColorocketError) as ctx2:
             self.sdk.thermal.create_engine(bad_order)
-        self.assertEqual(ctx2.exception.code, COLORFUL_E_ARG)
+        self.assertEqual(ctx2.exception.code, COLOROCKET_E_ARG)
 
 
-class ColorfulResolverTests(unittest.TestCase):
+class ColorocketResolverTests(unittest.TestCase):
     def test_registry_resolution(self) -> None:
         self.assertEqual(
             resolve_registry("https://mirror.example.com/dl/"), "https://mirror.example.com/dl"
         )
-        old = os.environ.get("COLORFUL_REGISTRY")
+        old = os.environ.get("COLOROCKET_REGISTRY")
         try:
-            os.environ["COLORFUL_REGISTRY"] = "https://env.example.com/releases/"
+            os.environ["COLOROCKET_REGISTRY"] = "https://env.example.com/releases/"
             self.assertEqual(resolve_registry(), "https://env.example.com/releases")
-            del os.environ["COLORFUL_REGISTRY"]
+            del os.environ["COLOROCKET_REGISTRY"]
             self.assertEqual(resolve_registry(), DEFAULT_REGISTRY)
         finally:
             if old is not None:
-                os.environ["COLORFUL_REGISTRY"] = old
+                os.environ["COLOROCKET_REGISTRY"] = old
             else:
-                os.environ.pop("COLORFUL_REGISTRY", None)
+                os.environ.pop("COLOROCKET_REGISTRY", None)
 
     def test_mock_http_registry_download_verify_and_cache(self) -> None:
         lib_filename = platform_lib_names()[0]
-        fake_lib_payload = b"\x7fELF-mock-colorful-v2-binary-payload"
-        resolver_probe = ColorfulResolver(version="9.9.9", variant="moxcms")
+        fake_lib_payload = b"\x7fELF-mock-colorocket-v2-binary-payload"
+        resolver_probe = ColorocketResolver(version="9.9.9", variant="moxcms")
         archive_name = resolver_probe.archive_name()
 
         buf = io.BytesIO()
@@ -383,7 +383,7 @@ class ColorfulResolverTests(unittest.TestCase):
         try:
             registry_url = f"http://127.0.0.1:{port}"
             with tempfile.TemporaryDirectory() as cache_tmp:
-                resolver = ColorfulResolver(
+                resolver = ColorocketResolver(
                     version="9.9.9",
                     variant="moxcms",
                     registry=registry_url,
@@ -401,7 +401,7 @@ class ColorfulResolverTests(unittest.TestCase):
 
             serve_bad_sha[0] = True
             with tempfile.TemporaryDirectory() as cache_tmp2:
-                bad_resolver = ColorfulResolver(
+                bad_resolver = ColorocketResolver(
                     version="9.9.9",
                     variant="moxcms",
                     registry=registry_url,

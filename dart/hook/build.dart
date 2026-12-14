@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:code_assets/code_assets.dart';
-import 'package:colorful/src/hook/resolver.dart';
+import 'package:colorocket/src/hook/resolver.dart';
 import 'package:hooks/hooks.dart';
 
 void main(List<String> args) async {
@@ -11,7 +11,7 @@ void main(List<String> args) async {
     }
 
     final codeConfig = input.config.code;
-    final target = ColorfulTargetSpec.forTarget(
+    final target = ColorocketTargetSpec.forTarget(
       codeConfig.targetOS,
       codeConfig.targetArchitecture,
       iosSdk: codeConfig.targetOS == OS.iOS ? codeConfig.iOS.targetSdk : null,
@@ -21,35 +21,35 @@ void main(List<String> args) async {
     }
 
     final mergedEnv = <String, String>{...Platform.environment};
-    for (final key in kColorfulHookConfigKeys) {
+    for (final key in kColorocketHookConfigKeys) {
       final defined = input.userDefines[key];
       if (defined != null && defined.toString().trim().isNotEmpty) {
         mergedEnv[key] = defined.toString().trim();
       }
     }
 
-    final resolver = ColorfulNativeResolver(environment: mergedEnv);
+    final resolver = ColorocketNativeResolver(environment: mergedEnv);
     final ResolvedNativeLibrary resolved;
     try {
       resolved = await resolver.resolve(target: target);
     } on NativeResolutionFailedException catch (e) {
       final hasExplicitOverride =
-          input.userDefines['COLORFUL_REGISTRY'] != null ||
-              input.userDefines['COLORFUL_LIB_PATH'] != null ||
-              input.userDefines['COLORFUL_LIB_DIR'] != null ||
-              mergedEnv.containsKey('COLORFUL_LIB_PATH') ||
-              mergedEnv.containsKey('COLORFUL_LIB_DIR');
-      // Dart's semi-hermetic hook runner strips custom COLORFUL_* environment
+          input.userDefines['COLOROCKET_REGISTRY'] != null ||
+              input.userDefines['COLOROCKET_LIB_PATH'] != null ||
+              input.userDefines['COLOROCKET_LIB_DIR'] != null ||
+              mergedEnv.containsKey('COLOROCKET_LIB_PATH') ||
+              mergedEnv.containsKey('COLOROCKET_LIB_DIR');
+      // Dart's semi-hermetic hook runner strips custom COLOROCKET_* environment
       // variables during local `dart test` / unreleased checkouts. When no
       // explicit user_defines override was set and the default GitHub release
       // is unreachable (e.g. private repo or pre-release), defer to runtime
-      // COLORFUL_LIB_PATH / COLORFUL_LIB_DIR lookup in backend_native.dart.
+      // COLOROCKET_LIB_PATH / COLOROCKET_LIB_DIR lookup in backend_native.dart.
       if (hasExplicitOverride) {
         rethrow;
       }
       stderr.writeln(
-        'colorful hook: prebuilt download unavailable ($e); '
-        'deferring native library loading to runtime COLORFUL_LIB_PATH / COLORFUL_LIB_DIR.',
+        'colorocket hook: prebuilt download unavailable ($e); '
+        'deferring native library loading to runtime COLOROCKET_LIB_PATH / COLOROCKET_LIB_DIR.',
       );
       return;
     }
@@ -98,7 +98,7 @@ void main(List<String> args) async {
     output.assets.code.add(
       CodeAsset(
         package: input.packageName,
-        name: kColorfulAssetName,
+        name: kColorocketAssetName,
         linkMode: DynamicLoadingBundled(),
         file: library.uri,
       ),

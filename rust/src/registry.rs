@@ -8,30 +8,30 @@ use sha2::{Digest, Sha256};
 use crate::error::{Error, Result};
 use crate::types::Config;
 
-/// Default GitHub Releases download base URL for prebuilt `libcolorful` archives.
-pub const DEFAULT_REGISTRY: &str = "https://github.com/prtmax/colorful/releases/download";
+/// Default GitHub Releases download base URL for prebuilt `libcolorocket` archives.
+pub const DEFAULT_REGISTRY: &str = "https://github.com/prtmax/colorocket/releases/download";
 
 /// Default ICC engine variant.
 pub const DEFAULT_VARIANT: &str = "moxcms";
 
 /// Default native library release version (decoupled from SDK crate version).
-pub const DEFAULT_NATIVE_VERSION: &str = "2.0.0";
+pub const DEFAULT_NATIVE_VERSION: &str = "2.0.1";
 
 /// Default library release version alias matching [`DEFAULT_NATIVE_VERSION`].
 pub const DEFAULT_VERSION: &str = DEFAULT_NATIVE_VERSION;
 
-/// Prebuilt `libcolorful` binary resolver, verifier, and cache manager.
+/// Prebuilt `libcolorocket` binary resolver, verifier, and cache manager.
 pub struct Registry;
 
 impl Registry {
-    /// Returns the effective ICC variant (`explicit` > `COLORFUL_VARIANT` > `DEFAULT_VARIANT`).
+    /// Returns the effective ICC variant (`explicit` > `COLOROCKET_VARIANT` > `DEFAULT_VARIANT`).
     pub fn resolve_variant(explicit: Option<&str>) -> Result<String> {
         let raw = explicit
             .map(str::trim)
             .filter(|s| !s.is_empty())
             .map(|s| s.to_ascii_lowercase())
             .or_else(|| {
-                std::env::var("COLORFUL_VARIANT")
+                std::env::var("COLOROCKET_VARIANT")
                     .ok()
                     .map(|s| s.trim().to_ascii_lowercase())
                     .filter(|s| !s.is_empty())
@@ -45,14 +45,14 @@ impl Registry {
         Ok(raw)
     }
 
-    /// Returns the effective native library version (`explicit` > `COLORFUL_NATIVE_VERSION` > `DEFAULT_NATIVE_VERSION`).
+    /// Returns the effective native library version (`explicit` > `COLOROCKET_NATIVE_VERSION` > `DEFAULT_NATIVE_VERSION`).
     pub fn resolve_version(explicit: Option<&str>) -> String {
         let raw = explicit
             .map(str::trim)
             .filter(|s| !s.is_empty())
             .map(ToOwned::to_owned)
             .or_else(|| {
-                std::env::var("COLORFUL_NATIVE_VERSION")
+                std::env::var("COLOROCKET_NATIVE_VERSION")
                     .ok()
                     .map(|s| s.trim().to_owned())
                     .filter(|s| !s.is_empty())
@@ -61,14 +61,14 @@ impl Registry {
         raw.trim_start_matches('v').to_owned()
     }
 
-    /// Returns the effective release registry base URL (`explicit` > `COLORFUL_REGISTRY` > `DEFAULT_REGISTRY`).
+    /// Returns the effective release registry base URL (`explicit` > `COLOROCKET_REGISTRY` > `DEFAULT_REGISTRY`).
     pub fn resolve_registry(explicit: Option<&str>) -> String {
         let base = explicit
             .map(str::trim)
             .filter(|s| !s.is_empty())
             .map(ToOwned::to_owned)
             .or_else(|| {
-                std::env::var("COLORFUL_REGISTRY")
+                std::env::var("COLOROCKET_REGISTRY")
                     .ok()
                     .map(|s| s.trim().to_owned())
                     .filter(|s| !s.is_empty())
@@ -77,26 +77,26 @@ impl Registry {
         base.trim_end_matches('/').to_owned()
     }
 
-    /// Returns the platform cache directory for downloaded `libcolorful` binaries
-    /// (`COLORFUL_CACHE_DIR` > `~/.cache/colorful` / platform user cache dir).
+    /// Returns the platform cache directory for downloaded `libcolorocket` binaries
+    /// (`COLOROCKET_CACHE_DIR` > `~/.cache/colorocket` / platform user cache dir).
     pub fn default_cache_dir() -> Result<PathBuf> {
-        if let Ok(env) = std::env::var("COLORFUL_CACHE_DIR") {
+        if let Ok(env) = std::env::var("COLOROCKET_CACHE_DIR") {
             let trimmed = env.trim();
             if !trimmed.is_empty() {
                 return Ok(PathBuf::from(trimmed));
             }
         }
         if let Some(dir) = dirs::cache_dir() {
-            return Ok(dir.join("colorful"));
+            return Ok(dir.join("colorocket"));
         }
         if let Ok(home) = std::env::var("HOME") {
             let trimmed = home.trim();
             if !trimmed.is_empty() {
-                return Ok(PathBuf::from(trimmed).join(".cache").join("colorful"));
+                return Ok(PathBuf::from(trimmed).join(".cache").join("colorocket"));
             }
         }
         Err(Error::Registry(
-            "unable to determine cache directory (set COLORFUL_CACHE_DIR)".to_owned(),
+            "unable to determine cache directory (set COLOROCKET_CACHE_DIR)".to_owned(),
         ))
     }
 
@@ -110,9 +110,9 @@ impl Registry {
             other => other,
         };
         match std::env::consts::OS {
-            "windows" => ("windows", arch, "zip", "colorful.dll"),
-            "macos" => ("macos", "universal", "tar.gz", "libcolorful.dylib"),
-            _ => ("linux", arch, "tar.gz", "libcolorful.so"),
+            "windows" => ("windows", arch, "zip", "colorocket.dll"),
+            "macos" => ("macos", "universal", "tar.gz", "libcolorocket.dylib"),
+            _ => ("linux", arch, "tar.gz", "libcolorocket.so"),
         }
     }
 
@@ -130,7 +130,7 @@ impl Registry {
         }
         let ver = version.trim_start_matches('v');
         let (plat, arch, ext, _) = Self::platform_info();
-        Ok(format!("colorful-v{ver}-{plat}-{arch}-{variant}.{ext}"))
+        Ok(format!("colorocket-v{ver}-{plat}-{arch}-{variant}.{ext}"))
     }
 
     /// Returns the full download URL for the current host archive.
@@ -147,7 +147,7 @@ impl Registry {
         if let Some(ref p) = config.lib_path {
             return Ok(p.clone());
         }
-        if let Ok(env_path) = std::env::var("COLORFUL_LIB_PATH") {
+        if let Ok(env_path) = std::env::var("COLOROCKET_LIB_PATH") {
             let trimmed = env_path.trim();
             if !trimmed.is_empty() {
                 return Ok(PathBuf::from(trimmed));
@@ -157,7 +157,7 @@ impl Registry {
         if let Some(ref dir) = config.lib_dir {
             return Ok(dir.join(lib_name));
         }
-        if let Ok(env_dir) = std::env::var("COLORFUL_LIB_DIR") {
+        if let Ok(env_dir) = std::env::var("COLOROCKET_LIB_DIR") {
             let trimmed = env_dir.trim();
             if !trimmed.is_empty() {
                 return Ok(PathBuf::from(trimmed).join(lib_name));
@@ -210,6 +210,19 @@ impl Registry {
 
         let base = Self::resolve_registry(registry);
         let archive_url = format!("{base}/v{ver}/{name}");
+        if matches!(
+            std::env::var("COLOROCKET_OFFLINE")
+                .unwrap_or_default()
+                .trim()
+                .to_ascii_lowercase()
+                .as_str(),
+            "1" | "true" | "yes"
+        ) {
+            return Err(Error::Registry(format!(
+                "COLOROCKET_OFFLINE is enabled and {name} is not cached in {}",
+                target_dir.display()
+            )));
+        }
         let sums_url = format!("{base}/v{ver}/SHA256SUMS");
 
         let archive_bytes = http_get_bytes(&archive_url)?;

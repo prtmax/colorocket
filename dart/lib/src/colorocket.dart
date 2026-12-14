@@ -4,28 +4,28 @@ import 'backend.dart';
 import 'registry.dart';
 import 'types.dart';
 
-/// Unified Colorful v2.0.0 SDK root handle exposing all 6 isolated namespaces:
+/// Unified Colorocket v2.0.1 SDK root handle exposing all 6 isolated namespaces:
 /// [color], [image], [halftone], [codec], [sublimation], and [thermal].
-class Colorful {
-  Colorful._(this._backend)
-      : color = ColorfulColor._(_backend),
-        image = ColorfulImage._(_backend),
-        halftone = ColorfulHalftone._(_backend),
-        codec = ColorfulCodec._(_backend),
-        sublimation = ColorfulSublimation._(_backend),
-        thermal = ColorfulThermal._(_backend);
+class Colorocket {
+  Colorocket._(this._backend)
+      : color = ColorocketColor._(_backend),
+        image = ColorocketImage._(_backend),
+        halftone = ColorocketHalftone._(_backend),
+        codec = ColorocketCodec._(_backend),
+        sublimation = ColorocketSublimation._(_backend),
+        thermal = ColorocketThermal._(_backend);
 
-  /// Open a Colorful SDK handle.
+  /// Open a Colorocket SDK handle.
   ///
   /// On native platforms (`dart:ffi`), resolves the shared library via:
   /// 1. Explicit [libraryPath]
-  /// 2. `COLORFUL_LIB_PATH` environment variable
-  /// 3. `COLORFUL_LIB_DIR` environment variable (+ [variant])
+  /// 2. `COLOROCKET_LIB_PATH` environment variable
+  /// 3. `COLOROCKET_LIB_DIR` environment variable (+ [variant])
   /// 4. System dynamic library search path
   ///
-  /// On Web (`dart:js_interop`), connects to an initialized `colorful_wasm.wasm`
-  /// module passed via [wasmModule] or exposed on `globalThis.colorfulWasm`.
-  factory Colorful.open({
+  /// On Web (`dart:js_interop`), connects to an initialized `colorocket_wasm.wasm`
+  /// module passed via [wasmModule] or exposed on `globalThis.colorocketWasm`.
+  factory Colorocket.open({
     String? registry,
     String? variant,
     String? version,
@@ -41,43 +41,43 @@ class Colorful {
       wasmUrl: wasmUrl,
       wasmModule: wasmModule,
     );
-    return Colorful._(backend);
+    return Colorocket._(backend);
   }
 
-  final ColorfulBackend _backend;
+  final ColorocketBackend _backend;
 
   /// Resolved registry, variant, version, and library/WASM configuration.
-  ColorfulConfig get config => _backend.config;
+  ColorocketConfig get config => _backend.config;
 
-  /// Underlying native/WASM library version string (e.g. `"2.0.0"`).
+  /// Underlying native/WASM library version string (e.g. `"2.0.1"`).
   String get version => _backend.version();
 
   /// Directory containing the loaded shared library (or WASM URL on web).
   String get moduleDir => _backend.moduleDir();
 
-  /// General ICC color management namespace (`colorful-color`).
-  final ColorfulColor color;
+  /// General ICC color management namespace (`colorocket-color`).
+  final ColorocketColor color;
 
   /// General print image processing, orientation & canvas geometry namespace.
-  final ColorfulImage image;
+  final ColorocketImage image;
 
   /// Halftoning, dithering, and 1-bit MSB plane packing namespace.
-  final ColorfulHalftone halftone;
+  final ColorocketHalftone halftone;
 
   /// Print stream compression codecs (ITU-T T.82 / JBIG-1 and LZO1X).
-  final ColorfulCodec codec;
+  final ColorocketCodec codec;
 
   /// Dye-sublimation ribbon plane encoders (YMC, K, O, S, W).
-  final ColorfulSublimation sublimation;
+  final ColorocketSublimation sublimation;
 
   /// Isolated proprietary thermal `rgb2cmy` pipeline namespace.
-  final ColorfulThermal thermal;
+  final ColorocketThermal thermal;
 }
 
-/// General ICC color management namespace (`colorful.color`).
-class ColorfulColor {
-  ColorfulColor._(this._backend);
-  final ColorfulBackend _backend;
+/// General ICC color management namespace (`colorocket.color`).
+class ColorocketColor {
+  ColorocketColor._(this._backend);
+  final ColorocketBackend _backend;
 
   /// Transform an RGBA8 image from [srcIcc] (`null`/empty = sRGB) to [dstIcc],
   /// preserving the alpha channel byte-for-byte (synchronous).
@@ -183,10 +183,10 @@ class ColorfulColor {
       _backend.probeProfile(iccData, backend: backend);
 }
 
-/// General print image processing and geometry namespace (`colorful.image`).
-class ColorfulImage {
-  ColorfulImage._(this._backend);
-  final ColorfulBackend _backend;
+/// General print image processing and geometry namespace (`colorocket.image`).
+class ColorocketImage {
+  ColorocketImage._(this._backend);
+  final ColorocketBackend _backend;
 
   /// Composite [pixelCount] RGBA8 pixels onto an opaque white background (synchronous).
   Uint8List rgbaToRgbWhiteSync(Uint8List rgbaIn, int pixelCount) =>
@@ -267,10 +267,10 @@ class ColorfulImage {
       _backend.applyOrientation(rgb, width, height, orientation);
 }
 
-/// Halftoning, dithering, and 1-bit MSB bit-packing namespace (`colorful.halftone`).
-class ColorfulHalftone {
-  ColorfulHalftone._(this._backend);
-  final ColorfulBackend _backend;
+/// Halftoning, dithering, and 1-bit MSB bit-packing namespace (`colorocket.halftone`).
+class ColorocketHalftone {
+  ColorocketHalftone._(this._backend);
+  final ColorocketBackend _backend;
 
   /// Dither a full raster image using [algorithm] (synchronous).
   Uint8List ditherSync({
@@ -393,10 +393,10 @@ class ColorfulHalftone {
       _backend.unpackBitsMsb(plane, width);
 }
 
-/// Print stream compression codec namespace (`colorful.codec`).
-class ColorfulCodec {
-  ColorfulCodec._(this._backend);
-  final ColorfulBackend _backend;
+/// Print stream compression codec namespace (`colorocket.codec`).
+class ColorocketCodec {
+  ColorocketCodec._(this._backend);
+  final ColorocketBackend _backend;
 
   /// Encode a 1-bit MSB-packed band into an ITU-T T.82 (JBIG-1) raw band payload (synchronous).
   Uint8List t82EncodeBandSync({
@@ -471,10 +471,10 @@ class ColorfulCodec {
       _backend.lzo1xDecompress(input, expectedLength);
 }
 
-/// Dye-sublimation ribbon plane encoding namespace (`colorful.sublimation`).
-class ColorfulSublimation {
-  ColorfulSublimation._(this._backend);
-  final ColorfulBackend _backend;
+/// Dye-sublimation ribbon plane encoding namespace (`colorocket.sublimation`).
+class ColorocketSublimation {
+  ColorocketSublimation._(this._backend);
+  final ColorocketBackend _backend;
 
   /// Encode opaque RGBA8 into column-major dye-sublimation Y/M/C planes (synchronous).
   YmcPlanes encodeYmcSync(Uint8List rgba, int width, int height) =>
@@ -517,16 +517,16 @@ class ColorfulSublimation {
       _backend.encodeWPlane(gray, spec);
 }
 
-/// Isolated proprietary thermal `rgb2cmy` namespace (`colorful.thermal`).
-class ColorfulThermal {
-  ColorfulThermal._(this._backend);
-  final ColorfulBackend _backend;
+/// Isolated proprietary thermal `rgb2cmy` namespace (`colorocket.thermal`).
+class ColorocketThermal {
+  ColorocketThermal._(this._backend);
+  final ColorocketBackend _backend;
 
-  /// Create a reusable [ColorfulThermalEngine] instance.
+  /// Create a reusable [ColorocketThermalEngine] instance.
   ///
-  /// Remember to call [ColorfulThermalEngine.dispose] when finished to release
+  /// Remember to call [ColorocketThermalEngine.dispose] when finished to release
   /// native resources promptly.
-  ColorfulThermalEngine createEngine({
+  ColorocketThermalEngine createEngine({
     ThermalOptions? options,
     Uint8List? srcIcc,
     Uint8List? dstIcc,
@@ -538,14 +538,14 @@ class ColorfulThermal {
       dstIcc: dstIcc,
       backend: backend,
     );
-    return ColorfulThermalEngine._(engineBackend);
+    return ColorocketThermalEngine._(engineBackend);
   }
 }
 
 /// Reusable thermal `rgb2cmy` conversion engine handle.
-class ColorfulThermalEngine {
-  ColorfulThermalEngine._(this._backend);
-  final ColorfulThermalEngineBackend _backend;
+class ColorocketThermalEngine {
+  ColorocketThermalEngine._(this._backend);
+  final ColorocketThermalEngineBackend _backend;
 
   /// Whether [dispose] has been called on this engine.
   bool get isDisposed => _backend.isDisposed;

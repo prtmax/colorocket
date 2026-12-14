@@ -1,8 +1,8 @@
 use crate::error::{Error, Result};
-use crate::ffi::{ColorfulBuffer, RawLibrary};
+use crate::ffi::{ColorocketBuffer, RawLibrary};
 use crate::types::T82Options;
 
-/// Print stream compression codecs namespace (`colorful_codec_*`: ITU-T T.82 / JBIG-1 and LZO1X).
+/// Print stream compression codecs namespace (`colorocket_codec_*`: ITU-T T.82 / JBIG-1 and LZO1X).
 pub struct Codec<'a> {
     pub(crate) raw: &'a RawLibrary,
 }
@@ -16,7 +16,7 @@ impl<'a> Codec<'a> {
         rows: u32,
         options: T82Options,
     ) -> Result<Vec<u8>> {
-        let mut out_buf = ColorfulBuffer::default();
+        let mut out_buf = ColorocketBuffer::default();
         let rc = unsafe {
             (self.raw.codec_t82_encode_band)(
                 packed_bits.as_ptr(),
@@ -27,7 +27,7 @@ impl<'a> Codec<'a> {
                 &mut out_buf,
             )
         };
-        if rc != crate::ffi::COLORFUL_OK {
+        if rc != crate::ffi::COLOROCKET_OK {
             let _ = self.raw.take_buffer(out_buf);
             return Err(self.raw.check(rc).unwrap_err());
         }
@@ -64,14 +64,14 @@ impl<'a> Codec<'a> {
 
     /// Compress an arbitrary byte slice with LZO1X.
     pub fn lzo1x_compress(&self, input: &[u8]) -> Result<Vec<u8>> {
-        let mut out_buf = ColorfulBuffer::default();
+        let mut out_buf = ColorocketBuffer::default();
         let ptr = if input.is_empty() {
             std::ptr::null()
         } else {
             input.as_ptr()
         };
         let rc = unsafe { (self.raw.codec_lzo1x_compress)(ptr, input.len(), &mut out_buf) };
-        if rc != crate::ffi::COLORFUL_OK {
+        if rc != crate::ffi::COLOROCKET_OK {
             let _ = self.raw.take_buffer(out_buf);
             return Err(self.raw.check(rc).unwrap_err());
         }

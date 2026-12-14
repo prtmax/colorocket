@@ -3,40 +3,40 @@ use std::sync::Arc;
 
 use crate::error::{Error, Result, StatusCode};
 use crate::ffi::{
-    c_char_array_to_string, ColorfulThermal, ColorfulThermalEngine, ColorfulThermalOptions,
-    RawLibrary, COLORFUL_ABI_VERSION, COLORFUL_E_BUFFER, COLORFUL_OK,
+    c_char_array_to_string, ColorocketThermal, ColorocketThermalEngine, ColorocketThermalOptions,
+    RawLibrary, COLOROCKET_ABI_VERSION, COLOROCKET_E_BUFFER, COLOROCKET_OK,
 };
 use crate::types::{
     BlackMode, FitBasis, IccBackend, IccIntent, PixelFormat, PreviewImage, ThermalChannelParams,
     ThermalMode, ThermalOptions, ThermalResult,
 };
 
-/// Proprietary thermal `rgb2cmy` pipeline namespace (`colorful_thermal_*`).
+/// Proprietary thermal `rgb2cmy` pipeline namespace (`colorocket_thermal_*`).
 pub struct Thermal<'a> {
     pub(crate) raw: &'a Arc<RawLibrary>,
 }
 
 impl<'a> Thermal<'a> {
-    /// Return default `ThermalOptions` initialized by `colorful_thermal_options_init`.
+    /// Return default `ThermalOptions` initialized by `colorocket_thermal_options_init`.
     pub fn default_options(&self) -> ThermalOptions {
-        let mut raw_opt = ColorfulThermalOptions::default();
+        let mut raw_opt = ColorocketThermalOptions::default();
         unsafe { (self.raw.thermal_options_init)(&mut raw_opt) };
         from_raw_options(&raw_opt)
     }
 
-    /// Return default `ThermalOptions` initialized by `colorful_thermal_options_init_ex`.
+    /// Return default `ThermalOptions` initialized by `colorocket_thermal_options_init_ex`.
     pub fn default_options_ex(&self) -> ThermalOptions {
-        let mut raw_opt = ColorfulThermalOptions::default();
+        let mut raw_opt = ColorocketThermalOptions::default();
         unsafe {
             (self.raw.thermal_options_init_ex)(
                 &mut raw_opt,
-                std::mem::size_of::<ColorfulThermalOptions>(),
+                std::mem::size_of::<ColorocketThermalOptions>(),
             )
         };
         from_raw_options(&raw_opt)
     }
 
-    /// Create a thermal conversion engine from `opt` (`colorful_thermal_create`).
+    /// Create a thermal conversion engine from `opt` (`colorocket_thermal_create`).
     pub fn create_engine(&self, opt: &ThermalOptions) -> Result<ThermalEngine> {
         let guard = CThermalOptions::from_options(opt)?;
         let ptr = unsafe { (self.raw.thermal_create)(&guard.raw) };
@@ -56,7 +56,7 @@ impl<'a> Thermal<'a> {
     }
 
     /// Create a thermal conversion engine with optional in-memory source/destination ICC profiles
-    /// (`colorful_thermal_create_ex`).
+    /// (`colorocket_thermal_create_ex`).
     pub fn create_engine_ex(
         &self,
         opt: &ThermalOptions,
@@ -66,7 +66,7 @@ impl<'a> Thermal<'a> {
         let guard = CThermalOptions::from_options(opt)?;
         let (src_ptr, src_len) = opt_slice_ptr(src_icc);
         let (dst_ptr, dst_len) = opt_slice_ptr(dst_icc);
-        let mut engine_ptr: *mut ColorfulThermalEngine = std::ptr::null_mut();
+        let mut engine_ptr: *mut ColorocketThermalEngine = std::ptr::null_mut();
         let rc = unsafe {
             (self.raw.thermal_create_ex)(
                 &guard.raw,
@@ -82,7 +82,7 @@ impl<'a> Thermal<'a> {
             return Err(Error::Abi {
                 code: Some(StatusCode::Run),
                 raw_code: StatusCode::Run as i32,
-                message: "colorful_thermal_create_ex returned null engine".to_owned(),
+                message: "colorocket_thermal_create_ex returned null engine".to_owned(),
             });
         }
         Ok(ThermalEngine {
@@ -92,7 +92,7 @@ impl<'a> Thermal<'a> {
     }
 
     /// Create a thermal conversion engine with explicit runtime ICC backend selection
-    /// (`colorful_thermal_create_with_backend`).
+    /// (`colorocket_thermal_create_with_backend`).
     pub fn create_engine_with_backend(
         &self,
         opt: &ThermalOptions,
@@ -103,7 +103,7 @@ impl<'a> Thermal<'a> {
         let guard = CThermalOptions::from_options(opt)?;
         let (src_ptr, src_len) = opt_slice_ptr(src_icc);
         let (dst_ptr, dst_len) = opt_slice_ptr(dst_icc);
-        let mut engine_ptr: *mut ColorfulThermalEngine = std::ptr::null_mut();
+        let mut engine_ptr: *mut ColorocketThermalEngine = std::ptr::null_mut();
         let rc = unsafe {
             (self.raw.thermal_create_with_backend)(
                 &guard.raw,
@@ -120,7 +120,7 @@ impl<'a> Thermal<'a> {
             return Err(Error::Abi {
                 code: Some(StatusCode::Run),
                 raw_code: StatusCode::Run as i32,
-                message: "colorful_thermal_create_with_backend returned null engine".to_owned(),
+                message: "colorocket_thermal_create_with_backend returned null engine".to_owned(),
             });
         }
         Ok(ThermalEngine {
@@ -129,7 +129,7 @@ impl<'a> Thermal<'a> {
         })
     }
 
-    /// One-shot thermal conversion (`colorful_thermal_convert`).
+    /// One-shot thermal conversion (`colorocket_thermal_convert`).
     pub fn convert(
         &self,
         opt: &ThermalOptions,
@@ -171,7 +171,7 @@ impl<'a> Thermal<'a> {
                 &mut out_h,
             )
         };
-        if rc == COLORFUL_E_BUFFER && out_w > 0 && out_h > 0 {
+        if rc == COLOROCKET_E_BUFFER && out_w > 0 && out_h > 0 {
             let needed = (out_w as usize)
                 .checked_mul(out_h as usize)
                 .and_then(|n| n.checked_mul(3))
@@ -204,7 +204,7 @@ impl<'a> Thermal<'a> {
 /// Owned RAII handle to a thermal `rgb2cmy` conversion engine.
 pub struct ThermalEngine {
     raw: Arc<RawLibrary>,
-    ptr: *mut ColorfulThermalEngine,
+    ptr: *mut ColorocketThermalEngine,
 }
 
 // SAFETY: The opaque engine handle does not bind to a specific OS thread; mutable methods
@@ -379,7 +379,7 @@ impl ThermalEngine {
                 method_buf.len(),
             )
         };
-        if rc != COLORFUL_OK {
+        if rc != COLOROCKET_OK {
             return Err(self.raw.check(rc).unwrap_err());
         }
         Ok(PreviewImage {
@@ -392,7 +392,7 @@ impl ThermalEngine {
 }
 
 struct CThermalOptions {
-    raw: ColorfulThermalOptions,
+    raw: ColorocketThermalOptions,
     _src_profile: Option<CString>,
     _dst_profile: Option<CString>,
     _lut_file: Option<CString>,
@@ -428,9 +428,9 @@ impl CThermalOptions {
             })
             .transpose()?;
 
-        let raw = ColorfulThermalOptions {
-            struct_size: std::mem::size_of::<ColorfulThermalOptions>() as u32,
-            abi_version: COLORFUL_ABI_VERSION,
+        let raw = ColorocketThermalOptions {
+            struct_size: std::mem::size_of::<ColorocketThermalOptions>() as u32,
+            abi_version: COLOROCKET_ABI_VERSION,
             frame_width: opt.frame_width,
             frame_height: opt.frame_height,
             fit_enabled: i32::from(opt.fit_enabled),
@@ -469,8 +469,8 @@ impl CThermalOptions {
     }
 }
 
-fn to_raw_thermal(t: ThermalChannelParams) -> ColorfulThermal {
-    ColorfulThermal {
+fn to_raw_thermal(t: ThermalChannelParams) -> ColorocketThermal {
+    ColorocketThermal {
         enabled: i32::from(t.enabled),
         mode: t.mode as i32,
         weight: t.weight,
@@ -485,7 +485,7 @@ fn to_raw_thermal(t: ThermalChannelParams) -> ColorfulThermal {
     }
 }
 
-fn from_raw_thermal(t: ColorfulThermal) -> ThermalChannelParams {
+fn from_raw_thermal(t: ColorocketThermal) -> ThermalChannelParams {
     ThermalChannelParams {
         enabled: t.enabled != 0,
         mode: match t.mode {
@@ -504,7 +504,7 @@ fn from_raw_thermal(t: ColorfulThermal) -> ThermalChannelParams {
     }
 }
 
-fn from_raw_options(raw: &ColorfulThermalOptions) -> ThermalOptions {
+fn from_raw_options(raw: &ColorocketThermalOptions) -> ThermalOptions {
     let read_opt_cstr = |ptr: *const c_char| -> Option<String> {
         if ptr.is_null() {
             None

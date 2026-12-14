@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:typed_data';
 
-import 'package:colorful/colorful.dart';
+import 'package:colorocket/colorocket.dart';
 import 'package:test/test.dart';
 
 /// Builds a minimal little-endian TIFF buffer containing an EXIF Orientation tag.
@@ -27,10 +27,10 @@ Uint8List _makeMinimalTiffWithOrientation(int orientation) {
 
 Uint8List? _loadTestCmyIcc() {
   final candidates = <String>[
-    if (Platform.environment['COLORFUL_TEST_ICC'] != null)
-      Platform.environment['COLORFUL_TEST_ICC']!,
-    if (Platform.environment['COLORFUL_TEST_PROFILE'] != null)
-      Platform.environment['COLORFUL_TEST_PROFILE']!,
+    if (Platform.environment['COLOROCKET_TEST_ICC'] != null)
+      Platform.environment['COLOROCKET_TEST_ICC']!,
+    if (Platform.environment['COLOROCKET_TEST_PROFILE'] != null)
+      Platform.environment['COLOROCKET_TEST_PROFILE']!,
   ];
   for (final path in candidates) {
     final f = File(path);
@@ -42,91 +42,91 @@ Uint8List? _loadTestCmyIcc() {
 }
 
 void main() {
-  late Colorful colorful;
+  late Colorocket colorocket;
 
   setUpAll(() {
-    colorful = Colorful.open();
+    colorocket = Colorocket.open();
   });
 
   group('Registry & Configuration', () {
     test('default registry, version, and variant resolution', () {
       expect(
-        ColorfulRegistry.resolveRegistryUrl(),
-        equals('https://github.com/prtmax/colorful/releases/download'),
+        ColorocketRegistry.resolveRegistryUrl(),
+        equals('https://github.com/prtmax/colorocket/releases/download'),
       );
       expect(
-        ColorfulRegistry.resolveRegistryUrl(
-          registry: 'https://mirror.example.com/colorful/',
+        ColorocketRegistry.resolveRegistryUrl(
+          registry: 'https://mirror.example.com/colorocket/',
         ),
-        equals('https://mirror.example.com/colorful'),
+        equals('https://mirror.example.com/colorocket'),
       );
       expect(
-        ColorfulRegistry.resolveRegistryUrl(
+        ColorocketRegistry.resolveRegistryUrl(
           environment: const {
-            ColorfulRegistry.envRegistry: 'https://cn.mirror.dev/releases/',
+            ColorocketRegistry.envRegistry: 'https://cn.mirror.dev/releases/',
           },
         ),
         equals('https://cn.mirror.dev/releases'),
       );
-      expect(ColorfulRegistry.resolveVariant(), equals('moxcms'));
-      expect(ColorfulRegistry.resolveVariant(variant: 'LCMS2'), equals('lcms2'));
-      expect(ColorfulRegistry.resolveVariant(variant: 'dual'), equals('dual'));
+      expect(ColorocketRegistry.resolveVariant(), equals('moxcms'));
+      expect(ColorocketRegistry.resolveVariant(variant: 'LCMS2'), equals('lcms2'));
+      expect(ColorocketRegistry.resolveVariant(variant: 'dual'), equals('dual'));
       expect(
-        () => ColorfulRegistry.resolveVariant(variant: 'unknown'),
+        () => ColorocketRegistry.resolveVariant(variant: 'unknown'),
         throwsArgumentError,
       );
     });
 
     test('downloadUrl, wasmUrl, and candidateLibraryPaths', () {
       expect(
-        ColorfulRegistry.wasmUrl(
+        ColorocketRegistry.wasmUrl(
           registry: 'https://cdn.example.com/dl',
-          version: 'v2.0.0',
+          version: 'v2.0.1',
         ),
-        equals('https://cdn.example.com/dl/v2.0.0/colorful_wasm.wasm'),
+        equals('https://cdn.example.com/dl/v2.0.1/colorocket_wasm.wasm'),
       );
       expect(
-        ColorfulRegistry.releaseArchiveName(
+        ColorocketRegistry.releaseArchiveName(
           targetTriple: 'linux-x86_64',
-          version: '2.0.0',
+          version: '2.0.1',
           variant: 'moxcms',
         ),
-        equals('colorful-v2.0.0-linux-x86_64-moxcms.tar.gz'),
+        equals('colorocket-v2.0.1-linux-x86_64-moxcms.tar.gz'),
       );
       expect(
-        ColorfulRegistry.releaseArchiveName(
+        ColorocketRegistry.releaseArchiveName(
           targetTriple: 'windows-x86_64',
-          version: '2.0.0',
+          version: '2.0.1',
           variant: 'dual',
         ),
-        equals('colorful-v2.0.0-windows-x86_64-dual.zip'),
+        equals('colorocket-v2.0.1-windows-x86_64-dual.zip'),
       );
 
-      final candidates = ColorfulRegistry.candidateLibraryPaths(
+      final candidates = ColorocketRegistry.candidateLibraryPaths(
         operatingSystem: 'linux',
-        libraryPath: '/explicit/libcolorful.so',
+        libraryPath: '/explicit/libcolorocket.so',
         variant: 'lcms2',
         environment: const {
-          ColorfulRegistry.envLibPath: '/env/libcolorful.so',
-          ColorfulRegistry.envLibDir: '/opt/colorful/lib/',
+          ColorocketRegistry.envLibPath: '/env/libcolorocket.so',
+          ColorocketRegistry.envLibDir: '/opt/colorocket/lib/',
         },
       );
       expect(
         candidates,
         equals([
-          '/explicit/libcolorful.so',
-          '/env/libcolorful.so',
-          '/opt/colorful/lib/lcms2/libcolorful.so',
-          '/opt/colorful/lib/libcolorful.so',
-          'libcolorful.so',
+          '/explicit/libcolorocket.so',
+          '/env/libcolorocket.so',
+          '/opt/colorocket/lib/lcms2/libcolorocket.so',
+          '/opt/colorocket/lib/libcolorocket.so',
+          'libcolorocket.so',
         ]),
       );
     });
 
-    test('opened handle reports version 2.0.0 and moduleDir', () {
-      expect(colorful.version, equals('2.0.0'));
-      expect(colorful.moduleDir, isNotEmpty);
-      expect(colorful.config.version, equals('2.0.0'));
+    test('opened handle reports version 2.0.1 and moduleDir', () {
+      expect(colorocket.version, equals('2.0.1'));
+      expect(colorocket.moduleDir, isNotEmpty);
+      expect(colorocket.config.version, equals('2.0.1'));
     });
   });
 
@@ -137,14 +137,14 @@ void main() {
       final m = Uint8List.fromList([0, 0, 150, 200]);
       final y = Uint8List.fromList([255, 0, 50, 255]);
 
-      final syncRes = colorful.color.cmyToSrgbPreviewSync(
+      final syncRes = colorocket.color.cmyToSrgbPreviewSync(
         c: c,
         m: m,
         y: y,
         width: 2,
         height: 2,
       );
-      final asyncRes = await colorful.color.cmyToSrgbPreview(
+      final asyncRes = await colorocket.color.cmyToSrgbPreview(
         c: c,
         m: m,
         y: y,
@@ -163,16 +163,16 @@ void main() {
       expect(asyncRes.rgb, equals(syncRes.rgb));
     });
 
-    test('probeProfileSync and async reject corrupt ICC bytes with ColorfulException',
+    test('probeProfileSync and async reject corrupt ICC bytes with ColorocketException',
         () async {
       final badIcc = Uint8List.fromList([1, 2, 3, 4, 5, 6, 7, 8]);
       expect(
-        () => colorful.color.probeProfileSync(badIcc),
-        throwsA(isA<ColorfulException>()),
+        () => colorocket.color.probeProfileSync(badIcc),
+        throwsA(isA<ColorocketException>()),
       );
       await expectLater(
-        colorful.color.probeProfile(badIcc),
-        throwsA(isA<ColorfulException>()),
+        colorocket.color.probeProfile(badIcc),
+        throwsA(isA<ColorocketException>()),
       );
     });
 
@@ -181,22 +181,22 @@ void main() {
       final rgba = Uint8List.fromList([200, 100, 50, 180]);
       final badIcc = Uint8List.fromList([0, 1, 2, 3]);
       expect(
-        () => colorful.color.iccTransformRgbaSync(
+        () => colorocket.color.iccTransformRgbaSync(
           dstIcc: badIcc,
           rgbaIn: rgba,
           width: 1,
           height: 1,
         ),
-        throwsA(isA<ColorfulException>()),
+        throwsA(isA<ColorocketException>()),
       );
       await expectLater(
-        colorful.color.iccTransformRgba(
+        colorocket.color.iccTransformRgba(
           dstIcc: badIcc,
           rgbaIn: rgba,
           width: 1,
           height: 1,
         ),
-        throwsA(isA<ColorfulException>()),
+        throwsA(isA<ColorocketException>()),
       );
     });
 
@@ -205,8 +205,8 @@ void main() {
       final cmyIcc = _loadTestCmyIcc();
       if (cmyIcc == null) return;
 
-      final infoSync = colorful.color.probeProfileSync(cmyIcc);
-      final infoAsync = await colorful.color.probeProfile(cmyIcc);
+      final infoSync = colorocket.color.probeProfileSync(cmyIcc);
+      final infoAsync = await colorocket.color.probeProfile(cmyIcc);
       expect(infoSync.channels, equals(3));
       expect(infoSync.colorspace, isNotEmpty);
       expect(infoAsync.colorspace, equals(infoSync.colorspace));
@@ -215,7 +215,7 @@ void main() {
       final c = Uint8List.fromList([0, 128, 255, 64]);
       final m = Uint8List.fromList([0, 64, 128, 255]);
       final y = Uint8List.fromList([0, 255, 64, 128]);
-      final prevSync = colorful.color.cmyToSrgbPreviewSync(
+      final prevSync = colorocket.color.cmyToSrgbPreviewSync(
         dstIcc: cmyIcc,
         c: c,
         m: m,
@@ -223,7 +223,7 @@ void main() {
         width: 2,
         height: 2,
       );
-      final prevAsync = await colorful.color.cmyToSrgbPreview(
+      final prevAsync = await colorocket.color.cmyToSrgbPreview(
         dstIcc: cmyIcc,
         c: c,
         m: m,
@@ -253,20 +253,20 @@ void main() {
       }
       if (srgbIcc == null) return;
 
-      final infoSync = colorful.color.probeProfileSync(srgbIcc);
-      final infoAsync = await colorful.color.probeProfile(srgbIcc);
+      final infoSync = colorocket.color.probeProfileSync(srgbIcc);
+      final infoAsync = await colorocket.color.probeProfile(srgbIcc);
       expect(infoSync.channels, equals(3));
       expect(infoAsync.colorspace, equals(infoSync.colorspace));
 
       final rgba = Uint8List.fromList([255, 0, 0, 123, 0, 255, 0, 77]);
-      final outSync = colorful.color.iccTransformRgbaSync(
+      final outSync = colorocket.color.iccTransformRgbaSync(
         srcIcc: srgbIcc,
         dstIcc: srgbIcc,
         rgbaIn: rgba,
         width: 2,
         height: 1,
       );
-      final outAsync = await colorful.color.iccTransformRgba(
+      final outAsync = await colorocket.color.iccTransformRgba(
         srcIcc: srgbIcc,
         dstIcc: srgbIcc,
         rgbaIn: rgba,
@@ -285,8 +285,8 @@ void main() {
     test('rgbaToRgbWhiteSync and async', () async {
       // Pixel 0: opaque red; Pixel 1: fully transparent black -> white
       final rgba = Uint8List.fromList([255, 0, 0, 255, 0, 0, 0, 0]);
-      final syncRgb = colorful.image.rgbaToRgbWhiteSync(rgba, 2);
-      final asyncRgb = await colorful.image.rgbaToRgbWhite(rgba, 2);
+      final syncRgb = colorocket.image.rgbaToRgbWhiteSync(rgba, 2);
+      final asyncRgb = await colorocket.image.rgbaToRgbWhite(rgba, 2);
       expect(syncRgb, equals(Uint8List.fromList([255, 0, 0, 255, 255, 255])));
       expect(asyncRgb, equals(syncRgb));
     });
@@ -299,8 +299,8 @@ void main() {
         0, 255, 255,
         255, 0, 0,
       ]);
-      final syncPlanes = colorful.image.rgbToCmykPlanesSync(rgb, 2, 2);
-      final asyncPlanes = await colorful.image.rgbToCmykPlanes(rgb, 2, 2);
+      final syncPlanes = colorocket.image.rgbToCmykPlanesSync(rgb, 2, 2);
+      final asyncPlanes = await colorocket.image.rgbToCmykPlanes(rgb, 2, 2);
 
       expect(syncPlanes.k[0], equals(255));
       expect(syncPlanes.c[1], equals(0));
@@ -317,8 +317,8 @@ void main() {
 
     test('rgbToCmyPlanesSync and async', () async {
       final rgb = Uint8List.fromList([255, 0, 128, 10, 20, 30]);
-      final syncPlanes = colorful.image.rgbToCmyPlanesSync(rgb, 2, 1);
-      final asyncPlanes = await colorful.image.rgbToCmyPlanes(rgb, 2, 1);
+      final syncPlanes = colorocket.image.rgbToCmyPlanesSync(rgb, 2, 1);
+      final asyncPlanes = await colorocket.image.rgbToCmyPlanes(rgb, 2, 1);
 
       // rgb_to_cmy_planes applies cross-channel chroma compensation:
       // For (255, 0, 128): c=0, m=223, y=127
@@ -334,8 +334,8 @@ void main() {
     test('rgbToMonoDarknessSync and async', () async {
       // Black -> 255 darkness, White -> 0 darkness
       final rgb = Uint8List.fromList([0, 0, 0, 255, 255, 255]);
-      final syncMono = colorful.image.rgbToMonoDarknessSync(rgb, 2, 1);
-      final asyncMono = await colorful.image.rgbToMonoDarkness(rgb, 2, 1);
+      final syncMono = colorocket.image.rgbToMonoDarknessSync(rgb, 2, 1);
+      final asyncMono = await colorocket.image.rgbToMonoDarkness(rgb, 2, 1);
 
       expect(syncMono, equals(Uint8List.fromList([255, 0])));
       expect(asyncMono, equals(syncMono));
@@ -354,8 +354,8 @@ void main() {
         rgba[idx + 3] = 255;
       }
 
-      final syncOut = colorful.image.verticalLineBeautifySync(rgba, w, h);
-      final asyncOut = await colorful.image.verticalLineBeautify(rgba, w, h);
+      final syncOut = colorocket.image.verticalLineBeautifySync(rgba, w, h);
+      final asyncOut = await colorocket.image.verticalLineBeautify(rgba, w, h);
 
       expect(syncOut.length, equals(rgba.length));
       expect(asyncOut, equals(syncOut));
@@ -370,8 +370,8 @@ void main() {
         borderless: false,
         nup: 4,
       );
-      final syncGeom = colorful.image.computeCanvasGeometrySync(req);
-      final asyncGeom = await colorful.image.computeCanvasGeometry(req);
+      final syncGeom = colorocket.image.computeCanvasGeometrySync(req);
+      final asyncGeom = await colorocket.image.computeCanvasGeometry(req);
 
       expect(syncGeom.pageWidthPx, greaterThan(0));
       expect(syncGeom.pageHeightPx, greaterThan(0));
@@ -389,8 +389,8 @@ void main() {
 
     test('exifOrientationSync/async and applyOrientationSync/async', () async {
       final tiff6 = _makeMinimalTiffWithOrientation(6);
-      final oriSync = colorful.image.exifOrientationSync(tiff6);
-      final oriAsync = await colorful.image.exifOrientation(tiff6);
+      final oriSync = colorocket.image.exifOrientationSync(tiff6);
+      final oriAsync = await colorocket.image.exifOrientation(tiff6);
       expect(oriSync, equals(6));
       expect(oriAsync, equals(6));
 
@@ -399,8 +399,8 @@ void main() {
         1, 2, 3, 4, 5, 6, 7, 8, 9,
         10, 11, 12, 13, 14, 15, 16, 17, 18,
       ]);
-      final rotSync = colorful.image.applyOrientationSync(rgb, 3, 2, 6);
-      final rotAsync = await colorful.image.applyOrientation(rgb, 3, 2, 6);
+      final rotSync = colorocket.image.applyOrientationSync(rgb, 3, 2, 6);
+      final rotAsync = await colorocket.image.applyOrientation(rgb, 3, 2, 6);
 
       expect(rotSync.width, equals(2));
       expect(rotSync.height, equals(3));
@@ -426,7 +426,7 @@ void main() {
         DitherAlgorithm.bayer8x8Sublimation,
         DitherAlgorithm.textLineEnhance,
       ]) {
-        final syncOut = colorful.halftone.ditherSync(
+        final syncOut = colorocket.halftone.ditherSync(
           algorithm: algo,
           input: gradient,
           width: w,
@@ -434,7 +434,7 @@ void main() {
           channels: 1,
           threshold: 128,
         );
-        final asyncOut = await colorful.halftone.dither(
+        final asyncOut = await colorocket.halftone.dither(
           algorithm: algo,
           input: gradient,
           width: w,
@@ -455,7 +455,7 @@ void main() {
       final carrySync = Int32List(w);
       final carryAsync = Int32List(w);
 
-      final syncRes = colorful.halftone.ditherStripSync(
+      final syncRes = colorocket.halftone.ditherStripSync(
         algorithm: DitherAlgorithm.floydSteinberg,
         input: strip,
         width: w,
@@ -465,7 +465,7 @@ void main() {
         rowOffset: 0,
         carryErrRow: carrySync,
       );
-      final asyncRes = await colorful.halftone.ditherStrip(
+      final asyncRes = await colorocket.halftone.ditherStrip(
         algorithm: DitherAlgorithm.floydSteinberg,
         input: strip,
         width: w,
@@ -488,13 +488,13 @@ void main() {
         List<int>.generate(w * rows, (i) => (i % 3 == 0) ? 255 : 0),
       );
 
-      final packedSync = colorful.halftone.packBitsMsbSync(
+      final packedSync = colorocket.halftone.packBitsMsbSync(
         channelIn: binary,
         width: w,
         rows: rows,
         threshold: 128,
       );
-      final packedAsync = await colorful.halftone.packBitsMsb(
+      final packedAsync = await colorocket.halftone.packBitsMsb(
         channelIn: binary,
         width: w,
         rows: rows,
@@ -507,8 +507,8 @@ void main() {
       expect(packedSync.dotCount, equals(binary.where((v) => v == 255).length));
       expect(packedAsync.packedBits, equals(packedSync.packedBits));
 
-      final unpackedSync = colorful.halftone.unpackBitsMsbSync(packedSync, w);
-      final unpackedAsync = await colorful.halftone.unpackBitsMsb(packedAsync, w);
+      final unpackedSync = colorocket.halftone.unpackBitsMsbSync(packedSync, w);
+      final unpackedAsync = await colorocket.halftone.unpackBitsMsb(packedAsync, w);
 
       expect(unpackedSync, equals(binary));
       expect(unpackedAsync, equals(binary));
@@ -522,18 +522,18 @@ void main() {
       final gray = Uint8List.fromList(
         List<int>.generate(w * rows, (i) => ((i ~/ 8) + i) % 2 == 0 ? 255 : 0),
       );
-      final plane = colorful.halftone.packBitsMsbSync(
+      final plane = colorocket.halftone.packBitsMsbSync(
         channelIn: gray,
         width: w,
         rows: rows,
       );
 
-      final encodedSync = colorful.codec.t82EncodeBandSync(
+      final encodedSync = colorocket.codec.t82EncodeBandSync(
         packedBits: plane.packedBits,
         alignedWidth: plane.alignedWidth,
         rows: plane.rows,
       );
-      final decodedSync = colorful.codec.t82DecodeBandSync(
+      final decodedSync = colorocket.codec.t82DecodeBandSync(
         jbigPayload: encodedSync,
         alignedWidth: plane.alignedWidth,
         rows: plane.rows,
@@ -541,12 +541,12 @@ void main() {
       expect(encodedSync, isNotEmpty);
       expect(decodedSync, equals(plane.packedBits));
 
-      final encodedAsync = await colorful.codec.t82EncodeBand(
+      final encodedAsync = await colorocket.codec.t82EncodeBand(
         packedBits: plane.packedBits,
         alignedWidth: plane.alignedWidth,
         rows: plane.rows,
       );
-      final decodedAsync = await colorful.codec.t82DecodeBand(
+      final decodedAsync = await colorocket.codec.t82DecodeBand(
         jbigPayload: encodedAsync,
         alignedWidth: plane.alignedWidth,
         rows: plane.rows,
@@ -560,16 +560,16 @@ void main() {
         List<int>.generate(4096, (i) => (i % 17 == 0) ? (i & 0xFF) : 0xAA),
       );
 
-      final compSync = colorful.codec.lzo1xCompressSync(payload);
-      final decompSync = colorful.codec.lzo1xDecompressSync(
+      final compSync = colorocket.codec.lzo1xCompressSync(payload);
+      final decompSync = colorocket.codec.lzo1xDecompressSync(
         compSync,
         payload.length,
       );
       expect(compSync.length, lessThan(payload.length));
       expect(decompSync, equals(payload));
 
-      final compAsync = await colorful.codec.lzo1xCompress(payload);
-      final decompAsync = await colorful.codec.lzo1xDecompress(
+      final compAsync = await colorocket.codec.lzo1xCompress(payload);
+      final decompAsync = await colorocket.codec.lzo1xDecompress(
         compAsync,
         payload.length,
       );
@@ -586,8 +586,8 @@ void main() {
         List<int>.generate(w * h * 4, (i) => (i % 4 == 3) ? 255 : (i * 19) & 0xFF),
       );
 
-      final syncYmc = colorful.sublimation.encodeYmcSync(rgba, w, h);
-      final asyncYmc = await colorful.sublimation.encodeYmc(rgba, w, h);
+      final syncYmc = colorocket.sublimation.encodeYmcSync(rgba, w, h);
+      final asyncYmc = await colorocket.sublimation.encodeYmc(rgba, w, h);
 
       expect(syncYmc.y.length, equals(w * h));
       expect(syncYmc.m.length, equals(w * h));
@@ -613,23 +613,23 @@ void main() {
         halfOffset: 0,
       );
 
-      final kSync = colorful.sublimation.encodeKPlaneSync(gray, w, h);
-      final kAsync = await colorful.sublimation.encodeKPlane(gray, w, h);
+      final kSync = colorocket.sublimation.encodeKPlaneSync(gray, w, h);
+      final kAsync = await colorocket.sublimation.encodeKPlane(gray, w, h);
       expect(kSync, isNotEmpty);
       expect(kAsync, equals(kSync));
 
-      final oSync = colorful.sublimation.encodeOPlaneSync(spec);
-      final oAsync = await colorful.sublimation.encodeOPlane(spec);
+      final oSync = colorocket.sublimation.encodeOPlaneSync(spec);
+      final oAsync = await colorocket.sublimation.encodeOPlane(spec);
       expect(oSync, isNotEmpty);
       expect(oAsync, equals(oSync));
 
-      final sSync = colorful.sublimation.encodeSPlaneSync(gray, spec);
-      final sAsync = await colorful.sublimation.encodeSPlane(gray, spec);
+      final sSync = colorocket.sublimation.encodeSPlaneSync(gray, spec);
+      final sAsync = await colorocket.sublimation.encodeSPlane(gray, spec);
       expect(sSync, isNotEmpty);
       expect(sAsync, equals(sSync));
 
-      final wSync = colorful.sublimation.encodeWPlaneSync(gray, spec);
-      final wAsync = await colorful.sublimation.encodeWPlane(gray, spec);
+      final wSync = colorocket.sublimation.encodeWPlaneSync(gray, spec);
+      final wAsync = await colorocket.sublimation.encodeWPlane(gray, spec);
       expect(wSync, isNotEmpty);
       expect(wAsync, equals(wSync));
     });
@@ -645,7 +645,7 @@ void main() {
         reason: 'Test CMY ICC profile is required for thermal engine test',
       );
 
-      final engine = colorful.thermal.createEngine(
+      final engine = colorocket.thermal.createEngine(
         options: const ThermalOptions(
           fitEnabled: false,
           sharpenEnabled: false,

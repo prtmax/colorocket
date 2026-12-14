@@ -1,8 +1,8 @@
 use crate::error::{Error, Result};
-use crate::ffi::{ColorfulBuffer, ColorfulPackedBitPlane, RawLibrary};
+use crate::ffi::{ColorocketBuffer, ColorocketPackedBitPlane, RawLibrary};
 use crate::types::{DitherAlgorithm, PackedBitPlane};
 
-/// Halftoning, streaming strip dithering, and 1-bit MSB packing namespace (`colorful_halftone_*`).
+/// Halftoning, streaming strip dithering, and 1-bit MSB packing namespace (`colorocket_halftone_*`).
 pub struct Halftone<'a> {
     pub(crate) raw: &'a RawLibrary,
 }
@@ -115,7 +115,7 @@ impl<'a> Halftone<'a> {
                 channel_in.len()
             )));
         }
-        let mut raw_plane = ColorfulPackedBitPlane::default();
+        let mut raw_plane = ColorocketPackedBitPlane::default();
         let rc = unsafe {
             (self.raw.halftone_pack_bits_msb)(
                 channel_in.as_ptr(),
@@ -141,8 +141,8 @@ impl<'a> Halftone<'a> {
         let out_len = (width as usize)
             .checked_mul(plane.rows as usize)
             .ok_or_else(|| Error::InvalidArgument("unpack_bits_msb size overflow".to_owned()))?;
-        let raw_plane = ColorfulPackedBitPlane {
-            packed_bits: ColorfulBuffer {
+        let raw_plane = ColorocketPackedBitPlane {
+            packed_bits: ColorocketBuffer {
                 data: plane.packed_bits.as_ptr() as *mut u8,
                 len: plane.packed_bits.len(),
             },

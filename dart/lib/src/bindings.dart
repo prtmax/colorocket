@@ -3,12 +3,12 @@ import 'dart:ffi';
 import 'package:ffi/ffi.dart';
 
 // ---------------------------------------------------------------------------
-// Native C structs matching c/include/colorful/colorful.h (ABI v2)
+// Native C structs matching c/include/colorocket/colorocket.h (ABI v2)
 // ---------------------------------------------------------------------------
 
 final class NativeThermalEngine extends Opaque {}
 
-final class NativeColorfulBuffer extends Struct {
+final class NativeColorocketBuffer extends Struct {
   external Pointer<Uint8> data;
 
   @Size()
@@ -16,7 +16,7 @@ final class NativeColorfulBuffer extends Struct {
 }
 
 final class NativePackedBitPlane extends Struct {
-  external NativeColorfulBuffer packedBits;
+  external NativeColorocketBuffer packedBits;
 
   @Uint32()
   external int alignedWidth;
@@ -273,8 +273,8 @@ typedef _LastErrorCodeDart = int Function();
 typedef _ModuleDirC = Int32 Function(Pointer<Utf8>, Int32);
 typedef _ModuleDirDart = int Function(Pointer<Utf8>, int);
 
-typedef _BufferFreeC = Void Function(Pointer<NativeColorfulBuffer>);
-typedef _BufferFreeDart = void Function(Pointer<NativeColorfulBuffer>);
+typedef _BufferFreeC = Void Function(Pointer<NativeColorocketBuffer>);
+typedef _BufferFreeDart = void Function(Pointer<NativeColorocketBuffer>);
 
 // General ICC (3)
 typedef _IccProbeC = Int32 Function(
@@ -559,7 +559,7 @@ typedef _CodecT82EncodeBandC = Int32 Function(
   Uint32,
   Uint32,
   Uint32,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 typedef _CodecT82EncodeBandDart = int Function(
   Pointer<Uint8>,
@@ -567,7 +567,7 @@ typedef _CodecT82EncodeBandDart = int Function(
   int,
   int,
   int,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 
 typedef _CodecT82DecodeBandC = Int32 Function(
@@ -592,12 +592,12 @@ typedef _CodecT82DecodeBandDart = int Function(
 typedef _CodecLzo1xCompressC = Int32 Function(
   Pointer<Uint8>,
   Size,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 typedef _CodecLzo1xCompressDart = int Function(
   Pointer<Uint8>,
   int,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 
 typedef _CodecLzo1xDecompressC = Int32 Function(
@@ -639,35 +639,35 @@ typedef _SublimEncodeKPlaneC = Int32 Function(
   Pointer<Uint8>,
   Uint32,
   Uint32,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 typedef _SublimEncodeKPlaneDart = int Function(
   Pointer<Uint8>,
   int,
   int,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 
 typedef _SublimEncodeOPlaneC = Int32 Function(
   Pointer<NativeRibbonPlaneSpec>,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 typedef _SublimEncodeOPlaneDart = int Function(
   Pointer<NativeRibbonPlaneSpec>,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 
 typedef _SublimEncodeSWPlaneC = Int32 Function(
   Pointer<Uint8>,
   Size,
   Pointer<NativeRibbonPlaneSpec>,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 typedef _SublimEncodeSWPlaneDart = int Function(
   Pointer<Uint8>,
   int,
   Pointer<NativeRibbonPlaneSpec>,
-  Pointer<NativeColorfulBuffer>,
+  Pointer<NativeColorocketBuffer>,
 );
 
 // Proprietary Thermal rgb2cmy (13)
@@ -844,181 +844,181 @@ typedef _ThermalConvertDart = int Function(
   Pointer<Int32>,
 );
 
-/// Raw `dart:ffi` symbol bindings for all 42 C ABI exports in `colorful.h`.
-class ColorfulBindings {
-  ColorfulBindings(this.library)
+/// Raw `dart:ffi` symbol bindings for all 42 C ABI exports in `colorocket.h`.
+class ColorocketBindings {
+  ColorocketBindings(this.library)
       : // Core / Memory (5)
         version = library.lookupFunction<_VersionC, _VersionDart>(
-          'colorful_version',
+          'colorocket_version',
         ),
         lastError = library.lookupFunction<_LastErrorC, _LastErrorDart>(
-          'colorful_last_error',
+          'colorocket_last_error',
         ),
         lastErrorCode =
             library.lookupFunction<_LastErrorCodeC, _LastErrorCodeDart>(
-          'colorful_last_error_code',
+          'colorocket_last_error_code',
         ),
         moduleDir = library.lookupFunction<_ModuleDirC, _ModuleDirDart>(
-          'colorful_module_dir',
+          'colorocket_module_dir',
         ),
         bufferFree = library.lookupFunction<_BufferFreeC, _BufferFreeDart>(
-          'colorful_buffer_free',
+          'colorocket_buffer_free',
         ),
         // General ICC (3)
         iccProbe = library.lookupFunction<_IccProbeC, _IccProbeDart>(
-          'colorful_icc_probe',
+          'colorocket_icc_probe',
         ),
         iccTransformRgba =
             library.lookupFunction<_IccTransformRgbaC, _IccTransformRgbaDart>(
-          'colorful_icc_transform_rgba',
+          'colorocket_icc_transform_rgba',
         ),
         iccCmyToSrgbPreview = library
             .lookupFunction<_IccCmyToSrgbPreviewC, _IccCmyToSrgbPreviewDart>(
-          'colorful_icc_cmy_to_srgb_preview',
+          'colorocket_icc_cmy_to_srgb_preview',
         ),
         // General Image & Geometry (8)
         imgRgbaToRgbWhite = library
             .lookupFunction<_ImgRgbaToRgbWhiteC, _ImgRgbaToRgbWhiteDart>(
-          'colorful_img_rgba_to_rgb_white',
+          'colorocket_img_rgba_to_rgb_white',
         ),
         imgRgbToCmykPlanes = library
             .lookupFunction<_ImgRgbToCmykPlanesC, _ImgRgbToCmykPlanesDart>(
-          'colorful_img_rgb_to_cmyk_planes',
+          'colorocket_img_rgb_to_cmyk_planes',
         ),
         imgRgbToCmyPlanes = library
             .lookupFunction<_ImgRgbToCmyPlanesC, _ImgRgbToCmyPlanesDart>(
-          'colorful_img_rgb_to_cmy_planes',
+          'colorocket_img_rgb_to_cmy_planes',
         ),
         imgRgbToMonoDarkness = library
             .lookupFunction<_ImgRgbToMonoDarknessC, _ImgRgbToMonoDarknessDart>(
-          'colorful_img_rgb_to_mono_darkness',
+          'colorocket_img_rgb_to_mono_darkness',
         ),
         imgVerticalLineBeautify = library.lookupFunction<
             _ImgVerticalLineBeautifyC, _ImgVerticalLineBeautifyDart>(
-          'colorful_img_vertical_line_beautify',
+          'colorocket_img_vertical_line_beautify',
         ),
         imgCanvasGeometry = library
             .lookupFunction<_ImgCanvasGeometryC, _ImgCanvasGeometryDart>(
-          'colorful_img_canvas_geometry',
+          'colorocket_img_canvas_geometry',
         ),
         imgExifOrientation = library
             .lookupFunction<_ImgExifOrientationC, _ImgExifOrientationDart>(
-          'colorful_img_exif_orientation',
+          'colorocket_img_exif_orientation',
         ),
         imgApplyOrientation = library
             .lookupFunction<_ImgApplyOrientationC, _ImgApplyOrientationDart>(
-          'colorful_img_apply_orientation',
+          'colorocket_img_apply_orientation',
         ),
         // Halftoning & Bit Packing (4)
         halftoneDither =
             library.lookupFunction<_HalftoneDitherC, _HalftoneDitherDart>(
-          'colorful_halftone_dither',
+          'colorocket_halftone_dither',
         ),
         halftoneDitherStrip = library
             .lookupFunction<_HalftoneDitherStripC, _HalftoneDitherStripDart>(
-          'colorful_halftone_dither_strip',
+          'colorocket_halftone_dither_strip',
         ),
         halftonePackBitsMsb = library
             .lookupFunction<_HalftonePackBitsMsbC, _HalftonePackBitsMsbDart>(
-          'colorful_halftone_pack_bits_msb',
+          'colorocket_halftone_pack_bits_msb',
         ),
         halftoneUnpackBitsMsb = library
             .lookupFunction<_HalftoneUnpackBitsMsbC, _HalftoneUnpackBitsMsbDart>(
-          'colorful_halftone_unpack_bits_msb',
+          'colorocket_halftone_unpack_bits_msb',
         ),
         // Print Compression Codecs (4)
         codecT82EncodeBand = library
             .lookupFunction<_CodecT82EncodeBandC, _CodecT82EncodeBandDart>(
-          'colorful_codec_t82_encode_band',
+          'colorocket_codec_t82_encode_band',
         ),
         codecT82DecodeBand = library
             .lookupFunction<_CodecT82DecodeBandC, _CodecT82DecodeBandDart>(
-          'colorful_codec_t82_decode_band',
+          'colorocket_codec_t82_decode_band',
         ),
         codecLzo1xCompress = library
             .lookupFunction<_CodecLzo1xCompressC, _CodecLzo1xCompressDart>(
-          'colorful_codec_lzo1x_compress',
+          'colorocket_codec_lzo1x_compress',
         ),
         codecLzo1xDecompress = library
             .lookupFunction<_CodecLzo1xDecompressC, _CodecLzo1xDecompressDart>(
-          'colorful_codec_lzo1x_decompress',
+          'colorocket_codec_lzo1x_decompress',
         ),
         // Sublimation Planes (5)
         sublimEncodeYmc =
             library.lookupFunction<_SublimEncodeYmcC, _SublimEncodeYmcDart>(
-          'colorful_sublim_encode_ymc',
+          'colorocket_sublim_encode_ymc',
         ),
         sublimEncodeKPlane = library
             .lookupFunction<_SublimEncodeKPlaneC, _SublimEncodeKPlaneDart>(
-          'colorful_sublim_encode_k_plane',
+          'colorocket_sublim_encode_k_plane',
         ),
         sublimEncodeOPlane = library
             .lookupFunction<_SublimEncodeOPlaneC, _SublimEncodeOPlaneDart>(
-          'colorful_sublim_encode_o_plane',
+          'colorocket_sublim_encode_o_plane',
         ),
         sublimEncodeSPlane = library
             .lookupFunction<_SublimEncodeSWPlaneC, _SublimEncodeSWPlaneDart>(
-          'colorful_sublim_encode_s_plane',
+          'colorocket_sublim_encode_s_plane',
         ),
         sublimEncodeWPlane = library
             .lookupFunction<_SublimEncodeSWPlaneC, _SublimEncodeSWPlaneDart>(
-          'colorful_sublim_encode_w_plane',
+          'colorocket_sublim_encode_w_plane',
         ),
         // Proprietary Thermal rgb2cmy (13)
         thermalOptionsInit = library
             .lookupFunction<_ThermalOptionsInitC, _ThermalOptionsInitDart>(
-          'colorful_thermal_options_init',
+          'colorocket_thermal_options_init',
         ),
         thermalOptionsInitEx = library
             .lookupFunction<_ThermalOptionsInitExC, _ThermalOptionsInitExDart>(
-          'colorful_thermal_options_init_ex',
+          'colorocket_thermal_options_init_ex',
         ),
         thermalCreate =
             library.lookupFunction<_ThermalCreateC, _ThermalCreateDart>(
-          'colorful_thermal_create',
+          'colorocket_thermal_create',
         ),
         thermalCreateEx =
             library.lookupFunction<_ThermalCreateExC, _ThermalCreateExDart>(
-          'colorful_thermal_create_ex',
+          'colorocket_thermal_create_ex',
         ),
         thermalCreateWithBackend = library.lookupFunction<
             _ThermalCreateWithBackendC, _ThermalCreateWithBackendDart>(
-          'colorful_thermal_create_with_backend',
+          'colorocket_thermal_create_with_backend',
         ),
         thermalDestroy =
             library.lookupFunction<_ThermalDestroyC, _ThermalDestroyDart>(
-          'colorful_thermal_destroy',
+          'colorocket_thermal_destroy',
         ),
         thermalDestroyNative =
             library.lookup<NativeFunction<_ThermalDestroyC>>(
-          'colorful_thermal_destroy',
+          'colorocket_thermal_destroy',
         ),
         thermalDescribe =
             library.lookupFunction<_ThermalDescribeC, _ThermalDescribeDart>(
-          'colorful_thermal_describe',
+          'colorocket_thermal_describe',
         ),
         thermalNotes =
             library.lookupFunction<_ThermalNotesC, _ThermalNotesDart>(
-          'colorful_thermal_notes',
+          'colorocket_thermal_notes',
         ),
         thermalOutSize =
             library.lookupFunction<_ThermalOutSizeC, _ThermalOutSizeDart>(
-          'colorful_thermal_out_size',
+          'colorocket_thermal_out_size',
         ),
         thermalRun = library.lookupFunction<_ThermalRunC, _ThermalRunDart>(
-          'colorful_thermal_run',
+          'colorocket_thermal_run',
         ),
         thermalRunEx =
             library.lookupFunction<_ThermalRunExC, _ThermalRunExDart>(
-          'colorful_thermal_run_ex',
+          'colorocket_thermal_run_ex',
         ),
         thermalPreview =
             library.lookupFunction<_ThermalPreviewC, _ThermalPreviewDart>(
-          'colorful_thermal_preview',
+          'colorocket_thermal_preview',
         ),
         thermalConvert =
             library.lookupFunction<_ThermalConvertC, _ThermalConvertDart>(
-          'colorful_thermal_convert',
+          'colorocket_thermal_convert',
         );
 
   final DynamicLibrary library;

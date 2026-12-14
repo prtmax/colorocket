@@ -1,4 +1,4 @@
-"""Python ctypes SDK for the `colorful` v2.0 unified native C ABI (`libcolorful`)."""
+"""Python ctypes SDK for the `colorocket` v2.0 unified native C ABI (`libcolorocket`)."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from .resolver import (
     DEFAULT_VARIANT,
     DEFAULT_VERSION,
     VALID_VARIANTS,
-    ColorfulResolver,
+    ColorocketResolver,
     default_cache_dir,
     ensure_library,
     platform_lib_names,
@@ -27,17 +27,17 @@ __all__ = [
     "DEFAULT_VERSION",
     "DEFAULT_VARIANT",
     "VALID_VARIANTS",
-    "COLORFUL_ABI_VERSION",
-    "COLORFUL_OK",
-    "COLORFUL_E_ARG",
-    "COLORFUL_E_BUFFER",
-    "COLORFUL_E_CONFIG",
-    "COLORFUL_E_RUN",
-    "COLORFUL_E_IO",
-    "COLORFUL_E_CODEC",
-    "COLORFUL_MAX_NUP_SLOTS",
-    "ColorfulError",
-    "ColorfulResolver",
+    "COLOROCKET_ABI_VERSION",
+    "COLOROCKET_OK",
+    "COLOROCKET_E_ARG",
+    "COLOROCKET_E_BUFFER",
+    "COLOROCKET_E_CONFIG",
+    "COLOROCKET_E_RUN",
+    "COLOROCKET_E_IO",
+    "COLOROCKET_E_CODEC",
+    "COLOROCKET_MAX_NUP_SLOTS",
+    "ColorocketError",
+    "ColorocketResolver",
     "PixelFormat",
     "IccBackend",
     "IccIntent",
@@ -59,17 +59,17 @@ __all__ = [
     "RibbonPlaneSpec",
     "ThermalConfig",
     "ThermalOptions",
-    "ColorfulOptions",
+    "ColorocketOptions",
     "ThermalResult",
     "ThermalEngine",
-    "ColorfulEngine",
+    "ColorocketEngine",
     "ColorNamespace",
     "ImageNamespace",
     "HalftoneNamespace",
     "CodecNamespace",
     "SublimationNamespace",
     "ThermalNamespace",
-    "Colorful",
+    "Colorocket",
     "default_cache_dir",
     "resolve_registry",
     "ensure_library",
@@ -77,17 +77,17 @@ __all__ = [
     "version",
 ]
 
-COLORFUL_ABI_VERSION = 2
+COLOROCKET_ABI_VERSION = 2
 
-COLORFUL_OK = 0
-COLORFUL_E_ARG = 1
-COLORFUL_E_BUFFER = 2
-COLORFUL_E_CONFIG = 3
-COLORFUL_E_RUN = 4
-COLORFUL_E_IO = 5
-COLORFUL_E_CODEC = 6
+COLOROCKET_OK = 0
+COLOROCKET_E_ARG = 1
+COLOROCKET_E_BUFFER = 2
+COLOROCKET_E_CONFIG = 3
+COLOROCKET_E_RUN = 4
+COLOROCKET_E_IO = 5
+COLOROCKET_E_CODEC = 6
 
-COLORFUL_MAX_NUP_SLOTS = 64
+COLOROCKET_MAX_NUP_SLOTS = 64
 
 
 class PixelFormat(IntEnum):
@@ -145,11 +145,11 @@ class T82Options(IntFlag):
     DEFAULT = 72
 
 
-class ColorfulError(RuntimeError):
-    """Error raised when a `colorful_*` C API call returns a non-zero status."""
+class ColorocketError(RuntimeError):
+    """Error raised when a `colorocket_*` C API call returns a non-zero status."""
 
     def __init__(self, code: int, message: str) -> None:
-        super().__init__(f"[colorful error {code}] {message}")
+        super().__init__(f"[colorocket error {code}] {message}")
         self.code = code
         self.message = message
 
@@ -159,16 +159,16 @@ class ColorfulError(RuntimeError):
 # ---------------------------------------------------------------------------
 
 
-class _CColorfulBuffer(ctypes.Structure):
+class _CColorocketBuffer(ctypes.Structure):
     _fields_ = [
         ("data", ctypes.POINTER(ctypes.c_uint8)),
         ("len", ctypes.c_size_t),
     ]
 
 
-class _CColorfulPackedBitPlane(ctypes.Structure):
+class _CColorocketPackedBitPlane(ctypes.Structure):
     _fields_ = [
-        ("packed_bits", _CColorfulBuffer),
+        ("packed_bits", _CColorocketBuffer),
         ("aligned_width", ctypes.c_uint32),
         ("stride", ctypes.c_uint32),
         ("rows", ctypes.c_uint32),
@@ -176,7 +176,7 @@ class _CColorfulPackedBitPlane(ctypes.Structure):
     ]
 
 
-class _CColorfulProfileInfo(ctypes.Structure):
+class _CColorocketProfileInfo(ctypes.Structure):
     _fields_ = [
         ("colorspace", ctypes.c_char * 16),
         ("device_class", ctypes.c_char * 16),
@@ -186,7 +186,7 @@ class _CColorfulProfileInfo(ctypes.Structure):
     ]
 
 
-class _CColorfulCanvasGeometryRequest(ctypes.Structure):
+class _CColorocketCanvasGeometryRequest(ctypes.Structure):
     _fields_ = [
         ("paper_width_mm", ctypes.c_double),
         ("paper_height_mm", ctypes.c_double),
@@ -200,7 +200,7 @@ class _CColorfulCanvasGeometryRequest(ctypes.Structure):
     ]
 
 
-class _CColorfulCanvasRect(ctypes.Structure):
+class _CColorocketCanvasRect(ctypes.Structure):
     _fields_ = [
         ("x", ctypes.c_int32),
         ("y", ctypes.c_int32),
@@ -209,7 +209,7 @@ class _CColorfulCanvasRect(ctypes.Structure):
     ]
 
 
-class _CColorfulCanvasGeometry(ctypes.Structure):
+class _CColorocketCanvasGeometry(ctypes.Structure):
     _fields_ = [
         ("page_width_px", ctypes.c_int32),
         ("page_height_px", ctypes.c_int32),
@@ -219,14 +219,14 @@ class _CColorfulCanvasGeometry(ctypes.Structure):
         ("nup_cols", ctypes.c_int32),
         ("nup_rows", ctypes.c_int32),
         ("nup_slots", ctypes.c_int32),
-        ("printable_rect", _CColorfulCanvasRect),
+        ("printable_rect", _CColorocketCanvasRect),
         ("slot_count", ctypes.c_uint32),
-        ("slot_rects", _CColorfulCanvasRect * COLORFUL_MAX_NUP_SLOTS),
+        ("slot_rects", _CColorocketCanvasRect * COLOROCKET_MAX_NUP_SLOTS),
         ("rotate_source", ctypes.c_int32),
     ]
 
 
-class _CColorfulRibbonPlaneSpec(ctypes.Structure):
+class _CColorocketRibbonPlaneSpec(ctypes.Structure):
     _fields_ = [
         ("print_side", ctypes.c_int32),
         ("width", ctypes.c_uint32),
@@ -237,7 +237,7 @@ class _CColorfulRibbonPlaneSpec(ctypes.Structure):
     ]
 
 
-class _CColorfulThermal(ctypes.Structure):
+class _CColorocketThermal(ctypes.Structure):
     _fields_ = [
         ("enabled", ctypes.c_int32),
         ("mode", ctypes.c_int32),
@@ -253,7 +253,7 @@ class _CColorfulThermal(ctypes.Structure):
     ]
 
 
-class _CColorfulThermalOptions(ctypes.Structure):
+class _CColorocketThermalOptions(ctypes.Structure):
     _fields_ = [
         ("struct_size", ctypes.c_uint32),
         ("abi_version", ctypes.c_uint32),
@@ -279,7 +279,7 @@ class _CColorfulThermalOptions(ctypes.Structure):
         ("lut_enabled", ctypes.c_int32),
         ("channel_order", ctypes.c_int32 * 3),
         ("lut_file", ctypes.c_char_p),
-        ("thermal", _CColorfulThermal * 3),
+        ("thermal", _CColorocketThermal * 3),
     ]
 
 
@@ -299,195 +299,195 @@ def _configure_signatures(lib: ctypes.CDLL) -> ctypes.CDLL:
     c_size_t = ctypes.c_size_t
     c_uint8_p = ctypes.POINTER(ctypes.c_uint8)
     c_int32_p = ctypes.POINTER(ctypes.c_int32)
-    c_buf_p = ctypes.POINTER(_CColorfulBuffer)
-    c_plane_p = ctypes.POINTER(_CColorfulPackedBitPlane)
-    c_prof_p = ctypes.POINTER(_CColorfulProfileInfo)
-    c_geom_req_p = ctypes.POINTER(_CColorfulCanvasGeometryRequest)
-    c_geom_p = ctypes.POINTER(_CColorfulCanvasGeometry)
-    c_ribbon_p = ctypes.POINTER(_CColorfulRibbonPlaneSpec)
-    c_opt_p = ctypes.POINTER(_CColorfulThermalOptions)
+    c_buf_p = ctypes.POINTER(_CColorocketBuffer)
+    c_plane_p = ctypes.POINTER(_CColorocketPackedBitPlane)
+    c_prof_p = ctypes.POINTER(_CColorocketProfileInfo)
+    c_geom_req_p = ctypes.POINTER(_CColorocketCanvasGeometryRequest)
+    c_geom_p = ctypes.POINTER(_CColorocketCanvasGeometry)
+    c_ribbon_p = ctypes.POINTER(_CColorocketRibbonPlaneSpec)
+    c_opt_p = ctypes.POINTER(_CColorocketThermalOptions)
 
     # Core / Memory (5)
-    lib.colorful_version.argtypes = []
-    lib.colorful_version.restype = c_char_p
+    lib.colorocket_version.argtypes = []
+    lib.colorocket_version.restype = c_char_p
 
-    lib.colorful_last_error.argtypes = []
-    lib.colorful_last_error.restype = c_char_p
+    lib.colorocket_last_error.argtypes = []
+    lib.colorocket_last_error.restype = c_char_p
 
-    lib.colorful_last_error_code.argtypes = []
-    lib.colorful_last_error_code.restype = c_int32
+    lib.colorocket_last_error_code.argtypes = []
+    lib.colorocket_last_error_code.restype = c_int32
 
-    lib.colorful_module_dir.argtypes = [c_char_p, c_int32]
-    lib.colorful_module_dir.restype = c_int32
+    lib.colorocket_module_dir.argtypes = [c_char_p, c_int32]
+    lib.colorocket_module_dir.restype = c_int32
 
-    lib.colorful_buffer_free.argtypes = [c_buf_p]
-    lib.colorful_buffer_free.restype = None
+    lib.colorocket_buffer_free.argtypes = [c_buf_p]
+    lib.colorocket_buffer_free.restype = None
 
     # General ICC (3)
-    lib.colorful_icc_probe.argtypes = [c_uint8_p, c_size_t, c_int32, c_prof_p]
-    lib.colorful_icc_probe.restype = c_int32
+    lib.colorocket_icc_probe.argtypes = [c_uint8_p, c_size_t, c_int32, c_prof_p]
+    lib.colorocket_icc_probe.restype = c_int32
 
-    lib.colorful_icc_transform_rgba.argtypes = [
+    lib.colorocket_icc_transform_rgba.argtypes = [
         c_uint8_p, c_size_t, c_uint8_p, c_size_t,
         c_uint8_p, c_uint32, c_uint32, c_int32, c_int32, c_int32,
         c_uint8_p, c_size_t,
     ]
-    lib.colorful_icc_transform_rgba.restype = c_int32
+    lib.colorocket_icc_transform_rgba.restype = c_int32
 
-    lib.colorful_icc_cmy_to_srgb_preview.argtypes = [
+    lib.colorocket_icc_cmy_to_srgb_preview.argtypes = [
         c_uint8_p, c_size_t, c_uint8_p, c_uint8_p, c_uint8_p,
         c_uint32, c_uint32, c_int32, c_uint8_p, c_size_t, c_char_p, c_size_t,
     ]
-    lib.colorful_icc_cmy_to_srgb_preview.restype = c_int32
+    lib.colorocket_icc_cmy_to_srgb_preview.restype = c_int32
 
     # General Image & Geometry (8)
-    lib.colorful_img_rgba_to_rgb_white.argtypes = [c_uint8_p, c_size_t, c_uint8_p, c_size_t]
-    lib.colorful_img_rgba_to_rgb_white.restype = c_int32
+    lib.colorocket_img_rgba_to_rgb_white.argtypes = [c_uint8_p, c_size_t, c_uint8_p, c_size_t]
+    lib.colorocket_img_rgba_to_rgb_white.restype = c_int32
 
-    lib.colorful_img_rgb_to_cmyk_planes.argtypes = [
+    lib.colorocket_img_rgb_to_cmyk_planes.argtypes = [
         c_uint8_p, c_uint32, c_uint32,
         c_uint8_p, c_uint8_p, c_uint8_p, c_uint8_p, c_size_t,
     ]
-    lib.colorful_img_rgb_to_cmyk_planes.restype = c_int32
+    lib.colorocket_img_rgb_to_cmyk_planes.restype = c_int32
 
-    lib.colorful_img_rgb_to_cmy_planes.argtypes = [
+    lib.colorocket_img_rgb_to_cmy_planes.argtypes = [
         c_uint8_p, c_uint32, c_uint32,
         c_uint8_p, c_uint8_p, c_uint8_p, c_size_t,
     ]
-    lib.colorful_img_rgb_to_cmy_planes.restype = c_int32
+    lib.colorocket_img_rgb_to_cmy_planes.restype = c_int32
 
-    lib.colorful_img_rgb_to_mono_darkness.argtypes = [
+    lib.colorocket_img_rgb_to_mono_darkness.argtypes = [
         c_uint8_p, c_uint32, c_uint32, c_uint8_p, c_size_t,
     ]
-    lib.colorful_img_rgb_to_mono_darkness.restype = c_int32
+    lib.colorocket_img_rgb_to_mono_darkness.restype = c_int32
 
-    lib.colorful_img_vertical_line_beautify.argtypes = [
+    lib.colorocket_img_vertical_line_beautify.argtypes = [
         c_uint8_p, c_uint32, c_uint32, c_uint8_p, c_size_t,
     ]
-    lib.colorful_img_vertical_line_beautify.restype = c_int32
+    lib.colorocket_img_vertical_line_beautify.restype = c_int32
 
-    lib.colorful_img_canvas_geometry.argtypes = [c_geom_req_p, c_geom_p]
-    lib.colorful_img_canvas_geometry.restype = c_int32
+    lib.colorocket_img_canvas_geometry.argtypes = [c_geom_req_p, c_geom_p]
+    lib.colorocket_img_canvas_geometry.restype = c_int32
 
-    lib.colorful_img_exif_orientation.argtypes = [c_void_p, c_size_t, c_int32_p]
-    lib.colorful_img_exif_orientation.restype = c_int32
+    lib.colorocket_img_exif_orientation.argtypes = [c_void_p, c_size_t, c_int32_p]
+    lib.colorocket_img_exif_orientation.restype = c_int32
 
-    lib.colorful_img_apply_orientation.argtypes = [
+    lib.colorocket_img_apply_orientation.argtypes = [
         c_uint8_p, c_int32, c_int32, c_int32, c_uint8_p, c_size_t, c_int32_p, c_int32_p,
     ]
-    lib.colorful_img_apply_orientation.restype = c_int32
+    lib.colorocket_img_apply_orientation.restype = c_int32
 
     # Halftoning & Bit Packing (4)
-    lib.colorful_halftone_dither.argtypes = [
+    lib.colorocket_halftone_dither.argtypes = [
         c_int32, c_uint8_p, c_uint32, c_uint32, c_uint8, c_uint8, c_uint8_p, c_size_t,
     ]
-    lib.colorful_halftone_dither.restype = c_int32
+    lib.colorocket_halftone_dither.restype = c_int32
 
-    lib.colorful_halftone_dither_strip.argtypes = [
+    lib.colorocket_halftone_dither_strip.argtypes = [
         c_int32, c_uint8_p, c_uint32, c_uint32, c_int32, c_uint8, c_uint8,
         c_uint32, c_int32_p, c_size_t, c_uint8_p, c_size_t,
     ]
-    lib.colorful_halftone_dither_strip.restype = c_int32
+    lib.colorocket_halftone_dither_strip.restype = c_int32
 
-    lib.colorful_halftone_pack_bits_msb.argtypes = [
+    lib.colorocket_halftone_pack_bits_msb.argtypes = [
         c_uint8_p, c_uint32, c_uint32, c_uint8, c_plane_p,
     ]
-    lib.colorful_halftone_pack_bits_msb.restype = c_int32
+    lib.colorocket_halftone_pack_bits_msb.restype = c_int32
 
-    lib.colorful_halftone_unpack_bits_msb.argtypes = [
+    lib.colorocket_halftone_unpack_bits_msb.argtypes = [
         c_plane_p, c_uint32, c_uint8_p, c_size_t,
     ]
-    lib.colorful_halftone_unpack_bits_msb.restype = c_int32
+    lib.colorocket_halftone_unpack_bits_msb.restype = c_int32
 
     # Print Compression Codecs (4)
-    lib.colorful_codec_t82_encode_band.argtypes = [
+    lib.colorocket_codec_t82_encode_band.argtypes = [
         c_uint8_p, c_size_t, c_uint32, c_uint32, c_uint32, c_buf_p,
     ]
-    lib.colorful_codec_t82_encode_band.restype = c_int32
+    lib.colorocket_codec_t82_encode_band.restype = c_int32
 
-    lib.colorful_codec_t82_decode_band.argtypes = [
+    lib.colorocket_codec_t82_decode_band.argtypes = [
         c_uint8_p, c_size_t, c_uint32, c_uint32, c_uint32, c_uint8_p, c_size_t,
     ]
-    lib.colorful_codec_t82_decode_band.restype = c_int32
+    lib.colorocket_codec_t82_decode_band.restype = c_int32
 
-    lib.colorful_codec_lzo1x_compress.argtypes = [c_uint8_p, c_size_t, c_buf_p]
-    lib.colorful_codec_lzo1x_compress.restype = c_int32
+    lib.colorocket_codec_lzo1x_compress.argtypes = [c_uint8_p, c_size_t, c_buf_p]
+    lib.colorocket_codec_lzo1x_compress.restype = c_int32
 
-    lib.colorful_codec_lzo1x_decompress.argtypes = [
+    lib.colorocket_codec_lzo1x_decompress.argtypes = [
         c_uint8_p, c_size_t, c_size_t, c_uint8_p, c_size_t,
     ]
-    lib.colorful_codec_lzo1x_decompress.restype = c_int32
+    lib.colorocket_codec_lzo1x_decompress.restype = c_int32
 
     # Sublimation Planes (5)
-    lib.colorful_sublim_encode_ymc.argtypes = [
+    lib.colorocket_sublim_encode_ymc.argtypes = [
         c_uint8_p, c_uint32, c_uint32, c_uint8_p, c_uint8_p, c_uint8_p, c_size_t,
     ]
-    lib.colorful_sublim_encode_ymc.restype = c_int32
+    lib.colorocket_sublim_encode_ymc.restype = c_int32
 
-    lib.colorful_sublim_encode_k_plane.argtypes = [c_uint8_p, c_uint32, c_uint32, c_buf_p]
-    lib.colorful_sublim_encode_k_plane.restype = c_int32
+    lib.colorocket_sublim_encode_k_plane.argtypes = [c_uint8_p, c_uint32, c_uint32, c_buf_p]
+    lib.colorocket_sublim_encode_k_plane.restype = c_int32
 
-    lib.colorful_sublim_encode_o_plane.argtypes = [c_ribbon_p, c_buf_p]
-    lib.colorful_sublim_encode_o_plane.restype = c_int32
+    lib.colorocket_sublim_encode_o_plane.argtypes = [c_ribbon_p, c_buf_p]
+    lib.colorocket_sublim_encode_o_plane.restype = c_int32
 
-    lib.colorful_sublim_encode_s_plane.argtypes = [c_uint8_p, c_size_t, c_ribbon_p, c_buf_p]
-    lib.colorful_sublim_encode_s_plane.restype = c_int32
+    lib.colorocket_sublim_encode_s_plane.argtypes = [c_uint8_p, c_size_t, c_ribbon_p, c_buf_p]
+    lib.colorocket_sublim_encode_s_plane.restype = c_int32
 
-    lib.colorful_sublim_encode_w_plane.argtypes = [c_uint8_p, c_size_t, c_ribbon_p, c_buf_p]
-    lib.colorful_sublim_encode_w_plane.restype = c_int32
+    lib.colorocket_sublim_encode_w_plane.argtypes = [c_uint8_p, c_size_t, c_ribbon_p, c_buf_p]
+    lib.colorocket_sublim_encode_w_plane.restype = c_int32
 
     # Proprietary Thermal rgb2cmy (13)
-    lib.colorful_thermal_options_init.argtypes = [c_opt_p]
-    lib.colorful_thermal_options_init.restype = None
+    lib.colorocket_thermal_options_init.argtypes = [c_opt_p]
+    lib.colorocket_thermal_options_init.restype = None
 
-    lib.colorful_thermal_options_init_ex.argtypes = [c_opt_p, c_size_t]
-    lib.colorful_thermal_options_init_ex.restype = None
+    lib.colorocket_thermal_options_init_ex.argtypes = [c_opt_p, c_size_t]
+    lib.colorocket_thermal_options_init_ex.restype = None
 
-    lib.colorful_thermal_create.argtypes = [c_opt_p]
-    lib.colorful_thermal_create.restype = c_void_p
+    lib.colorocket_thermal_create.argtypes = [c_opt_p]
+    lib.colorocket_thermal_create.restype = c_void_p
 
-    lib.colorful_thermal_create_ex.argtypes = [
+    lib.colorocket_thermal_create_ex.argtypes = [
         c_opt_p, c_void_p, c_size_t, c_void_p, c_size_t, ctypes.POINTER(c_void_p),
     ]
-    lib.colorful_thermal_create_ex.restype = c_int32
+    lib.colorocket_thermal_create_ex.restype = c_int32
 
-    lib.colorful_thermal_create_with_backend.argtypes = [
+    lib.colorocket_thermal_create_with_backend.argtypes = [
         c_opt_p, c_void_p, c_size_t, c_void_p, c_size_t, c_int32, ctypes.POINTER(c_void_p),
     ]
-    lib.colorful_thermal_create_with_backend.restype = c_int32
+    lib.colorocket_thermal_create_with_backend.restype = c_int32
 
-    lib.colorful_thermal_destroy.argtypes = [c_void_p]
-    lib.colorful_thermal_destroy.restype = None
+    lib.colorocket_thermal_destroy.argtypes = [c_void_p]
+    lib.colorocket_thermal_destroy.restype = None
 
-    lib.colorful_thermal_describe.argtypes = [c_void_p]
-    lib.colorful_thermal_describe.restype = c_char_p
+    lib.colorocket_thermal_describe.argtypes = [c_void_p]
+    lib.colorocket_thermal_describe.restype = c_char_p
 
-    lib.colorful_thermal_notes.argtypes = [c_void_p]
-    lib.colorful_thermal_notes.restype = c_char_p
+    lib.colorocket_thermal_notes.argtypes = [c_void_p]
+    lib.colorocket_thermal_notes.restype = c_char_p
 
-    lib.colorful_thermal_out_size.argtypes = [c_void_p, c_int32, c_int32, c_int32_p, c_int32_p]
-    lib.colorful_thermal_out_size.restype = c_int32
+    lib.colorocket_thermal_out_size.argtypes = [c_void_p, c_int32, c_int32, c_int32_p, c_int32_p]
+    lib.colorocket_thermal_out_size.restype = c_int32
 
-    lib.colorful_thermal_run.argtypes = [
+    lib.colorocket_thermal_run.argtypes = [
         c_void_p, c_uint8_p, c_int32, c_int32, c_uint8_p, c_size_t, c_int32_p, c_int32_p,
     ]
-    lib.colorful_thermal_run.restype = c_int32
+    lib.colorocket_thermal_run.restype = c_int32
 
-    lib.colorful_thermal_run_ex.argtypes = [
+    lib.colorocket_thermal_run_ex.argtypes = [
         c_void_p, c_uint8_p, c_int32, c_int32, c_size_t, c_int32,
         c_uint8_p, c_size_t, c_int32_p, c_int32_p,
     ]
-    lib.colorful_thermal_run_ex.restype = c_int32
+    lib.colorocket_thermal_run_ex.restype = c_int32
 
-    lib.colorful_thermal_preview.argtypes = [
+    lib.colorocket_thermal_preview.argtypes = [
         c_void_p, c_uint8_p, c_int32, c_int32, c_uint8_p, c_size_t, c_char_p, c_size_t,
     ]
-    lib.colorful_thermal_preview.restype = c_int32
+    lib.colorocket_thermal_preview.restype = c_int32
 
-    lib.colorful_thermal_convert.argtypes = [
+    lib.colorocket_thermal_convert.argtypes = [
         c_opt_p, c_uint8_p, c_int32, c_int32, c_uint8_p, c_size_t, c_int32_p, c_int32_p,
     ]
-    lib.colorful_thermal_convert.restype = c_int32
+    lib.colorocket_thermal_convert.restype = c_int32
 
     return lib
 
@@ -501,7 +501,7 @@ def load_library(
     registry: Optional[str] = None,
     cache_dir: Optional[Union[str, os.PathLike[str]]] = None,
 ) -> ctypes.CDLL:
-    """Load and cache `libcolorful` from an explicit path, env var, local cache, or registry."""
+    """Load and cache `libcolorocket` from an explicit path, env var, local cache, or registry."""
     global _LIB
     if path is None and _LIB is not None and registry is None and cache_dir is None:
         return _LIB
@@ -510,10 +510,10 @@ def load_library(
     if path is not None:
         candidates.append(str(path))
     else:
-        env_path = os.environ.get("COLORFUL_LIB_PATH")
+        env_path = os.environ.get("COLOROCKET_LIB_PATH")
         if env_path:
             candidates.append(env_path)
-        env_dir = os.environ.get("COLORFUL_LIB_DIR")
+        env_dir = os.environ.get("COLOROCKET_LIB_DIR")
         if env_dir:
             for name in platform_lib_names():
                 candidates.append(str(Path(env_dir) / name))
@@ -523,7 +523,7 @@ def load_library(
                 p = base / name
                 if p.exists():
                     candidates.append(str(p))
-        found = ctypes.util.find_library("colorful")
+        found = ctypes.util.find_library("colorocket")
         if found:
             candidates.append(found)
         candidates.extend(platform_lib_names())
@@ -541,7 +541,7 @@ def load_library(
     should_download = (
         auto_download
         if auto_download is not None
-        else os.environ.get("COLORFUL_AUTO_DOWNLOAD", "0") == "1"
+        else os.environ.get("COLOROCKET_AUTO_DOWNLOAD", "0") == "1"
     )
     if should_download:
         resolved = ensure_library(
@@ -556,21 +556,21 @@ def load_library(
         return lib
 
     raise OSError(
-        "Unable to load libcolorful shared library. "
-        "Set COLORFUL_LIB_PATH=/path/to/libcolorful.so (or .dylib/.dll), "
-        "COLORFUL_LIB_DIR=/path/to/dir, or pass auto_download=True / COLORFUL_AUTO_DOWNLOAD=1 "
+        "Unable to load libcolorocket shared library. "
+        "Set COLOROCKET_LIB_PATH=/path/to/libcolorocket.so (or .dylib/.dll), "
+        "COLOROCKET_LIB_DIR=/path/to/dir, or pass auto_download=True / COLOROCKET_AUTO_DOWNLOAD=1 "
         f"(registry: {resolve_registry(registry)}). Last error: {last_err}"
     )
 
 
 def _last_error(lib: ctypes.CDLL) -> str:
-    raw = lib.colorful_last_error()
+    raw = lib.colorocket_last_error()
     return raw.decode("utf-8", errors="replace") if raw else ""
 
 
 def _check_rc(lib: ctypes.CDLL, rc: int) -> None:
-    if rc != COLORFUL_OK:
-        raise ColorfulError(rc, _last_error(lib))
+    if rc != COLOROCKET_OK:
+        raise ColorocketError(rc, _last_error(lib))
 
 
 def _u8_ptr(data: Optional[Union[bytes, bytearray, memoryview]]):
@@ -580,13 +580,13 @@ def _u8_ptr(data: Optional[Union[bytes, bytearray, memoryview]]):
     return arr, len(data)
 
 
-def _take_c_buffer(lib: ctypes.CDLL, buf: _CColorfulBuffer) -> bytes:
+def _take_c_buffer(lib: ctypes.CDLL, buf: _CColorocketBuffer) -> bytes:
     try:
         if not buf.data or buf.len == 0:
             return b""
         return ctypes.string_at(buf.data, buf.len)
     finally:
-        lib.colorful_buffer_free(ctypes.byref(buf))
+        lib.colorocket_buffer_free(ctypes.byref(buf))
 
 
 # ---------------------------------------------------------------------------
@@ -720,7 +720,7 @@ class ThermalConfig:
 
 @dataclass
 class ThermalOptions:
-    """High-level options mirroring `colorful_thermal_options`."""
+    """High-level options mirroring `colorocket_thermal_options`."""
 
     frame_width: Optional[int] = None
     frame_height: Optional[int] = None
@@ -749,9 +749,9 @@ class ThermalOptions:
 
     thermal: Optional[Sequence[ThermalConfig]] = None
 
-    def _to_c_struct(self, lib: ctypes.CDLL) -> Tuple[_CColorfulThermalOptions, List[bytes]]:
-        raw = _CColorfulThermalOptions()
-        lib.colorful_thermal_options_init(ctypes.byref(raw))
+    def _to_c_struct(self, lib: ctypes.CDLL) -> Tuple[_CColorocketThermalOptions, List[bytes]]:
+        raw = _CColorocketThermalOptions()
+        lib.colorocket_thermal_options_init(ctypes.byref(raw))
         keepalive: List[bytes] = []
 
         if self.frame_width is not None:
@@ -827,7 +827,7 @@ class ThermalOptions:
         return raw, keepalive
 
 
-ColorfulOptions = ThermalOptions
+ColorocketOptions = ThermalOptions
 
 
 # ---------------------------------------------------------------------------
@@ -836,7 +836,7 @@ ColorfulOptions = ThermalOptions
 
 
 class ColorNamespace:
-    """General ICC color management (`colorful_icc_*`)."""
+    """General ICC color management (`colorocket_icc_*`)."""
 
     def __init__(self, lib: ctypes.CDLL) -> None:
         self._lib = lib
@@ -848,8 +848,8 @@ class ColorNamespace:
         backend: IccBackend = IccBackend.DEFAULT,
     ) -> ProfileInfo:
         buf, length = _u8_ptr(icc_data)
-        info = _CColorfulProfileInfo()
-        rc = self._lib.colorful_icc_probe(buf, length, int(backend), ctypes.byref(info))
+        info = _CColorocketProfileInfo()
+        rc = self._lib.colorocket_icc_probe(buf, length, int(backend), ctypes.byref(info))
         _check_rc(self._lib, rc)
         return ProfileInfo(
             colorspace=info.colorspace.decode("utf-8", errors="replace").rstrip("\x00"),
@@ -876,7 +876,7 @@ class ColorNamespace:
         in_buf, _ = _u8_ptr(rgba_in)
         out_size = int(width) * int(height) * 4
         out_buf = (ctypes.c_uint8 * out_size)()
-        rc = self._lib.colorful_icc_transform_rgba(
+        rc = self._lib.colorocket_icc_transform_rgba(
             src_buf, src_len,
             dst_buf, dst_len,
             in_buf, int(width), int(height),
@@ -904,7 +904,7 @@ class ColorNamespace:
         out_size = int(width) * int(height) * 3
         rgb_out = (ctypes.c_uint8 * out_size)()
         method_buf = ctypes.create_string_buffer(64)
-        rc = self._lib.colorful_icc_cmy_to_srgb_preview(
+        rc = self._lib.colorocket_icc_cmy_to_srgb_preview(
             icc_buf, icc_len, c_buf, m_buf, y_buf,
             int(width), int(height), int(backend),
             rgb_out, out_size, method_buf, 64,
@@ -919,7 +919,7 @@ class ColorNamespace:
 
 
 class ImageNamespace:
-    """General print image processing & geometry (`colorful_img_*`)."""
+    """General print image processing & geometry (`colorocket_img_*`)."""
 
     def __init__(self, lib: ctypes.CDLL) -> None:
         self._lib = lib
@@ -928,7 +928,7 @@ class ImageNamespace:
         in_buf, _ = _u8_ptr(rgba_in)
         out_size = int(pixel_count) * 3
         out_buf = (ctypes.c_uint8 * out_size)()
-        rc = self._lib.colorful_img_rgba_to_rgb_white(in_buf, int(pixel_count), out_buf, out_size)
+        rc = self._lib.colorocket_img_rgba_to_rgb_white(in_buf, int(pixel_count), out_buf, out_size)
         _check_rc(self._lib, rc)
         return bytes(out_buf)
 
@@ -939,7 +939,7 @@ class ImageNamespace:
         m_buf = (ctypes.c_uint8 * plane_size)()
         y_buf = (ctypes.c_uint8 * plane_size)()
         k_buf = (ctypes.c_uint8 * plane_size)()
-        rc = self._lib.colorful_img_rgb_to_cmyk_planes(
+        rc = self._lib.colorocket_img_rgb_to_cmyk_planes(
             in_buf, int(width), int(height), c_buf, m_buf, y_buf, k_buf, plane_size
         )
         _check_rc(self._lib, rc)
@@ -951,7 +951,7 @@ class ImageNamespace:
         c_buf = (ctypes.c_uint8 * plane_size)()
         m_buf = (ctypes.c_uint8 * plane_size)()
         y_buf = (ctypes.c_uint8 * plane_size)()
-        rc = self._lib.colorful_img_rgb_to_cmy_planes(
+        rc = self._lib.colorocket_img_rgb_to_cmy_planes(
             in_buf, int(width), int(height), c_buf, m_buf, y_buf, plane_size
         )
         _check_rc(self._lib, rc)
@@ -961,7 +961,7 @@ class ImageNamespace:
         in_buf, _ = _u8_ptr(rgb_in)
         out_size = int(width) * int(height)
         out_buf = (ctypes.c_uint8 * out_size)()
-        rc = self._lib.colorful_img_rgb_to_mono_darkness(in_buf, int(width), int(height), out_buf, out_size)
+        rc = self._lib.colorocket_img_rgb_to_mono_darkness(in_buf, int(width), int(height), out_buf, out_size)
         _check_rc(self._lib, rc)
         return bytes(out_buf)
 
@@ -969,12 +969,12 @@ class ImageNamespace:
         in_buf, _ = _u8_ptr(rgba_in)
         out_size = int(width) * int(height) * 4
         out_buf = (ctypes.c_uint8 * out_size)()
-        rc = self._lib.colorful_img_vertical_line_beautify(in_buf, int(width), int(height), out_buf, out_size)
+        rc = self._lib.colorocket_img_vertical_line_beautify(in_buf, int(width), int(height), out_buf, out_size)
         _check_rc(self._lib, rc)
         return bytes(out_buf)
 
     def compute_canvas_geometry(self, req: CanvasGeometryRequest) -> CanvasGeometry:
-        c_req = _CColorfulCanvasGeometryRequest(
+        c_req = _CColorocketCanvasGeometryRequest(
             paper_width_mm=float(req.paper_width_mm),
             paper_height_mm=float(req.paper_height_mm),
             dpi_x=int(req.dpi_x),
@@ -985,8 +985,8 @@ class ImageNamespace:
             src_height=int(req.src_height),
             round_page_dims=1 if req.round_page_dims else 0,
         )
-        c_geom = _CColorfulCanvasGeometry()
-        rc = self._lib.colorful_img_canvas_geometry(ctypes.byref(c_req), ctypes.byref(c_geom))
+        c_geom = _CColorocketCanvasGeometry()
+        rc = self._lib.colorocket_img_canvas_geometry(ctypes.byref(c_req), ctypes.byref(c_geom))
         _check_rc(self._lib, rc)
         slots = tuple(
             CanvasRect(
@@ -1015,7 +1015,7 @@ class ImageNamespace:
     def exif_orientation(self, data: BytesLike) -> int:
         buf = ctypes.create_string_buffer(bytes(data), len(data))
         orientation = ctypes.c_int32(1)
-        rc = self._lib.colorful_img_exif_orientation(
+        rc = self._lib.colorocket_img_exif_orientation(
             ctypes.cast(buf, ctypes.c_void_p), len(data), ctypes.byref(orientation)
         )
         _check_rc(self._lib, rc)
@@ -1029,7 +1029,7 @@ class ImageNamespace:
         dst = (ctypes.c_uint8 * out_size)()
         out_w = ctypes.c_int32(0)
         out_h = ctypes.c_int32(0)
-        rc = self._lib.colorful_img_apply_orientation(
+        rc = self._lib.colorocket_img_apply_orientation(
             src, int(width), int(height), int(orientation),
             dst, out_size, ctypes.byref(out_w), ctypes.byref(out_h),
         )
@@ -1038,7 +1038,7 @@ class ImageNamespace:
 
 
 class HalftoneNamespace:
-    """Dithering & 1-bit MSB plane packing (`colorful_halftone_*`)."""
+    """Dithering & 1-bit MSB plane packing (`colorocket_halftone_*`)."""
 
     def __init__(self, lib: ctypes.CDLL) -> None:
         self._lib = lib
@@ -1056,7 +1056,7 @@ class HalftoneNamespace:
         src, _ = _u8_ptr(buf_in)
         out_size = int(width) * int(height) * int(channels)
         dst = (ctypes.c_uint8 * out_size)()
-        rc = self._lib.colorful_halftone_dither(
+        rc = self._lib.colorocket_halftone_dither(
             int(algo), src, int(width), int(height), int(channels), int(threshold), dst, out_size
         )
         _check_rc(self._lib, rc)
@@ -1085,7 +1085,7 @@ class HalftoneNamespace:
         else:
             c_carry = None
             c_carry_len = 0
-        rc = self._lib.colorful_halftone_dither_strip(
+        rc = self._lib.colorocket_halftone_dither_strip(
             int(algo),
             src,
             int(width),
@@ -1112,8 +1112,8 @@ class HalftoneNamespace:
         threshold: int = 128,
     ) -> PackedBitPlane:
         src, _ = _u8_ptr(channel_in)
-        c_plane = _CColorfulPackedBitPlane()
-        rc = self._lib.colorful_halftone_pack_bits_msb(
+        c_plane = _CColorocketPackedBitPlane()
+        rc = self._lib.colorocket_halftone_pack_bits_msb(
             src, int(width), int(rows), int(threshold), ctypes.byref(c_plane)
         )
         _check_rc(self._lib, rc)
@@ -1128,8 +1128,8 @@ class HalftoneNamespace:
 
     def unpack_bits_msb(self, plane: PackedBitPlane, width: int) -> bytes:
         src, src_len = _u8_ptr(plane.packed_bits)
-        c_plane = _CColorfulPackedBitPlane(
-            packed_bits=_CColorfulBuffer(data=src, len=src_len),
+        c_plane = _CColorocketPackedBitPlane(
+            packed_bits=_CColorocketBuffer(data=src, len=src_len),
             aligned_width=int(plane.aligned_width),
             stride=int(plane.stride),
             rows=int(plane.rows),
@@ -1137,7 +1137,7 @@ class HalftoneNamespace:
         )
         out_size = int(width) * int(plane.rows)
         dst = (ctypes.c_uint8 * out_size)()
-        rc = self._lib.colorful_halftone_unpack_bits_msb(
+        rc = self._lib.colorocket_halftone_unpack_bits_msb(
             ctypes.byref(c_plane), int(width), dst, out_size
         )
         _check_rc(self._lib, rc)
@@ -1145,7 +1145,7 @@ class HalftoneNamespace:
 
 
 class CodecNamespace:
-    """Print stream compression codecs (`colorful_codec_*`)."""
+    """Print stream compression codecs (`colorocket_codec_*`)."""
 
     def __init__(self, lib: ctypes.CDLL) -> None:
         self._lib = lib
@@ -1159,8 +1159,8 @@ class CodecNamespace:
         options: int = int(T82Options.DEFAULT),
     ) -> bytes:
         src, src_len = _u8_ptr(packed_bits)
-        out_buf = _CColorfulBuffer()
-        rc = self._lib.colorful_codec_t82_encode_band(
+        out_buf = _CColorocketBuffer()
+        rc = self._lib.colorocket_codec_t82_encode_band(
             src, src_len, int(aligned_width), int(rows), int(options), ctypes.byref(out_buf)
         )
         _check_rc(self._lib, rc)
@@ -1178,7 +1178,7 @@ class CodecNamespace:
         stride = (int(aligned_width) + 7) // 8
         out_size = stride * int(rows)
         dst = (ctypes.c_uint8 * out_size)()
-        rc = self._lib.colorful_codec_t82_decode_band(
+        rc = self._lib.colorocket_codec_t82_decode_band(
             src, src_len, int(aligned_width), int(rows), int(options), dst, out_size
         )
         _check_rc(self._lib, rc)
@@ -1186,15 +1186,15 @@ class CodecNamespace:
 
     def lzo1x_compress(self, data: BytesLike) -> bytes:
         src, src_len = _u8_ptr(data)
-        out_buf = _CColorfulBuffer()
-        rc = self._lib.colorful_codec_lzo1x_compress(src, src_len, ctypes.byref(out_buf))
+        out_buf = _CColorocketBuffer()
+        rc = self._lib.colorocket_codec_lzo1x_compress(src, src_len, ctypes.byref(out_buf))
         _check_rc(self._lib, rc)
         return _take_c_buffer(self._lib, out_buf)
 
     def lzo1x_decompress(self, data: BytesLike, expected_len: int) -> bytes:
         src, src_len = _u8_ptr(data)
         dst = (ctypes.c_uint8 * int(expected_len))()
-        rc = self._lib.colorful_codec_lzo1x_decompress(
+        rc = self._lib.colorocket_codec_lzo1x_decompress(
             src, src_len, int(expected_len), dst, int(expected_len)
         )
         _check_rc(self._lib, rc)
@@ -1202,7 +1202,7 @@ class CodecNamespace:
 
 
 class SublimationNamespace:
-    """Dye-sublimation ribbon plane encoders (`colorful_sublim_*`)."""
+    """Dye-sublimation ribbon plane encoders (`colorocket_sublim_*`)."""
 
     def __init__(self, lib: ctypes.CDLL) -> None:
         self._lib = lib
@@ -1213,7 +1213,7 @@ class SublimationNamespace:
         y_buf = (ctypes.c_uint8 * plane_size)()
         m_buf = (ctypes.c_uint8 * plane_size)()
         c_buf = (ctypes.c_uint8 * plane_size)()
-        rc = self._lib.colorful_sublim_encode_ymc(
+        rc = self._lib.colorocket_sublim_encode_ymc(
             src, int(width), int(height), y_buf, m_buf, c_buf, plane_size
         )
         _check_rc(self._lib, rc)
@@ -1221,16 +1221,16 @@ class SublimationNamespace:
 
     def encode_k_plane(self, gray: BytesLike, width: int, height: int) -> bytes:
         src, _ = _u8_ptr(gray)
-        out_buf = _CColorfulBuffer()
-        rc = self._lib.colorful_sublim_encode_k_plane(
+        out_buf = _CColorocketBuffer()
+        rc = self._lib.colorocket_sublim_encode_k_plane(
             src, int(width), int(height), ctypes.byref(out_buf)
         )
         _check_rc(self._lib, rc)
         return _take_c_buffer(self._lib, out_buf)
 
     @staticmethod
-    def _c_spec(spec: RibbonPlaneSpec) -> _CColorfulRibbonPlaneSpec:
-        return _CColorfulRibbonPlaneSpec(
+    def _c_spec(spec: RibbonPlaneSpec) -> _CColorocketRibbonPlaneSpec:
+        return _CColorocketRibbonPlaneSpec(
             print_side=int(spec.print_side),
             width=int(spec.width),
             height=int(spec.height),
@@ -1241,16 +1241,16 @@ class SublimationNamespace:
 
     def encode_o_plane(self, spec: RibbonPlaneSpec) -> bytes:
         c_spec = self._c_spec(spec)
-        out_buf = _CColorfulBuffer()
-        rc = self._lib.colorful_sublim_encode_o_plane(ctypes.byref(c_spec), ctypes.byref(out_buf))
+        out_buf = _CColorocketBuffer()
+        rc = self._lib.colorocket_sublim_encode_o_plane(ctypes.byref(c_spec), ctypes.byref(out_buf))
         _check_rc(self._lib, rc)
         return _take_c_buffer(self._lib, out_buf)
 
     def encode_s_plane(self, gray: BytesLike, spec: RibbonPlaneSpec) -> bytes:
         src, src_len = _u8_ptr(gray)
         c_spec = self._c_spec(spec)
-        out_buf = _CColorfulBuffer()
-        rc = self._lib.colorful_sublim_encode_s_plane(
+        out_buf = _CColorocketBuffer()
+        rc = self._lib.colorocket_sublim_encode_s_plane(
             src, src_len, ctypes.byref(c_spec), ctypes.byref(out_buf)
         )
         _check_rc(self._lib, rc)
@@ -1259,8 +1259,8 @@ class SublimationNamespace:
     def encode_w_plane(self, gray: BytesLike, spec: RibbonPlaneSpec) -> bytes:
         src, src_len = _u8_ptr(gray)
         c_spec = self._c_spec(spec)
-        out_buf = _CColorfulBuffer()
-        rc = self._lib.colorful_sublim_encode_w_plane(
+        out_buf = _CColorocketBuffer()
+        rc = self._lib.colorocket_sublim_encode_w_plane(
             src, src_len, ctypes.byref(c_spec), ctypes.byref(out_buf)
         )
         _check_rc(self._lib, rc)
@@ -1268,7 +1268,7 @@ class SublimationNamespace:
 
 
 class ThermalEngine:
-    """Reusable `colorful_thermal_engine` handle."""
+    """Reusable `colorocket_thermal_engine` handle."""
 
     def __init__(
         self,
@@ -1289,7 +1289,7 @@ class ThermalEngine:
         dst_buf = ctypes.create_string_buffer(dst_icc, len(dst_icc)) if dst_icc else None
         out_handle = ctypes.c_void_p()
 
-        rc = self._lib.colorful_thermal_create_with_backend(
+        rc = self._lib.colorocket_thermal_create_with_backend(
             ctypes.byref(c_opt),
             ctypes.cast(src_buf, ctypes.c_void_p) if src_buf is not None else None,
             len(src_icc) if src_icc else 0,
@@ -1303,7 +1303,7 @@ class ThermalEngine:
 
     def close(self) -> None:
         if self._handle:
-            self._lib.colorful_thermal_destroy(ctypes.c_void_p(self._handle))
+            self._lib.colorocket_thermal_destroy(ctypes.c_void_p(self._handle))
             self._handle = None
 
     def __del__(self) -> None:
@@ -1320,21 +1320,21 @@ class ThermalEngine:
 
     def _ensure_open(self) -> ctypes.c_void_p:
         if not self._handle:
-            raise ColorfulError(COLORFUL_E_RUN, "engine has been closed")
+            raise ColorocketError(COLOROCKET_E_RUN, "engine has been closed")
         return ctypes.c_void_p(self._handle)
 
     def describe(self) -> str:
-        raw = self._lib.colorful_thermal_describe(self._ensure_open())
+        raw = self._lib.colorocket_thermal_describe(self._ensure_open())
         return raw.decode("utf-8", errors="replace") if raw else ""
 
     def notes(self) -> str:
-        raw = self._lib.colorful_thermal_notes(self._ensure_open())
+        raw = self._lib.colorocket_thermal_notes(self._ensure_open())
         return raw.decode("utf-8", errors="replace") if raw else ""
 
     def out_size(self, width: int, height: int) -> Tuple[int, int]:
         out_w = ctypes.c_int32(0)
         out_h = ctypes.c_int32(0)
-        rc = self._lib.colorful_thermal_out_size(
+        rc = self._lib.colorocket_thermal_out_size(
             self._ensure_open(), int(width), int(height), ctypes.byref(out_w), ctypes.byref(out_h)
         )
         _check_rc(self._lib, rc)
@@ -1348,7 +1348,7 @@ class ThermalEngine:
         dst = (ctypes.c_uint8 * out_size)()
         actual_w = ctypes.c_int32(0)
         actual_h = ctypes.c_int32(0)
-        rc = self._lib.colorful_thermal_run(
+        rc = self._lib.colorocket_thermal_run(
             handle, src, int(width), int(height), dst, out_size,
             ctypes.byref(actual_w), ctypes.byref(actual_h),
         )
@@ -1371,7 +1371,7 @@ class ThermalEngine:
         dst = (ctypes.c_uint8 * out_size)()
         actual_w = ctypes.c_int32(0)
         actual_h = ctypes.c_int32(0)
-        rc = self._lib.colorful_thermal_run_ex(
+        rc = self._lib.colorocket_thermal_run_ex(
             handle, src, int(width), int(height), int(stride), int(pixel_format),
             dst, out_size, ctypes.byref(actual_w), ctypes.byref(actual_h),
         )
@@ -1394,7 +1394,7 @@ class ThermalEngine:
         out_size = w * h * 3
         rgb_out = (ctypes.c_uint8 * out_size)()
         method_buf = ctypes.create_string_buffer(64)
-        rc = self._lib.colorful_thermal_preview(
+        rc = self._lib.colorocket_thermal_preview(
             handle, src, w, h, rgb_out, out_size, method_buf, 64
         )
         _check_rc(self._lib, rc)
@@ -1406,11 +1406,11 @@ class ThermalEngine:
         )
 
 
-ColorfulEngine = ThermalEngine
+ColorocketEngine = ThermalEngine
 
 
 class ThermalNamespace:
-    """Proprietary thermal `rgb2cmy` pipeline (`colorful_thermal_*`)."""
+    """Proprietary thermal `rgb2cmy` pipeline (`colorocket_thermal_*`)."""
 
     def __init__(self, lib: ctypes.CDLL) -> None:
         self._lib = lib
@@ -1443,7 +1443,7 @@ class ThermalNamespace:
         dst = (ctypes.c_uint8 * out_size)()
         actual_w = ctypes.c_int32(0)
         actual_h = ctypes.c_int32(0)
-        rc = self._lib.colorful_thermal_convert(
+        rc = self._lib.colorocket_thermal_convert(
             ctypes.byref(c_opt), src, int(width), int(height),
             dst, out_size, ctypes.byref(actual_w), ctypes.byref(actual_h),
         )
@@ -1451,7 +1451,7 @@ class ThermalNamespace:
         return ThermalResult(bytes(dst), int(actual_w.value), int(actual_h.value))
 
 
-class Colorful:
+class Colorocket:
     """Unified v2.0 root handle exposing all 6 isolated namespaces."""
 
     def __init__(self, lib: ctypes.CDLL) -> None:
@@ -1473,7 +1473,7 @@ class Colorful:
         lib_path: Optional[Union[str, os.PathLike[str]]] = None,
         auto_download: Optional[bool] = None,
         cache_dir: Optional[Union[str, os.PathLike[str]]] = None,
-    ) -> "Colorful":
+    ) -> "Colorocket":
         lib = load_library(
             lib_path,
             auto_download=auto_download,
@@ -1485,17 +1485,17 @@ class Colorful:
         return cls(lib)
 
     def version(self) -> str:
-        raw = self._lib.colorful_version()
+        raw = self._lib.colorocket_version()
         return raw.decode("utf-8", errors="replace") if raw else ""
 
     def module_dir(self) -> str:
         buf = ctypes.create_string_buffer(1024)
-        rc = self._lib.colorful_module_dir(buf, 1024)
+        rc = self._lib.colorocket_module_dir(buf, 1024)
         _check_rc(self._lib, rc)
         return buf.value.decode("utf-8", errors="replace")
 
 
 def version(*, lib: Optional[ctypes.CDLL] = None) -> str:
     l = lib or load_library()
-    raw = l.colorful_version()
+    raw = l.colorocket_version()
     return raw.decode("utf-8", errors="replace") if raw else ""

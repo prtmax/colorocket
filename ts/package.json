@@ -1,31 +1,53 @@
 {
-  "name": "@prtmax/colorful",
-  "version": "2.0.0",
-  "description": "TypeScript / JavaScript SDK for colorful v2.0 (WASM moxcms: ICC color, image processing, halftoning, T.82/LZO1X codecs, sublimation, and thermal rgb2cmy)",
+  "name": "colorocket",
+  "version": "2.0.1",
+  "description": "Dual Native (Node.js) / WebAssembly (Browser) TypeScript & JavaScript SDK for colorocket (ICC color, image processing, halftoning, T.82/LZO1X codecs, sublimation, and thermal rgb2cmy)",
   "license": "MIT",
   "type": "module",
-  "main": "./dist/index.js",
+  "main": "./dist/node.js",
+  "browser": "./dist/web.js",
   "types": "./index.d.ts",
   "exports": {
     ".": {
       "types": "./index.d.ts",
-      "import": "./dist/index.js"
+      "node": "./dist/node.js",
+      "browser": "./dist/web.js",
+      "default": "./dist/web.js"
+    },
+    "./node": {
+      "types": "./index.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./web": {
+      "types": "./index.d.ts",
+      "import": "./dist/web.js"
     }
   },
   "files": [
     "dist",
+    "src",
     "index.d.ts",
     "index.ts"
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/prtmax/colorful.git",
+    "url": "https://github.com/prtmax/colorocket.git",
     "directory": "ts"
   },
+  "peerDependencies": {
+    "koffi": "^2.9.0"
+  },
+  "peerDependenciesMeta": {
+    "koffi": {
+      "optional": true
+    }
+  },
   "scripts": {
+    "build": "tsc -p tsconfig.json",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "typescript": "^5.6.0"
   }
 }

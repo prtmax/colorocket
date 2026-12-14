@@ -11,22 +11,22 @@ import 'bindings.dart';
 import 'registry.dart';
 import 'types.dart';
 
-final Map<String, ColorfulBindings> _isolateBindingsCache =
-    <String, ColorfulBindings>{};
+final Map<String, ColorocketBindings> _isolateBindingsCache =
+    <String, ColorocketBindings>{};
 
-ColorfulBindings _bindingsForPath(String libraryPath) {
+ColorocketBindings _bindingsForPath(String libraryPath) {
   return _isolateBindingsCache.putIfAbsent(
     libraryPath,
-    () => ColorfulBindings(DynamicLibrary.open(libraryPath)),
+    () => ColorocketBindings(DynamicLibrary.open(libraryPath)),
   );
 }
 
-void _check(ColorfulBindings bindings, int rc) {
+void _check(ColorocketBindings bindings, int rc) {
   if (rc == 0) return;
   final errPtr = bindings.lastError();
   final msg =
-      errPtr == nullptr ? 'Colorful native error (code=$rc)' : errPtr.toDartString();
-  throw ColorfulException(ColorfulErrorCode.fromValue(rc), msg);
+      errPtr == nullptr ? 'Colorocket native error (code=$rc)' : errPtr.toDartString();
+  throw ColorocketException(ColorocketErrorCode.fromValue(rc), msg);
 }
 
 String _readFixedCString(Array<Uint8> array, int maxLength) {
@@ -46,9 +46,9 @@ Pointer<Uint8> _copyBytes(Arena arena, Uint8List bytes) {
   return ptr;
 }
 
-Uint8List _takeColorfulBuffer(
-  ColorfulBindings bindings,
-  Pointer<NativeColorfulBuffer> bufPtr,
+Uint8List _takeColorocketBuffer(
+  ColorocketBindings bindings,
+  Pointer<NativeColorocketBuffer> bufPtr,
 ) {
   try {
     final len = bufPtr.ref.len;
@@ -74,7 +74,7 @@ void _fillRibbonSpec(Pointer<NativeRibbonPlaneSpec> ptr, RibbonPlaneSpec spec) {
 
 void _applyThermalOptions(
   Arena arena,
-  ColorfulBindings bindings,
+  ColorocketBindings bindings,
   Pointer<NativeThermalOptions> optPtr,
   ThermalOptions? options,
 ) {
@@ -442,7 +442,7 @@ CanvasGeometry _execComputeCanvasGeometry(
     _check(bindings, rc);
 
     final ref = outPtr.ref;
-    final slotCount = ref.slotCount.clamp(0, colorfulMaxNupSlots);
+    final slotCount = ref.slotCount.clamp(0, colorocketMaxNupSlots);
     final slots = List<CanvasRect>.generate(slotCount, (i) {
       final s = ref.slotRects[i];
       return CanvasRect(x: s.x, y: s.y, width: s.width, height: s.height);
@@ -626,7 +626,7 @@ PackedBitPlane _execPackBitsMsb(
     final stride = planePtr.ref.stride;
     final outRows = planePtr.ref.rows;
     final dotCount = planePtr.ref.dotCount;
-    final bytes = _takeColorfulBuffer(bindings, planePtr.cast<NativeColorfulBuffer>());
+    final bytes = _takeColorocketBuffer(bindings, planePtr.cast<NativeColorocketBuffer>());
     return PackedBitPlane(
       packedBits: bytes,
       alignedWidth: alignedWidth,
@@ -672,7 +672,7 @@ Uint8List _execT82EncodeBand(
   final bindings = _bindingsForPath(libPath);
   return using((arena) {
     final inPtr = _copyBytes(arena, packedBits);
-    final outBuf = arena<NativeColorfulBuffer>();
+    final outBuf = arena<NativeColorocketBuffer>();
     final rc = bindings.codecT82EncodeBand(
       inPtr,
       packedBits.length,
@@ -682,7 +682,7 @@ Uint8List _execT82EncodeBand(
       outBuf,
     );
     _check(bindings, rc);
-    return _takeColorfulBuffer(bindings, outBuf);
+    return _takeColorocketBuffer(bindings, outBuf);
   });
 }
 
@@ -716,10 +716,10 @@ Uint8List _execLzo1xCompress(String libPath, Uint8List input) {
   final bindings = _bindingsForPath(libPath);
   return using((arena) {
     final inPtr = _copyBytes(arena, input);
-    final outBuf = arena<NativeColorfulBuffer>();
+    final outBuf = arena<NativeColorocketBuffer>();
     final rc = bindings.codecLzo1xCompress(inPtr, input.length, outBuf);
     _check(bindings, rc);
-    return _takeColorfulBuffer(bindings, outBuf);
+    return _takeColorocketBuffer(bindings, outBuf);
   });
 }
 
@@ -787,10 +787,10 @@ Uint8List _execEncodeKPlane(
   final bindings = _bindingsForPath(libPath);
   return using((arena) {
     final inPtr = _copyBytes(arena, gray);
-    final outBuf = arena<NativeColorfulBuffer>();
+    final outBuf = arena<NativeColorocketBuffer>();
     final rc = bindings.sublimEncodeKPlane(inPtr, width, height, outBuf);
     _check(bindings, rc);
-    return _takeColorfulBuffer(bindings, outBuf);
+    return _takeColorocketBuffer(bindings, outBuf);
   });
 }
 
@@ -799,10 +799,10 @@ Uint8List _execEncodeOPlane(String libPath, RibbonPlaneSpec spec) {
   return using((arena) {
     final specPtr = arena<NativeRibbonPlaneSpec>();
     _fillRibbonSpec(specPtr, spec);
-    final outBuf = arena<NativeColorfulBuffer>();
+    final outBuf = arena<NativeColorocketBuffer>();
     final rc = bindings.sublimEncodeOPlane(specPtr, outBuf);
     _check(bindings, rc);
-    return _takeColorfulBuffer(bindings, outBuf);
+    return _takeColorocketBuffer(bindings, outBuf);
   });
 }
 
@@ -816,10 +816,10 @@ Uint8List _execEncodeSPlane(
     final inPtr = _copyBytes(arena, gray);
     final specPtr = arena<NativeRibbonPlaneSpec>();
     _fillRibbonSpec(specPtr, spec);
-    final outBuf = arena<NativeColorfulBuffer>();
+    final outBuf = arena<NativeColorocketBuffer>();
     final rc = bindings.sublimEncodeSPlane(inPtr, gray.length, specPtr, outBuf);
     _check(bindings, rc);
-    return _takeColorfulBuffer(bindings, outBuf);
+    return _takeColorocketBuffer(bindings, outBuf);
   });
 }
 
@@ -833,10 +833,10 @@ Uint8List _execEncodeWPlane(
     final inPtr = _copyBytes(arena, gray);
     final specPtr = arena<NativeRibbonPlaneSpec>();
     _fillRibbonSpec(specPtr, spec);
-    final outBuf = arena<NativeColorfulBuffer>();
+    final outBuf = arena<NativeColorocketBuffer>();
     final rc = bindings.sublimEncodeWPlane(inPtr, gray.length, specPtr, outBuf);
     _check(bindings, rc);
-    return _takeColorfulBuffer(bindings, outBuf);
+    return _takeColorocketBuffer(bindings, outBuf);
   });
 }
 
@@ -964,17 +964,17 @@ PreviewResult _execThermalPreview(
 // Native FFI Backend implementation
 // ---------------------------------------------------------------------------
 
-class NativeColorfulBackend implements ColorfulBackend {
-  NativeColorfulBackend({
+class NativeColorocketBackend implements ColorocketBackend {
+  NativeColorocketBackend({
     required this.config,
     required this.libraryPath,
     required this.bindings,
   });
 
   @override
-  final ColorfulConfig config;
+  final ColorocketConfig config;
   final String libraryPath;
-  final ColorfulBindings bindings;
+  final ColorocketBindings bindings;
 
   @override
   String version() => bindings.version().toDartString();
@@ -1463,7 +1463,7 @@ class NativeColorfulBackend implements ColorfulBackend {
 
   // ---- thermal ----
   @override
-  ColorfulThermalEngineBackend createThermalEngine({
+  ColorocketThermalEngineBackend createThermalEngine({
     ThermalOptions? options,
     Uint8List? srcIcc,
     Uint8List? dstIcc,
@@ -1494,9 +1494,9 @@ class NativeColorfulBackend implements ColorfulBackend {
 
       final handle = outEngine.value;
       if (handle == nullptr) {
-        throw const ColorfulException(
-          ColorfulErrorCode.config,
-          'colorful_thermal_create_with_backend returned null engine',
+        throw const ColorocketException(
+          ColorocketErrorCode.config,
+          'colorocket_thermal_create_with_backend returned null engine',
         );
       }
       return NativeThermalEngineBackend(
@@ -1509,7 +1509,7 @@ class NativeColorfulBackend implements ColorfulBackend {
 }
 
 class NativeThermalEngineBackend
-    implements ColorfulThermalEngineBackend, Finalizable {
+    implements ColorocketThermalEngineBackend, Finalizable {
   NativeThermalEngineBackend({
     required this.libraryPath,
     required this.bindings,
@@ -1520,7 +1520,7 @@ class NativeThermalEngineBackend
   }
 
   final String libraryPath;
-  final ColorfulBindings bindings;
+  final ColorocketBindings bindings;
   final NativeFinalizer _finalizer;
   Pointer<NativeThermalEngine> _handle;
   bool _disposed = false;
@@ -1531,7 +1531,7 @@ class NativeThermalEngineBackend
 
   Pointer<NativeThermalEngine> _requireHandle() {
     if (_disposed || _handle == nullptr) {
-      throw StateError('ColorfulThermalEngine has already been disposed');
+      throw StateError('ColorocketThermalEngine has already been disposed');
     }
     return _handle;
   }
@@ -1661,7 +1661,7 @@ class NativeThermalEngineBackend
   }
 }
 
-ColorfulBackend openBackend({
+ColorocketBackend openBackend({
   String? registry,
   String? variant,
   String? version,
@@ -1670,17 +1670,17 @@ ColorfulBackend openBackend({
   Object? wasmModule,
 }) {
   final env = Platform.environment;
-  final resolvedRegistry = ColorfulRegistry.resolveRegistryUrl(
+  final resolvedRegistry = ColorocketRegistry.resolveRegistryUrl(
     registry: registry,
     environment: env,
   );
-  final resolvedVersion = ColorfulRegistry.normalizeVersion(version);
-  final resolvedVariant = ColorfulRegistry.resolveVariant(
+  final resolvedVersion = ColorocketRegistry.normalizeVersion(version);
+  final resolvedVariant = ColorocketRegistry.resolveVariant(
     variant: variant,
     environment: env,
   );
 
-  final candidates = ColorfulRegistry.candidateLibraryPaths(
+  final candidates = ColorocketRegistry.candidateLibraryPaths(
     operatingSystem: Platform.operatingSystem,
     libraryPath: libraryPath,
     variant: resolvedVariant,
@@ -1691,13 +1691,13 @@ ColorfulBackend openBackend({
   for (final candidate in candidates) {
     try {
       final bindings = _bindingsForPath(candidate);
-      final config = ColorfulConfig(
+      final config = ColorocketConfig(
         registry: resolvedRegistry,
         version: resolvedVersion,
         variant: resolvedVariant,
         libraryPath: candidate,
       );
-      return NativeColorfulBackend(
+      return NativeColorocketBackend(
         config: config,
         libraryPath: candidate,
         bindings: bindings,
@@ -1707,11 +1707,11 @@ ColorfulBackend openBackend({
     }
   }
 
-  throw ColorfulException(
-    ColorfulErrorCode.io,
-    'Failed to load Colorful native library (variant=$resolvedVariant, '
+  throw ColorocketException(
+    ColorocketErrorCode.io,
+    'Failed to load Colorocket native library (variant=$resolvedVariant, '
     'registry=$resolvedRegistry, version=$resolvedVersion). '
     'Tried: ${errors.join('; ')}. '
-    'Set COLORFUL_LIB_PATH or COLORFUL_LIB_DIR, or pass libraryPath to Colorful.open().',
+    'Set COLOROCKET_LIB_PATH or COLOROCKET_LIB_DIR, or pass libraryPath to Colorocket.open().',
   );
 }
