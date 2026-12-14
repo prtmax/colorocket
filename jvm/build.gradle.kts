@@ -1,5 +1,5 @@
 plugins {
-    kotlin("jvm") version "2.0.31"
+    kotlin("jvm") version "2.0.21"
     `java-library`
     `maven-publish`
 }
