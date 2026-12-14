@@ -76,7 +76,10 @@ object T82Options {
 
 class ColorocketException(val code: Int, message: String) : RuntimeException("[colorocket error $code] $message")
 
-class SizeT @JvmOverloads constructor(value: Long = 0L) : IntegerType(Native.SIZE_T_SIZE, value, true)
+class SizeT @JvmOverloads constructor(value: Long = 0L) : IntegerType(Native.SIZE_T_SIZE, value, true) {
+    override fun toByte(): Byte = toLong().toByte()
+    override fun toShort(): Short = toLong().toShort()
+}
 
 // MARK: - Native JNA Structures (matching colorocket.h v2.0.1)
 
