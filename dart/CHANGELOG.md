@@ -1,3 +1,7 @@
+## 2.0.4
+
+- Auto-discover the verified native library cached by `hook/build.dart` and desktop bundle directories in `Colorocket.open()`, so `dart test` and CLI apps work out-of-the-box without setting `COLOROCKET_LIB_PATH`.
+
 ## 2.0.3
 
 - Streamlined README, documentation, and standard MIT LICENSE.

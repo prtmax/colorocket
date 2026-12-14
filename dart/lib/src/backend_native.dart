@@ -1661,6 +1661,88 @@ class NativeThermalEngineBackend
   }
 }
 
+String? _currentHostTargetId() {
+  switch (Abi.current()) {
+    case Abi.linuxX64:
+      return 'linux-x86_64';
+    case Abi.linuxArm64:
+      return 'linux-aarch64';
+    case Abi.linuxArm:
+      return 'linux-armv7';
+    case Abi.macosArm64:
+    case Abi.macosX64:
+      return 'macos-universal';
+    case Abi.windowsX64:
+      return 'windows-x86_64';
+    case Abi.windowsArm64:
+      return 'windows-aarch64';
+    case Abi.windowsIA32:
+      return 'windows-x86';
+    case Abi.androidArm64:
+      return 'android-arm64-v8a';
+    case Abi.androidArm:
+      return 'android-armeabi-v7a';
+    case Abi.androidX64:
+      return 'android-x86_64';
+    case Abi.androidIA32:
+      return 'android-x86';
+    default:
+      return null;
+  }
+}
+
+List<String> _hookCacheAndBundleCandidates({
+  required String version,
+  required String variant,
+  required Map<String, String> env,
+}) {
+  final sep = Platform.isWindows ? r'\' : '/';
+  final libName = ColorocketRegistry.libraryFileName(
+    operatingSystem: Platform.operatingSystem,
+  );
+  final out = <String>[];
+
+  // 1. Verified cache populated by `hook/build.dart`
+  final targetId = _currentHostTargetId();
+  if (targetId != null) {
+    final override = env[ColorocketRegistry.envCacheDir]?.trim();
+    final String cacheRoot;
+    if (override != null && override.isNotEmpty) {
+      cacheRoot = override;
+    } else if (Platform.isMacOS) {
+      final home = env['HOME'] ?? '.';
+      cacheRoot = '$home/Library/Caches/colorocket';
+    } else if (Platform.isWindows) {
+      final localAppData = env['LOCALAPPDATA'] ?? env['USERPROFILE'] ?? '.';
+      cacheRoot = '$localAppData\\colorocket\\cache';
+    } else {
+      final home = env['HOME'] ?? '.';
+      cacheRoot = '$home/.cache/colorocket';
+    }
+    final cleanRoot = cacheRoot.endsWith('/') || cacheRoot.endsWith(r'\')
+        ? cacheRoot.substring(0, cacheRoot.length - 1)
+        : cacheRoot;
+    final cachedPath = '$cleanRoot${sep}v$version$sep$variant$sep$targetId$sep$libName';
+    if (File(cachedPath).existsSync()) {
+      out.add(cachedPath);
+    }
+  }
+
+  // 2. Sibling bundle directories next to the executable (Flutter desktop / CLI)
+  final exeDir = File(Platform.resolvedExecutable).parent.path;
+  for (final rel in <String>[
+    '$exeDir${sep}lib$sep$libName',
+    '$exeDir$sep$libName',
+    if (Platform.isMacOS) '$exeDir/../Frameworks/$libName',
+  ]) {
+    if (File(rel).existsSync()) {
+      out.add(rel);
+    }
+  }
+
+  return out;
+}
+
 ColorocketBackend openBackend({
   String? registry,
   String? variant,
@@ -1674,18 +1756,43 @@ ColorocketBackend openBackend({
     registry: registry,
     environment: env,
   );
-  final resolvedVersion = ColorocketRegistry.normalizeVersion(version);
+  final resolvedVersion = ColorocketRegistry.resolveVersion(
+    version: version,
+    environment: env,
+  );
   final resolvedVariant = ColorocketRegistry.resolveVariant(
     variant: variant,
     environment: env,
   );
 
-  final candidates = ColorocketRegistry.candidateLibraryPaths(
+  final baseCandidates = ColorocketRegistry.candidateLibraryPaths(
     operatingSystem: Platform.operatingSystem,
     libraryPath: libraryPath,
     variant: resolvedVariant,
     environment: env,
   );
+  final hookCandidates = _hookCacheAndBundleCandidates(
+    version: resolvedVersion,
+    variant: resolvedVariant,
+    env: env,
+  );
+  final candidates = <String>[];
+  // Insert verified hook cache / bundle paths right before the bare linker name
+  // so explicit libraryPath / COLOROCKET_LIB_PATH / COLOROCKET_LIB_DIR still win.
+  final libName = ColorocketRegistry.libraryFileName(
+    operatingSystem: Platform.operatingSystem,
+  );
+  for (final c in baseCandidates) {
+    if (c == libName) {
+      for (final h in hookCandidates) {
+        if (!candidates.contains(h)) candidates.add(h);
+      }
+    }
+    if (!candidates.contains(c)) candidates.add(c);
+  }
+  for (final h in hookCandidates) {
+    if (!candidates.contains(h)) candidates.add(h);
+  }
 
   final errors = <String>[];
   for (final candidate in candidates) {
