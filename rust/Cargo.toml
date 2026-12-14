@@ -1,0 +1,25 @@
+[package]
+name = "colorful"
+version = "2.0.0"
+edition = "2021"
+description = "Runtime-loading Rust SDK for libcolorful (ICC color management, print halftoning, codecs, sublimation, and thermal rgb2cmy)"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/prtmax/colorful"
+
+[dependencies]
+dirs = "6"
+flate2 = "1"
+libloading = "0.8"
+sha2 = "0.10"
+tar = "0.4"
+thiserror = "2"
+ureq = "3"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[build-dependencies]
+dirs = "6"
+flate2 = "1"
+sha2 = "0.10"
+tar = "0.4"
+ureq = "3"
+zip = { version = "2", default-features = false, features = ["deflate"] }

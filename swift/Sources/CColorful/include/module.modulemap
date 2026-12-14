@@ -1,0 +1,4 @@
+module CColorful {
+    header "bridge.h"
+    export *
+}

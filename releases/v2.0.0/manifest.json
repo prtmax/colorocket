@@ -1,0 +1,226 @@
+{
+  "version": "2.0.0",
+  "commit": "175829dea5b79cf0f3c2476eee58c83d3489b30b38b65a9c8f6c6425c7860dbf",
+  "artifacts": [
+    {
+      "filename": "Colorful-dual.xcframework.zip",
+      "size": 4950751,
+      "sha256": "08e46d227b0a8b81bd47188fb8511604387a083c4ebb227b53bd69b8a23d262c"
+    },
+    {
+      "filename": "Colorful-lcms2.xcframework.zip",
+      "size": 2099578,
+      "sha256": "8d073fac72c90dbdc8f621bfdf971c6e7dd1d7bf4823505d73f84a5581c30979"
+    },
+    {
+      "filename": "Colorful-moxcms.xcframework.zip",
+      "size": 4253803,
+      "sha256": "2a686b4914b464e7b5b52a411dbdb1c81d59fbc43f7dfe0e0ff1fad3945c28a1"
+    },
+    {
+      "filename": "Colorful.xcframework.zip",
+      "size": 4253803,
+      "sha256": "2a686b4914b464e7b5b52a411dbdb1c81d59fbc43f7dfe0e0ff1fad3945c28a1"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-arm64-v8a-dual.tar.gz",
+      "size": 442858,
+      "sha256": "e919b4b3c9cf31043962f848fee8721e777bea0bad77c2121ed674ddd13cf78e"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-arm64-v8a-lcms2.tar.gz",
+      "size": 199698,
+      "sha256": "72e3c3893a26feb86e72a6f1db010ec8ee86644ac5e7a8dcaeea76b949469aa2"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-arm64-v8a-moxcms.tar.gz",
+      "size": 340245,
+      "sha256": "045d259b199128b5b96951eeb220095fc2d1acfb82ab1f8e8dbf08b1f598e712"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-armeabi-v7a-dual.tar.gz",
+      "size": 384502,
+      "sha256": "821f95d169aa6945c58791e52ef70cc1ef1508fbd9bb3cd9254533ce1c609460"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-armeabi-v7a-lcms2.tar.gz",
+      "size": 176715,
+      "sha256": "2425801a06c08f4b75b2f99c46c6b2f873eb178c80c637ed7840e7fac8dff4a3"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-armeabi-v7a-moxcms.tar.gz",
+      "size": 295714,
+      "sha256": "850fa59c2b349d80793f994686173ec29583f95320e2d44ccdabc65be49228e9"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-x86-dual.tar.gz",
+      "size": 499719,
+      "sha256": "2aef20ad09a9fca6ade0d2d805d18e063cbc741e41798ee8249e0fcdd61086b6"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-x86-lcms2.tar.gz",
+      "size": 215249,
+      "sha256": "f5136b8589785f41389c339db8592bb8a7533d18192eb3ac85e94366b469124f"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-x86-moxcms.tar.gz",
+      "size": 386630,
+      "sha256": "661d407fa95523ca014bf9ef836ef43a2c6ed44ea85b843eaf5623fc9e2679aa"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-x86_64-dual.tar.gz",
+      "size": 444903,
+      "sha256": "f54d53bedee583c341c9541782b1aa06a3c97ac06cc2fc4d5d12bf3e595671b4"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-x86_64-lcms2.tar.gz",
+      "size": 196277,
+      "sha256": "41e2f3b3d1aa77df27afa4881d8edf86c35db9aef8561608230e922667f76d8e"
+    },
+    {
+      "filename": "colorful-v2.0.0-android-x86_64-moxcms.tar.gz",
+      "size": 344040,
+      "sha256": "c5e955604a9e136ffc9ded01da94fca9932c195965fc52ccd528c8b0172f628d"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-aarch64-dual.tar.gz",
+      "size": 440755,
+      "sha256": "ac2b6dcd8d3b2e6e973060e6346ab76d414688eb7a587d31852bd4f42fe18bfd"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-aarch64-lcms2.tar.gz",
+      "size": 199856,
+      "sha256": "c40ee75a50a4c30740339f75dd35aae10dcdbca7e21bc0e30eed9110915fac9d"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-aarch64-moxcms.tar.gz",
+      "size": 340722,
+      "sha256": "00ad22f4532cd368bff179112c3914faf547e65a5423ebbb78621224fb9a60cb"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-armv7-dual.tar.gz",
+      "size": 417089,
+      "sha256": "638e62eb9355977ac219ab690e3ce304e0882194950ec063141ec021916de5c1"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-armv7-lcms2.tar.gz",
+      "size": 196844,
+      "sha256": "0f76467aac70ec0f15f407b2fb41f9555790c37ee7e08a9ee05ce943d13f24aa"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-armv7-moxcms.tar.gz",
+      "size": 323627,
+      "sha256": "0237008ec99ad3a4d442b6f46d8b5ab85657c9e9fe0c28e6601b467a6dccc88d"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-x86_64-dual.tar.gz",
+      "size": 478489,
+      "sha256": "0ddd07bfedc8464a6489d8bd59126bb2cee1dd1526ac7596a7f81add5af07a8e"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-x86_64-lcms2.tar.gz",
+      "size": 201034,
+      "sha256": "621192e36871240dda9ecbd678d72633ff7157bec26a11a4f5271ef8b53660bc"
+    },
+    {
+      "filename": "colorful-v2.0.0-linux-x86_64-moxcms.tar.gz",
+      "size": 374422,
+      "sha256": "849e1a57891c792e91b1dd9548b9d3f616b6c6cb1a728e1fc19c366a8ad7bfb0"
+    },
+    {
+      "filename": "colorful-v2.0.0-macos-universal-dual.tar.gz",
+      "size": 851097,
+      "sha256": "6eaf87b427e69e44f57b19e75752b479ee3ba3901be37a651a883bf542558e3f"
+    },
+    {
+      "filename": "colorful-v2.0.0-macos-universal-lcms2.tar.gz",
+      "size": 366496,
+      "sha256": "7de908a24cb3cc90732d5c795fc8c5b7c4f13806017a95124ca35b32b57e0151"
+    },
+    {
+      "filename": "colorful-v2.0.0-macos-universal-moxcms.tar.gz",
+      "size": 673775,
+      "sha256": "abb18e19b083287f5cac7760c99faa788811f2b3037a3da7bc7ed40834afcbbf"
+    },
+    {
+      "filename": "colorful-v2.0.0-ohos-arm64-v8a-dual.tar.gz",
+      "size": 428303,
+      "sha256": "d99a633c52660c0409f76f1167cd8562c226721526bcc1177ca4b57c640a35f0"
+    },
+    {
+      "filename": "colorful-v2.0.0-ohos-arm64-v8a-lcms2.tar.gz",
+      "size": 185127,
+      "sha256": "25b8cea5845773cc2a83ed44846eec00e850a8add1cf3edf40ffd4b36cdedd8e"
+    },
+    {
+      "filename": "colorful-v2.0.0-ohos-arm64-v8a-moxcms.tar.gz",
+      "size": 340197,
+      "sha256": "606db3f8e60f7b7288ae138d4cd2f5363751ea5945b4d2995c3a902440025f50"
+    },
+    {
+      "filename": "colorful-v2.0.0-ohos-x86_64-dual.tar.gz",
+      "size": 461105,
+      "sha256": "b6ef64b269e84261c6236131947a06c16119c265fb8d8fd54d3b4bac56404e0e"
+    },
+    {
+      "filename": "colorful-v2.0.0-ohos-x86_64-lcms2.tar.gz",
+      "size": 180903,
+      "sha256": "0ee5f3ea362dcd5fd7b53ca23a8d6bdff65ed82d952d199c134ea52e0a3d5c92"
+    },
+    {
+      "filename": "colorful-v2.0.0-ohos-x86_64-moxcms.tar.gz",
+      "size": 376356,
+      "sha256": "7a6ec99b13e3ff4c4588d39b7a3e071045b179dc98df8a4b1e83fc4f1070d235"
+    },
+    {
+      "filename": "colorful-v2.0.0-wasm-wasm32-moxcms.tar.gz",
+      "size": 251893,
+      "sha256": "98bf98b22b2cb35b37e6fcc660d7093812012394005787e953cf33f8714c9c4a"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-aarch64-dual.zip",
+      "size": 400420,
+      "sha256": "f09d4d8a08f0e757b041b06bfc0a8ec26159842391418467e30067d8d138089f"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-aarch64-lcms2.zip",
+      "size": 192652,
+      "sha256": "d7fddfe087fcdc26b9152595d2031666cc5a79c6f824b7ae5b405933a35d02e9"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-aarch64-moxcms.zip",
+      "size": 313312,
+      "sha256": "246b89c9cee01dd8b28fb21ff4bd45edea4b789c9d19ebc422fe121fbb8f6463"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-x86-dual.zip",
+      "size": 469873,
+      "sha256": "bf25d8d8ee9feaed03278a3461379eacfb42e306b7edd03dd8c2bd02f87e5fb8"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-x86-lcms2.zip",
+      "size": 193219,
+      "sha256": "23a2a3c115c24e6dc7b1439dba226e8f95d1348067a544a8926916d6e0cd4700"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-x86-moxcms.zip",
+      "size": 382908,
+      "sha256": "207be61f8da289ed430080a3c71eaba28d1e17f4c37f61d95c98cf924b05c1b9"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-x86_64-dual.zip",
+      "size": 490656,
+      "sha256": "a330b1632da774506f72fdb574d9ae5c3e53fa1cb35fb8f2847a0acec6e05569"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-x86_64-lcms2.zip",
+      "size": 204814,
+      "sha256": "063126628d600808b50d97e8a49d6f17cab533c133eaf300b875f8bdeb671fe8"
+    },
+    {
+      "filename": "colorful-v2.0.0-windows-x86_64-moxcms.zip",
+      "size": 391996,
+      "sha256": "e0dc71a2efb2165efdbc67df5fcd6cb85eab48f21988d951133914d1c73a2c06"
+    }
+  ]
+}

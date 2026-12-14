@@ -1,0 +1,31 @@
+{
+  "name": "@prtmax/colorful",
+  "version": "2.0.0",
+  "description": "TypeScript / JavaScript SDK for colorful v2.0 (WASM moxcms: ICC color, image processing, halftoning, T.82/LZO1X codecs, sublimation, and thermal rgb2cmy)",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "index.d.ts",
+    "index.ts"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prtmax/colorful.git",
+    "directory": "ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  }
+}

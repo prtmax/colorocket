@@ -1,0 +1,56 @@
+# Build outputs
+build/
+dist/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.lib
+*.exe
+
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Go
+*.test
+*.out
+
+# .NET
+bin/
+obj/
+
+# JVM / Gradle
+.gradle/
+jvm/build/
+local.properties
+
+# TypeScript / Node
+node_modules/
+ts/dist/
+
+# Rust
+rust/target/
+rust/Cargo.lock
+
+# Dart / Flutter
+.dart_tool/
+.packages
+pubspec.lock
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

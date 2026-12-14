@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "colorful-sdk"
+version = "2.0.0"
+description = "Python ctypes SDK for the colorful v2.0 unified print compute & thermal color library"
+readme = "../README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "prtmax" }]
+keywords = ["color", "icc", "cmy", "thermal-printer", "ctypes", "ffi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Graphics :: Graphics Conversion",
+]
+
+[project.urls]
+Homepage = "https://github.com/prtmax/colorful"
+Repository = "https://github.com/prtmax/colorful"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["colorful*"]
