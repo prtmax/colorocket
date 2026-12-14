@@ -137,4 +137,6 @@ dependencies: [
 
 ## License
 
-The SDK source code in this repository is licensed under the [MIT License](LICENSE). Prebuilt runtime binaries distributed with releases are provided for use with the Colorocket SDK and are not open-sourced. Third-party notices are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **SDK Source Code**: [MIT License](LICENSE)
+- **Prebuilt Runtime Binaries**: [BINARY_LICENSE.md](BINARY_LICENSE.md) (free to use with the Colorocket SDK; source code is not open-sourced)
+- **Third-Party Notices**: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
