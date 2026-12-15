@@ -25,8 +25,8 @@ Every SDK exposes a unified `Colorocket` client with 6 modules:
 | **Rust** | [`colorocket`](https://crates.io/crates/colorocket) | `cargo add colorocket` |
 | **.NET / C#** | [`Colorocket`](https://www.nuget.org/packages/Colorocket) | `dotnet add package Colorocket` |
 | **JVM / Kotlin** | [`com.prtmax:colorocket`](https://github.com/prtmax/colorocket/packages) | GitHub Packages Maven |
-| **Go** | `github.com/prtmax/colorocket/go` | `go get github.com/prtmax/colorocket/go@v2.0.3` |
-| **Swift** | Swift Package Manager | `.package(url: "https://github.com/prtmax/colorocket.git", from: "2.0.3")` |
+| **Go** | `github.com/prtmax/colorocket/go` | `go get github.com/prtmax/colorocket/go@v2.0.5` |
+| **Swift** | Swift Package Manager | `.package(url: "https://github.com/prtmax/colorocket.git", from: "2.0.5")` |
 | **C / C++** | [`c/`](c/) | CMake (`COLOROCKET_FETCH_PREBUILT=ON`) |
 
 ## Supported Platforms
@@ -118,7 +118,7 @@ jbig, err := lib.Codec.T82EncodeBand(plane.PackedBits, plane.AlignedWidth, plane
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/prtmax/colorocket.git", from: "2.0.3")
+    .package(url: "https://github.com/prtmax/colorocket.git", from: "2.0.5")
 ]
 ```
 
@@ -137,6 +137,5 @@ dependencies: [
 
 ## License
 
-- **SDK Source Code**: [MIT License](LICENSE)
-- **Prebuilt Runtime Binaries**: [BINARY_LICENSE.md](BINARY_LICENSE.md) (free to use with the Colorocket SDK; source code is not open-sourced)
-- **Third-Party Notices**: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+SDK source code: [MIT License](LICENSE).
+Prebuilt runtime binaries: [BINARY_LICENSE.md](BINARY_LICENSE.md).

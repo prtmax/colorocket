@@ -1,3 +1,7 @@
+## 2.0.5
+
+- Dedicated Dart & Flutter README with platform capability matrix and complete usage examples for all 6 modules.
+
 ## 2.0.4
 
 - Auto-discover the verified native library cached by `hook/build.dart` and desktop bundle directories in `Colorocket.open()`, so `dart test` and CLI apps work out-of-the-box without setting `COLOROCKET_LIB_PATH`.

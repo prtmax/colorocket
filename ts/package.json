@@ -1,6 +1,6 @@
 {
   "name": "colorocket",
-  "version": "2.0.3",
+  "version": "2.0.5",
   "description": "Dual Native (Node.js) / WebAssembly (Browser) TypeScript & JavaScript SDK for colorocket (ICC color, image processing, halftoning, T.82/LZO1X codecs, sublimation, and thermal rgb2cmy)",
   "license": "MIT",
   "type": "module",

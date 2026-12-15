@@ -1,6 +1,6 @@
 name: colorocket
 description: First-class Dart and Flutter v2.0.3 SDK for the Colorocket print color, image processing, halftoning, codec, dye-sublimation, and thermal rgb2cmy engine.
-version: 2.0.4
+version: 2.0.5
 homepage: https://github.com/prtmax/colorocket
 repository: https://github.com/prtmax/colorocket
 issue_tracker: https://github.com/prtmax/colorocket/issues
