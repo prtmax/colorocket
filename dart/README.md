@@ -182,7 +182,7 @@ final wPlane = sdk.sublimation.encodeWPlaneSync(mono, spec);
 
 ### 6. Thermal (`sdk.thermal`)
 
-With Colorocket 2.1.0, pass UTF-8 LUT text as bytes (two or more rows of one
+With Colorocket 2.1.1, pass UTF-8 LUT text as bytes (two or more rows of one
 or three columns). Nonempty bytes override `lutFile` when the LUT is enabled.
 Web uses typed arrays for ICC and LUT data. Supply bytes for local files.
 
