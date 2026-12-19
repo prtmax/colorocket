@@ -4,7 +4,7 @@ import 'dart:typed_data';
 const int colorocketAbiVersion = 2;
 
 /// SDK version string.
-const String colorocketSdkVersion = '2.0.3';
+const String colorocketSdkVersion = '2.1.0';
 
 /// Maximum number of inline N-up slot rectangles in [CanvasGeometry].
 const int colorocketMaxNupSlots = 64;
@@ -478,7 +478,12 @@ class ThermalOptions {
   final String? lutFile;
   final List<ThermalChannelParams>? thermal;
 
-  Map<String, dynamic> toWasmJson() => <String, dynamic>{
+  Map<String, dynamic> toWasmJson() {
+    final channels = thermal;
+    if (channels != null && channels.length != 3) {
+      throw ArgumentError.value(channels, 'thermal', 'Expected C, M, Y');
+    }
+    return <String, dynamic>{
         if (frameWidth != null) 'frame_width': frameWidth,
         if (frameHeight != null) 'frame_height': frameHeight,
         if (fitEnabled != null) 'fit_enabled': fitEnabled,
@@ -490,6 +495,9 @@ class ThermalOptions {
         if (sharpenSigma != null) 'sharpen_sigma': sharpenSigma,
         if (sharpenRadius != null) 'sharpen_radius': sharpenRadius,
         if (sharpenThreshold != null) 'sharpen_threshold': sharpenThreshold,
+        if (srcProfile != null) 'src_profile': srcProfile,
+        if (dstProfile != null) 'dst_profile': dstProfile,
+        if (lutFile != null) 'lut_file': lutFile,
         if (intent != null) 'intent': intent!.value,
         if (blackPointCompensation != null)
           'black_point_compensation': blackPointCompensation,
@@ -498,13 +506,21 @@ class ThermalOptions {
         if (blackWeight != null) 'black_weight': blackWeight,
         if (lutEnabled != null) 'lut_enabled': lutEnabled,
         if (channelOrder != null) 'channel_order': channelOrder,
-        if (thermal != null && thermal!.length == 3) ...<String, dynamic>{
-          if (thermal!.every((t) => t.enabled != null))
-            'thermal_enabled': thermal!.map((t) => t.enabled!).toList(),
-          if (thermal!.every((t) => t.mode != null))
-            'thermal_mode': thermal!.map((t) => t.mode!.value).toList(),
+        if (channels != null) ...<String, dynamic>{
+          'thermal_enabled': channels.map((t) => t.enabled).toList(),
+          'thermal_mode': channels.map((t) => t.mode?.value).toList(),
+          'thermal_weight': channels.map((t) => t.weight).toList(),
+          'thermal_keep_ratio': channels.map((t) => t.keepRatio).toList(),
+          'thermal_up3': channels.map((t) => t.up3).toList(),
+          'thermal_up2': channels.map((t) => t.up2).toList(),
+          'thermal_up2s': channels.map((t) => t.up2s).toList(),
+          'thermal_up1': channels.map((t) => t.up1).toList(),
+          'thermal_up1s': channels.map((t) => t.up1s).toList(),
+          'thermal_cur': channels.map((t) => t.cur).toList(),
+          'thermal_dn': channels.map((t) => t.dn).toList(),
         },
       };
+  }
 }
 
 /// Output dimensions returned by [ColorocketThermalEngine.outSize].
