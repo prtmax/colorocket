@@ -16,7 +16,12 @@ T _wrapWasm<T>(T Function() fn) {
   } on ColorocketException {
     rethrow;
   } catch (e) {
-    throw ColorocketException(ColorocketErrorCode.run, e.toString());
+    final message = e.toString();
+    // wasm-bindgen throws ColorfulError's Display string.
+    final code = message.startsWith('configuration error:')
+        ? ColorocketErrorCode.config
+        : ColorocketErrorCode.run;
+    throw ColorocketException(code, message);
   }
 }
 
