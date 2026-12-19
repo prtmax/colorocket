@@ -21,7 +21,7 @@
 #  endif
 #endif
 
-#define COLOROCKET_VERSION_STRING "2.0.3"
+#define COLOROCKET_VERSION_STRING "2.1.1"
 #define COLOROCKET_THERMAL_OPTIONS_MIN_SIZE (offsetof(colorocket_thermal_options, abi_version) + sizeof(uint32_t))
 
 
@@ -255,6 +255,12 @@ typedef struct colorocket_thermal_options {
     int32_t channel_order[3];
     const char *lut_file;
     struct colorocket_thermal thermal[3];
+    // Optional UTF-8 LUT text. When enabled, nonempty bytes override lut_file.
+    // Keep lut_len bytes readable during creation only.
+    const uint8_t *lut_bytes;
+    size_t lut_len;
+    // Optional NUL-terminated UTF-8 label for diagnostics.
+    const char *lut_label;
 } colorocket_thermal_options;
 
 #ifdef __cplusplus
@@ -780,3 +786,6 @@ int32_t colorocket_thermal_convert(const struct colorocket_thermal_options *opt,
 #endif  // __cplusplus
 
 #endif  /* COLOROCKET_H */
+
+// The legacy symbol initializes only the pre-2.1 prefix for binary compatibility.
+#define colorocket_thermal_options_init(opt) colorocket_thermal_options_init_ex((opt), sizeof(struct colorocket_thermal_options))

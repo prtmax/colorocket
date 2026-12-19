@@ -38,18 +38,18 @@ let releaseTargets: [Target] = [
     // BEGIN COLOROCKET NATIVE HASHES
     .binaryTarget(
         name: "Colorocket",
-        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.6/Colorocket.xcframework.zip",
-        checksum: "99f71fa3e9fce7ea69f8e2e637550fc5bec0f6792c7db2dc824022ecbba41dfc"
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.1.1/Colorocket.xcframework.zip",
+        checksum: "9bd232413dd65d61e581de71749f0b631758ccd0011794995a6543bb0f9fc775"
     ),
     .binaryTarget(
         name: "Colorocket-lcms2",
-        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.6/Colorocket-lcms2.xcframework.zip",
-        checksum: "e431759cdb84e49cf7ba48c2ef000a6f2a6a471877cdaf525b8e6fd4d72a4098"
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.1.1/Colorocket-lcms2.xcframework.zip",
+        checksum: "94fe62f1f7c398cc9696a8514f4f8b9e15551dc68b9d8941aa2c050c5754d98c"
     ),
     .binaryTarget(
         name: "Colorocket-dual",
-        url: "https://github.com/prtmax/colorocket/releases/download/v2.0.6/Colorocket-dual.xcframework.zip",
-        checksum: "4bceef2815dfb055d7e990cd960f837c5994173e859612e8f6ead8793226173f"
+        url: "https://github.com/prtmax/colorocket/releases/download/v2.1.1/Colorocket-dual.xcframework.zip",
+        checksum: "bfcb8e60aef0d3a372e1c5cd4d8079d32ff1e7f351e7bedef02007db32aa90fc"
     ),
     // END COLOROCKET NATIVE HASHES
 ]
