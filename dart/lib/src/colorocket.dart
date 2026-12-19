@@ -4,7 +4,7 @@ import 'backend.dart';
 import 'registry.dart';
 import 'types.dart';
 
-/// Unified Colorocket v2.1.0 SDK root handle exposing all 6 isolated namespaces:
+/// Unified Colorocket v2.1.1 SDK root handle exposing all 6 isolated namespaces:
 /// [color], [image], [halftone], [codec], [sublimation], and [thermal].
 class Colorocket {
   Colorocket._(this._backend)
@@ -49,7 +49,7 @@ class Colorocket {
   /// Resolved registry, variant, version, and library/WASM configuration.
   ColorocketConfig get config => _backend.config;
 
-  /// Underlying native/WASM library version string (e.g. `"2.1.0"`).
+  /// Underlying native/WASM library version string (e.g. `"2.1.1"`).
   String get version => _backend.version();
 
   /// Directory containing the loaded shared library (or WASM URL on web).

@@ -1,7 +1,8 @@
-## 2.1.0
+## 2.1.1
 
 - Pass in-memory LUT bytes and an optional label alongside ICC profiles on native and Web.
 - Preserve all thermal channel settings and profile paths in WASM JSON.
+- Use the verified 2.1.1 native and WebAssembly release archives.
 
 ## 2.0.5
 
