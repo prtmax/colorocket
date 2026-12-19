@@ -534,6 +534,12 @@ class ColorocketThermal {
     String? lutLabel,
     IccBackend backend = IccBackend.defaultBackend,
   }) {
+    if (lutLabel != null && lutLabel.contains('\u0000')) {
+      throw const ColorocketException(
+        ColorocketErrorCode.config,
+        'lutLabel must not contain NUL',
+      );
+    }
     final engineBackend = _backend.createThermalEngine(
       options: options,
       srcIcc: srcIcc,

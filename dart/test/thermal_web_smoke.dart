@@ -10,6 +10,17 @@ external JSUint8Array get _testCmyIcc;
 
 void main() {
   final sdk = Colorocket.open();
+  try {
+    sdk.thermal.createEngine(
+      dstIcc: _testCmyIcc.toDart,
+      lutBytes: Uint8List.fromList('0\n255'.codeUnits),
+      lutLabel: 'A\u0000B',
+    );
+    throw StateError('Embedded NUL in LUT label accepted');
+  } on ColorocketException catch (error) {
+    if (error.code != ColorocketErrorCode.config) rethrow;
+  }
+
   ThermalOutput convert(Uint8List lut) {
     final engine = sdk.thermal.createEngine(
       dstIcc: _testCmyIcc.toDart,

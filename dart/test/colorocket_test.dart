@@ -658,6 +658,19 @@ void main() {
       expect(engine.runSync(Uint8List(3), 1, 1).planes, [56, 34, 12]);
     });
 
+    test('rejects NUL in LUT labels before native creation', () {
+      expect(
+        () => colorocket.thermal.createEngine(
+          dstIcc: _loadTestCmyIcc()!,
+          lutBytes: Uint8List.fromList('0\n255'.codeUnits),
+          lutLabel: 'A\u0000B',
+        ),
+        throwsA(isA<ColorocketException>().having(
+          (e) => e.code, 'code', ColorocketErrorCode.config,
+        )),
+      );
+    });
+
     test('invalid memory LUT returns a configuration error', () {
       expect(
         () => colorocket.thermal.createEngine(
