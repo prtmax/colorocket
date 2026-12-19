@@ -1,3 +1,8 @@
+## 2.1.0
+
+- Pass in-memory LUT bytes and an optional label alongside ICC profiles on native and Web.
+- Preserve all thermal channel settings and profile paths in WASM JSON.
+
 ## 2.0.5
 
 - Dedicated Dart & Flutter README with platform capability matrix and complete usage examples for all 6 modules.

@@ -16,7 +16,12 @@ T _wrapWasm<T>(T Function() fn) {
   } on ColorocketException {
     rethrow;
   } catch (e) {
-    throw ColorocketException(ColorocketErrorCode.run, e.toString());
+    final message = e.toString();
+    // wasm-bindgen throws ColorfulError's Display string.
+    final code = message.startsWith('configuration error:')
+        ? ColorocketErrorCode.config
+        : ColorocketErrorCode.run;
+    throw ColorocketException(code, message);
   }
 }
 
@@ -653,12 +658,17 @@ class WebColorocketBackend implements ColorocketBackend {
     ThermalOptions? options,
     Uint8List? srcIcc,
     Uint8List? dstIcc,
+    Uint8List? lutBytes,
+    String? lutLabel,
     IccBackend backend = IccBackend.defaultBackend,
   }) {
     return WebThermalEngineBackend(
       wasm: _wasm,
       options: options,
       dstIcc: dstIcc ?? Uint8List(0),
+      srcIcc: srcIcc ?? Uint8List(0),
+      lutBytes: lutBytes ?? Uint8List(0),
+      lutLabel: lutLabel ?? 'memory',
     );
   }
 }
@@ -668,15 +678,24 @@ class WebThermalEngineBackend implements ColorocketThermalEngineBackend {
     required JSObject wasm,
     required ThermalOptions? options,
     required Uint8List dstIcc,
+    required Uint8List srcIcc,
+    required Uint8List lutBytes,
+    required String lutLabel,
   })  : _wasm = wasm,
         _options = options,
-        _dstIcc = dstIcc,
+        _dstIcc = Uint8List.fromList(dstIcc),
+        _srcIcc = Uint8List.fromList(srcIcc),
+        _lutBytes = Uint8List.fromList(lutBytes),
+        _lutLabel = lutLabel,
         _optionsJson =
             options == null ? '' : jsonEncode(options.toWasmJson());
 
   final JSObject _wasm;
   final ThermalOptions? _options;
   final Uint8List _dstIcc;
+  final Uint8List _srcIcc;
+  final Uint8List _lutBytes;
+  final String _lutLabel;
   final String _optionsJson;
   bool _disposed = false;
 
@@ -726,7 +745,7 @@ class WebThermalEngineBackend implements ColorocketThermalEngineBackend {
     _checkAlive();
     return _wrapWasm(() {
       final size = outSize(width, height);
-      final planes = _callUint8List(_wasm, 'thermalConvertRgba', <JSAny?>[
+      final planes = _callUint8List(_wasm, 'thermalConvertCalibrated', <JSAny?>[
         pixels.toJS,
         width.toJS,
         height.toJS,
@@ -734,6 +753,9 @@ class WebThermalEngineBackend implements ColorocketThermalEngineBackend {
         format.value.toJS,
         _dstIcc.toJS,
         _optionsJson.toJS,
+        _srcIcc.toJS,
+        _lutBytes.toJS,
+        _lutLabel.toJS,
       ]);
       return ThermalOutput(
         planes: planes,
