@@ -279,6 +279,53 @@ class WebColorocketBackend implements ColorocketBackend {
       verticalLineBeautifySync(rgbaIn, width, height);
 
   @override
+  Uint8List sharpenUsmRgbaSync(Uint8List rgbaIn, int width, int height,
+          {double amount = 1.2,
+          double sigma = 1.2,
+          int radius = 0,
+          int threshold = 2}) =>
+      _wrapWasm(() => _callUint8List(_wasm, 'sharpenUsmRgba', <JSAny?>[
+            rgbaIn.toJS,
+            width.toJS,
+            height.toJS,
+            amount.toJS,
+            sigma.toJS,
+            radius.toJS,
+            threshold.toJS,
+          ]));
+
+  @override
+  Future<Uint8List> sharpenUsmRgba(Uint8List rgbaIn, int width, int height,
+      {double amount = 1.2,
+      double sigma = 1.2,
+      int radius = 0,
+      int threshold = 2}) async =>
+      sharpenUsmRgbaSync(rgbaIn, width, height,
+          amount: amount,
+          sigma: sigma,
+          radius: radius,
+          threshold: threshold);
+
+  @override
+  Uint8List sharpenLaplacian4RgbaSync(Uint8List rgbaIn, int width, int height,
+          {int centerQ15 = 72094, int neighborQ15 = -9831}) =>
+      _wrapWasm(
+          () => _callUint8List(_wasm, 'sharpenLaplacian4Rgba', <JSAny?>[
+                rgbaIn.toJS,
+                width.toJS,
+                height.toJS,
+                centerQ15.toJS,
+                neighborQ15.toJS,
+              ]));
+
+  @override
+  Future<Uint8List> sharpenLaplacian4Rgba(
+      Uint8List rgbaIn, int width, int height,
+      {int centerQ15 = 72094, int neighborQ15 = -9831}) async =>
+      sharpenLaplacian4RgbaSync(rgbaIn, width, height,
+          centerQ15: centerQ15, neighborQ15: neighborQ15);
+
+  @override
   CanvasGeometry computeCanvasGeometrySync(CanvasGeometryRequest request) =>
       _wrapWasm(() {
         final reqJson = jsonEncode(request.toJson());

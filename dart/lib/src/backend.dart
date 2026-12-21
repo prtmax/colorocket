@@ -84,6 +84,21 @@ abstract class ColorocketBackend {
   Future<Uint8List> verticalLineBeautify(
       Uint8List rgbaIn, int width, int height);
 
+  Uint8List sharpenUsmRgbaSync(Uint8List rgbaIn, int width, int height,
+      {double amount = 1.2,
+      double sigma = 1.2,
+      int radius = 0,
+      int threshold = 2});
+  Future<Uint8List> sharpenUsmRgba(Uint8List rgbaIn, int width, int height,
+      {double amount = 1.2,
+      double sigma = 1.2,
+      int radius = 0,
+      int threshold = 2});
+  Uint8List sharpenLaplacian4RgbaSync(Uint8List rgbaIn, int width, int height,
+      {int centerQ15 = 72094, int neighborQ15 = -9831});
+  Future<Uint8List> sharpenLaplacian4Rgba(Uint8List rgbaIn, int width, int height,
+      {int centerQ15 = 72094, int neighborQ15 = -9831});
+
   CanvasGeometry computeCanvasGeometrySync(CanvasGeometryRequest request);
   Future<CanvasGeometry> computeCanvasGeometry(CanvasGeometryRequest request);
 

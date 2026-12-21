@@ -232,6 +232,32 @@ class ColorocketImage {
   ) =>
       _backend.verticalLineBeautify(rgbaIn, width, height);
 
+  Uint8List sharpenUsmRgbaSync(Uint8List rgbaIn, int width, int height,
+          {double amount = 1.2,
+          double sigma = 1.2,
+          int radius = 0,
+          int threshold = 2}) =>
+      _backend.sharpenUsmRgbaSync(rgbaIn, width, height,
+          amount: amount, sigma: sigma, radius: radius, threshold: threshold);
+
+  Future<Uint8List> sharpenUsmRgba(Uint8List rgbaIn, int width, int height,
+          {double amount = 1.2,
+          double sigma = 1.2,
+          int radius = 0,
+          int threshold = 2}) =>
+      _backend.sharpenUsmRgba(rgbaIn, width, height,
+          amount: amount, sigma: sigma, radius: radius, threshold: threshold);
+
+  Uint8List sharpenLaplacian4RgbaSync(Uint8List rgbaIn, int width, int height,
+          {int centerQ15 = 72094, int neighborQ15 = -9831}) =>
+      _backend.sharpenLaplacian4RgbaSync(rgbaIn, width, height,
+          centerQ15: centerQ15, neighborQ15: neighborQ15);
+
+  Future<Uint8List> sharpenLaplacian4Rgba(Uint8List rgbaIn, int width, int height,
+          {int centerQ15 = 72094, int neighborQ15 = -9831}) =>
+      _backend.sharpenLaplacian4Rgba(rgbaIn, width, height,
+          centerQ15: centerQ15, neighborQ15: neighborQ15);
+
   /// Compute N-up and borderless/bordered print canvas geometry (synchronous).
   CanvasGeometry computeCanvasGeometrySync(CanvasGeometryRequest request) =>
       _backend.computeCanvasGeometrySync(request);

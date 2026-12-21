@@ -419,6 +419,45 @@ Uint8List _execVerticalLineBeautify(
   });
 }
 
+void _validateSharpenRgba(Uint8List rgbaIn, int width, int height) {
+  if (width <= 0 || height <= 0 || rgbaIn.length != width * height * 4) {
+    throw const ColorocketException(ColorocketErrorCode.config,
+        'RGBA input must have exactly width * height * 4 bytes and non-zero dimensions');
+  }
+}
+
+Uint8List _execSharpenUsmRgba(String libPath, Uint8List rgbaIn, int width,
+    int height, double amount, double sigma, int radius, int threshold) {
+  _validateSharpenRgba(rgbaIn, width, height);
+  if (!amount.isFinite || amount < 0 || !sigma.isFinite || sigma <= 0) {
+    throw const ColorocketException(ColorocketErrorCode.config,
+        'USM amount must be finite and non-negative, and sigma must be finite and positive');
+  }
+  final bindings = _bindingsForPath(libPath);
+  return using((arena) {
+    final size = width * height * 4;
+    final outPtr = arena<Uint8>(size);
+    final rc = bindings.imgSharpenUsmRgba(_copyBytes(arena, rgbaIn), width,
+        height, amount, sigma, radius, threshold, outPtr, size);
+    _check(bindings, rc);
+    return Uint8List.fromList(outPtr.asTypedList(size));
+  });
+}
+
+Uint8List _execSharpenLaplacian4Rgba(String libPath, Uint8List rgbaIn,
+    int width, int height, int centerQ15, int neighborQ15) {
+  _validateSharpenRgba(rgbaIn, width, height);
+  final bindings = _bindingsForPath(libPath);
+  return using((arena) {
+    final size = width * height * 4;
+    final outPtr = arena<Uint8>(size);
+    final rc = bindings.imgSharpenLaplacian4Rgba(_copyBytes(arena, rgbaIn),
+        width, height, centerQ15, neighborQ15, outPtr, size);
+    _check(bindings, rc);
+    return Uint8List.fromList(outPtr.asTypedList(size));
+  });
+}
+
 CanvasGeometry _execComputeCanvasGeometry(
   String libPath,
   CanvasGeometryRequest request,
@@ -1164,6 +1203,40 @@ class NativeColorocketBackend implements ColorocketBackend {
     return Isolate.run(
       () => _execVerticalLineBeautify(path, rgbaIn, width, height),
     );
+  }
+
+  @override
+  Uint8List sharpenUsmRgbaSync(Uint8List rgbaIn, int width, int height,
+          {double amount = 1.2,
+          double sigma = 1.2,
+          int radius = 0,
+          int threshold = 2}) =>
+      _execSharpenUsmRgba(libraryPath, rgbaIn, width, height, amount, sigma,
+          radius, threshold);
+
+  @override
+  Future<Uint8List> sharpenUsmRgba(Uint8List rgbaIn, int width, int height,
+      {double amount = 1.2,
+      double sigma = 1.2,
+      int radius = 0,
+      int threshold = 2}) {
+    final path = libraryPath;
+    return Isolate.run(() => _execSharpenUsmRgba(
+        path, rgbaIn, width, height, amount, sigma, radius, threshold));
+  }
+
+  @override
+  Uint8List sharpenLaplacian4RgbaSync(Uint8List rgbaIn, int width, int height,
+          {int centerQ15 = 72094, int neighborQ15 = -9831}) =>
+      _execSharpenLaplacian4Rgba(
+          libraryPath, rgbaIn, width, height, centerQ15, neighborQ15);
+
+  @override
+  Future<Uint8List> sharpenLaplacian4Rgba(Uint8List rgbaIn, int width, int height,
+      {int centerQ15 = 72094, int neighborQ15 = -9831}) {
+    final path = libraryPath;
+    return Isolate.run(() => _execSharpenLaplacian4Rgba(
+        path, rgbaIn, width, height, centerQ15, neighborQ15));
   }
 
   @override
