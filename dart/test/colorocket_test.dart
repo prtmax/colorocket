@@ -81,25 +81,25 @@ void main() {
       expect(
         ColorocketRegistry.wasmUrl(
           registry: 'https://cdn.example.com/dl',
-          version: 'v2.0.3',
+          version: 'v2.1.1',
         ),
-        equals('https://cdn.example.com/dl/v2.0.3/colorocket_wasm.wasm'),
+        equals('https://cdn.example.com/dl/v2.1.1/colorocket_wasm.wasm'),
       );
       expect(
         ColorocketRegistry.releaseArchiveName(
           targetTriple: 'linux-x86_64',
-          version: '2.0.3',
+          version: '2.1.1',
           variant: 'moxcms',
         ),
-        equals('colorocket-v2.0.3-linux-x86_64-moxcms.tar.gz'),
+        equals('colorocket-v2.1.1-linux-x86_64-moxcms.tar.gz'),
       );
       expect(
         ColorocketRegistry.releaseArchiveName(
           targetTriple: 'windows-x86_64',
-          version: '2.0.3',
+          version: '2.1.1',
           variant: 'dual',
         ),
-        equals('colorocket-v2.0.3-windows-x86_64-dual.zip'),
+        equals('colorocket-v2.1.1-windows-x86_64-dual.zip'),
       );
 
       final candidates = ColorocketRegistry.candidateLibraryPaths(
@@ -123,10 +123,10 @@ void main() {
       );
     });
 
-    test('opened handle reports version 2.0.3 and moduleDir', () {
-      expect(colorocket.version, equals('2.0.3'));
+    test('opened handle reports version 2.1.1 and moduleDir', () {
+      expect(colorocket.version, equals('2.1.1'));
       expect(colorocket.moduleDir, isNotEmpty);
-      expect(colorocket.config.version, equals('2.0.3'));
+      expect(colorocket.config.version, equals('2.1.1'));
     });
   });
 
@@ -668,6 +668,53 @@ void main() {
   });
 
   group('thermal namespace (Sync & Async)', () {
+    test('memory LUT overrides file and survives input mutation', () {
+      final lut = Uint8List.fromList('12 34 56\n12 34 56\n'.codeUnits);
+      final engine = colorocket.thermal.createEngine(
+        options: const ThermalOptions(
+          fitEnabled: false,
+          lutFile: 'does-not-exist',
+          thermal: [
+            ThermalChannelParams(enabled: false),
+            ThermalChannelParams(enabled: false),
+            ThermalChannelParams(enabled: false),
+          ],
+        ),
+        dstIcc: _loadTestCmyIcc()!,
+        lutBytes: lut,
+        lutLabel: '校准',
+      );
+      addTearDown(engine.dispose);
+      lut.fillRange(0, lut.length, 0);
+      expect(engine.describe(), contains('校准'));
+      expect(engine.runSync(Uint8List(3), 1, 1).planes, [56, 34, 12]);
+    });
+
+    test('rejects NUL in LUT labels before native creation', () {
+      expect(
+        () => colorocket.thermal.createEngine(
+          dstIcc: _loadTestCmyIcc()!,
+          lutBytes: Uint8List.fromList('0\n255'.codeUnits),
+          lutLabel: 'A\u0000B',
+        ),
+        throwsA(isA<ColorocketException>().having(
+          (e) => e.code, 'code', ColorocketErrorCode.config,
+        )),
+      );
+    });
+
+    test('invalid memory LUT returns a configuration error', () {
+      expect(
+        () => colorocket.thermal.createEngine(
+          dstIcc: _loadTestCmyIcc()!,
+          lutBytes: Uint8List.fromList([0xff]),
+        ),
+        throwsA(isA<ColorocketException>().having(
+          (e) => e.code, 'code', ColorocketErrorCode.config,
+        )),
+      );
+    });
+
     test('createEngine, outSize, run, runEx, preview, describe, notes, dispose',
         () async {
       final dstIcc = _loadTestCmyIcc();

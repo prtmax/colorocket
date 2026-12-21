@@ -12,7 +12,7 @@
  *   await stageOhosLibraries({ outDir: 'entry/libs' });
  *
  * CLI usage:
- *   node dart/ohos/stage_ohos.mjs [--out-dir entry/libs] [--variant moxcms] [--version 2.0.3]
+ *   node dart/ohos/stage_ohos.mjs [--out-dir entry/libs] [--variant moxcms] [--version 2.1.1]
  */
 
 import { createHash } from 'node:crypto';
@@ -29,7 +29,7 @@ import { homedir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-export const DEFAULT_NATIVE_VERSION = '2.0.3';
+export const DEFAULT_NATIVE_VERSION = '2.1.1';
 export const DEFAULT_REGISTRY =
   'https://github.com/prtmax/colorocket/releases/download';
 export const DEFAULT_VARIANT = 'moxcms';

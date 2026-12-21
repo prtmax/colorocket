@@ -234,6 +234,8 @@ abstract class ColorocketBackend {
     ThermalOptions? options,
     Uint8List? srcIcc,
     Uint8List? dstIcc,
+    Uint8List? lutBytes,
+    String? lutLabel,
     IccBackend backend = IccBackend.defaultBackend,
   });
 }

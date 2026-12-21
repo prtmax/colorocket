@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.prtmax"
-version = "2.0.5"
+version = "2.1.1"
 
 repositories {
     mavenCentral()

@@ -254,6 +254,13 @@ final class NativeThermalOptions extends Struct {
 
   @Array(3)
   external Array<NativeThermal> thermal;
+
+  external Pointer<Uint8> lutBytes;
+
+  @Size()
+  external int lutLen;
+
+  external Pointer<Utf8> lutLabel;
 }
 
 // ---------------------------------------------------------------------------

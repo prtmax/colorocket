@@ -1540,11 +1540,24 @@ class NativeColorocketBackend implements ColorocketBackend {
     ThermalOptions? options,
     Uint8List? srcIcc,
     Uint8List? dstIcc,
+    Uint8List? lutBytes,
+    String? lutLabel,
     IccBackend backend = IccBackend.defaultBackend,
   }) {
     return using((arena) {
       final optPtr = arena<NativeThermalOptions>();
       _applyThermalOptions(arena, bindings, optPtr, options);
+      if (lutBytes != null && lutBytes.isNotEmpty) {
+        if (optPtr.ref.structSize < sizeOf<NativeThermalOptions>()) {
+          throw const ColorocketException(ColorocketErrorCode.config,
+              'In-memory LUTs require Colorocket 2.1.0 or later');
+        }
+        optPtr.ref.lutBytes = _copyBytes(arena, lutBytes);
+        optPtr.ref.lutLen = lutBytes.length;
+        if (lutLabel != null) {
+          optPtr.ref.lutLabel = lutLabel.toNativeUtf8(allocator: arena);
+        }
+      }
 
       final srcPtr = srcIcc != null && srcIcc.isNotEmpty
           ? _copyBytes(arena, srcIcc).cast<Void>()
