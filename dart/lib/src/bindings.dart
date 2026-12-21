@@ -441,12 +441,12 @@ typedef _ImgVerticalLineBeautifyDart = int Function(
 
 typedef _ImgSharpenUsmRgbaC = Int32 Function(Pointer<Uint8>, Uint32, Uint32,
     Double, Double, Uint32, Uint8, Pointer<Uint8>, Size);
-typedef _ImgSharpenUsmRgbaDart = int Function(Pointer<Uint8>, int, int, double,
-    double, int, int, Pointer<Uint8>, int);
-typedef _ImgSharpenLaplacian4RgbaC = Int32 Function(Pointer<Uint8>, Uint32,
-    Uint32, Int32, Int32, Pointer<Uint8>, Size);
-typedef _ImgSharpenLaplacian4RgbaDart = int Function(Pointer<Uint8>, int, int,
-    int, int, Pointer<Uint8>, int);
+typedef _ImgSharpenUsmRgbaDart = int Function(
+    Pointer<Uint8>, int, int, double, double, int, int, Pointer<Uint8>, int);
+typedef _ImgSharpenLaplacian4RgbaC = Int32 Function(
+    Pointer<Uint8>, Uint32, Uint32, Int32, Int32, Pointer<Uint8>, Size);
+typedef _ImgSharpenLaplacian4RgbaDart = int Function(
+    Pointer<Uint8>, int, int, int, int, Pointer<Uint8>, int);
 
 typedef _ImgCanvasGeometryC = Int32 Function(
   Pointer<NativeCanvasGeometryRequest>,
@@ -893,16 +893,16 @@ class ColorocketBindings {
           'colorocket_icc_cmy_to_srgb_preview',
         ),
         // General Image & Geometry (8)
-        imgRgbaToRgbWhite = library
-            .lookupFunction<_ImgRgbaToRgbWhiteC, _ImgRgbaToRgbWhiteDart>(
+        imgRgbaToRgbWhite =
+            library.lookupFunction<_ImgRgbaToRgbWhiteC, _ImgRgbaToRgbWhiteDart>(
           'colorocket_img_rgba_to_rgb_white',
         ),
         imgRgbToCmykPlanes = library
             .lookupFunction<_ImgRgbToCmykPlanesC, _ImgRgbToCmykPlanesDart>(
           'colorocket_img_rgb_to_cmyk_planes',
         ),
-        imgRgbToCmyPlanes = library
-            .lookupFunction<_ImgRgbToCmyPlanesC, _ImgRgbToCmyPlanesDart>(
+        imgRgbToCmyPlanes =
+            library.lookupFunction<_ImgRgbToCmyPlanesC, _ImgRgbToCmyPlanesDart>(
           'colorocket_img_rgb_to_cmy_planes',
         ),
         imgRgbToMonoDarkness = library
@@ -913,16 +913,8 @@ class ColorocketBindings {
             _ImgVerticalLineBeautifyC, _ImgVerticalLineBeautifyDart>(
           'colorocket_img_vertical_line_beautify',
         ),
-        imgSharpenUsmRgba = library.lookupFunction<
-            _ImgSharpenUsmRgbaC, _ImgSharpenUsmRgbaDart>(
-          'colorocket_img_sharpen_usm_rgba',
-        ),
-        imgSharpenLaplacian4Rgba = library.lookupFunction<
-            _ImgSharpenLaplacian4RgbaC, _ImgSharpenLaplacian4RgbaDart>(
-          'colorocket_img_sharpen_laplacian4_rgba',
-        ),
-        imgCanvasGeometry = library
-            .lookupFunction<_ImgCanvasGeometryC, _ImgCanvasGeometryDart>(
+        imgCanvasGeometry =
+            library.lookupFunction<_ImgCanvasGeometryC, _ImgCanvasGeometryDart>(
           'colorocket_img_canvas_geometry',
         ),
         imgExifOrientation = library
@@ -946,8 +938,8 @@ class ColorocketBindings {
             .lookupFunction<_HalftonePackBitsMsbC, _HalftonePackBitsMsbDart>(
           'colorocket_halftone_pack_bits_msb',
         ),
-        halftoneUnpackBitsMsb = library
-            .lookupFunction<_HalftoneUnpackBitsMsbC, _HalftoneUnpackBitsMsbDart>(
+        halftoneUnpackBitsMsb = library.lookupFunction<_HalftoneUnpackBitsMsbC,
+            _HalftoneUnpackBitsMsbDart>(
           'colorocket_halftone_unpack_bits_msb',
         ),
         // Print Compression Codecs (4)
@@ -1013,8 +1005,7 @@ class ColorocketBindings {
             library.lookupFunction<_ThermalDestroyC, _ThermalDestroyDart>(
           'colorocket_thermal_destroy',
         ),
-        thermalDestroyNative =
-            library.lookup<NativeFunction<_ThermalDestroyC>>(
+        thermalDestroyNative = library.lookup<NativeFunction<_ThermalDestroyC>>(
           'colorocket_thermal_destroy',
         ),
         thermalDescribe =
@@ -1065,8 +1056,15 @@ class ColorocketBindings {
   final _ImgRgbToCmyPlanesDart imgRgbToCmyPlanes;
   final _ImgRgbToMonoDarknessDart imgRgbToMonoDarkness;
   final _ImgVerticalLineBeautifyDart imgVerticalLineBeautify;
-  final _ImgSharpenUsmRgbaDart imgSharpenUsmRgba;
-  final _ImgSharpenLaplacian4RgbaDart imgSharpenLaplacian4Rgba;
+  late final _ImgSharpenUsmRgbaDart imgSharpenUsmRgba =
+      library.lookupFunction<_ImgSharpenUsmRgbaC, _ImgSharpenUsmRgbaDart>(
+    'colorocket_img_sharpen_usm_rgba',
+  );
+  late final _ImgSharpenLaplacian4RgbaDart imgSharpenLaplacian4Rgba =
+      library.lookupFunction<_ImgSharpenLaplacian4RgbaC,
+          _ImgSharpenLaplacian4RgbaDart>(
+    'colorocket_img_sharpen_laplacian4_rgba',
+  );
   final _ImgCanvasGeometryDart imgCanvasGeometry;
   final _ImgExifOrientationDart imgExifOrientation;
   final _ImgApplyOrientationDart imgApplyOrientation;

@@ -69,8 +69,10 @@ void main() {
         equals('https://cn.mirror.dev/releases'),
       );
       expect(ColorocketRegistry.resolveVariant(), equals('moxcms'));
-      expect(ColorocketRegistry.resolveVariant(variant: 'LCMS2'), equals('lcms2'));
-      expect(ColorocketRegistry.resolveVariant(variant: 'dual'), equals('dual'));
+      expect(
+          ColorocketRegistry.resolveVariant(variant: 'LCMS2'), equals('lcms2'));
+      expect(
+          ColorocketRegistry.resolveVariant(variant: 'dual'), equals('dual'));
       expect(
         () => ColorocketRegistry.resolveVariant(variant: 'unknown'),
         throwsArgumentError,
@@ -131,7 +133,8 @@ void main() {
   });
 
   group('color namespace (Sync & Async)', () {
-    test('cmyToSrgbPreviewSync and async fallback to 1-CMY when dstIcc is empty',
+    test(
+        'cmyToSrgbPreviewSync and async fallback to 1-CMY when dstIcc is empty',
         () async {
       final c = Uint8List.fromList([0, 255, 100, 50]);
       final m = Uint8List.fromList([0, 0, 150, 200]);
@@ -153,17 +156,28 @@ void main() {
       );
 
       expect(syncRes.method, equals('1-CMY'));
-      expect(syncRes.rgb, equals(Uint8List.fromList([
-        255, 255, 0,
-        0, 255, 255,
-        155, 105, 205,
-        205, 55, 0,
-      ])));
+      expect(
+          syncRes.rgb,
+          equals(Uint8List.fromList([
+            255,
+            255,
+            0,
+            0,
+            255,
+            255,
+            155,
+            105,
+            205,
+            205,
+            55,
+            0,
+          ])));
       expect(asyncRes.method, equals(syncRes.method));
       expect(asyncRes.rgb, equals(syncRes.rgb));
     });
 
-    test('probeProfileSync and async reject corrupt ICC bytes with ColorocketException',
+    test(
+        'probeProfileSync and async reject corrupt ICC bytes with ColorocketException',
         () async {
       final badIcc = Uint8List.fromList([1, 2, 3, 4, 5, 6, 7, 8]);
       expect(
@@ -294,10 +308,18 @@ void main() {
     test('rgbToCmykPlanesSync and async', () async {
       // Pure black (0,0,0), pure white (255,255,255), pure cyan (0,255,255), pure red (255,0,0)
       final rgb = Uint8List.fromList([
-        0, 0, 0,
-        255, 255, 255,
-        0, 255, 255,
-        255, 0, 0,
+        0,
+        0,
+        0,
+        255,
+        255,
+        255,
+        0,
+        255,
+        255,
+        255,
+        0,
+        0,
       ]);
       final syncPlanes = colorocket.image.rgbToCmykPlanesSync(rgb, 2, 2);
       final asyncPlanes = await colorocket.image.rgbToCmykPlanes(rgb, 2, 2);
@@ -341,34 +363,130 @@ void main() {
       expect(asyncMono, equals(syncMono));
     });
 
-    test('sharpenLaplacian4Rgba matches the reference impulse and preserves alpha',
-        () async {
+    test('sharpenLaplacian4Rgba matches the full reference impulse', () async {
       final input = Uint8List.fromList([
         ...Uint8List.fromList([100, 100, 100, 255]),
         ...Uint8List.fromList([100, 100, 100, 255]),
         ...Uint8List.fromList([100, 100, 100, 255]),
         ...Uint8List.fromList([100, 100, 100, 255]),
-        200, 100, 50, 77,
+        200,
+        100,
+        50,
+        77,
         ...Uint8List.fromList([100, 100, 100, 255]),
         ...Uint8List.fromList([100, 100, 100, 255]),
         ...Uint8List.fromList([100, 100, 100, 255]),
         ...Uint8List.fromList([100, 100, 100, 255]),
       ]);
       final syncOut = colorocket.image.sharpenLaplacian4RgbaSync(input, 3, 3);
-      final asyncOut = await colorocket.image.sharpenLaplacian4Rgba(input, 3, 3);
-      expect(syncOut, equals(asyncOut));
-      expect(syncOut.sublist(4, 8), equals([70, 100, 115, 255]));
-      expect(syncOut.sublist(16, 20), equals([255, 100, 0, 77]));
+      final asyncOut =
+          await colorocket.image.sharpenLaplacian4Rgba(input, 3, 3);
+      final expected = Uint8List.fromList([
+        100,
+        100,
+        100,
+        255,
+        70,
+        100,
+        115,
+        255,
+        100,
+        100,
+        100,
+        255,
+        70,
+        100,
+        115,
+        255,
+        255,
+        100,
+        0,
+        77,
+        70,
+        100,
+        115,
+        255,
+        100,
+        100,
+        100,
+        255,
+        70,
+        100,
+        115,
+        255,
+        100,
+        100,
+        100,
+        255,
+      ]);
+      expect(syncOut, equals(expected));
+      expect(asyncOut, equals(expected));
     });
 
-    test('sharpen APIs throw ColorocketException for invalid RGBA input', () {
+    test('USM sharpens edges in sync and async APIs and preserves alpha',
+        () async {
+      final input = Uint8List.fromList([
+        80,
+        80,
+        80,
+        10,
+        80,
+        80,
+        80,
+        20,
+        160,
+        160,
+        160,
+        30,
+        80,
+        80,
+        80,
+        40,
+        80,
+        80,
+        80,
+        50,
+        160,
+        160,
+        160,
+        60,
+        80,
+        80,
+        80,
+        70,
+        80,
+        80,
+        80,
+        80,
+        160,
+        160,
+        160,
+        90,
+      ]);
+      final syncOut = colorocket.image.sharpenUsmRgbaSync(input, 3, 3);
+      final asyncOut = await colorocket.image.sharpenUsmRgba(input, 3, 3);
+      expect(syncOut, isNot(equals(input)));
+      expect(asyncOut, equals(syncOut));
+      for (var index = 0; index < 9; index++) {
+        expect(syncOut[index * 4 + 3], equals(input[index * 4 + 3]));
+      }
+    });
+
+    test('sharpen APIs reject invalid lengths and async arguments', () async {
       expect(
         () => colorocket.image.sharpenLaplacian4RgbaSync(Uint8List(3), 1, 1),
         throwsA(isA<ColorocketException>()),
       );
       expect(
-        () => colorocket.image.sharpenUsmRgbaSync(
-            Uint8List(4), 1, 1, sigma: 0),
+        () => colorocket.image.sharpenUsmRgbaSync(Uint8List(3), 1, 1),
+        throwsA(isA<ColorocketException>()),
+      );
+      await expectLater(
+        colorocket.image.sharpenLaplacian4Rgba(Uint8List(3), 1, 1),
+        throwsA(isA<ColorocketException>()),
+      );
+      await expectLater(
+        colorocket.image.sharpenUsmRgba(Uint8List(4), 1, 1, sigma: 0),
         throwsA(isA<ColorocketException>()),
       );
     });
@@ -428,8 +546,24 @@ void main() {
 
       // 3x2 RGB8 image rotated 90 CW (orientation=6) -> 2x3
       final rgb = Uint8List.fromList([
-        1, 2, 3, 4, 5, 6, 7, 8, 9,
-        10, 11, 12, 13, 14, 15, 16, 17, 18,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
       ]);
       final rotSync = colorocket.image.applyOrientationSync(rgb, 3, 2, 6);
       final rotAsync = await colorocket.image.applyOrientation(rgb, 3, 2, 6);
@@ -540,7 +674,8 @@ void main() {
       expect(packedAsync.packedBits, equals(packedSync.packedBits));
 
       final unpackedSync = colorocket.halftone.unpackBitsMsbSync(packedSync, w);
-      final unpackedAsync = await colorocket.halftone.unpackBitsMsb(packedAsync, w);
+      final unpackedAsync =
+          await colorocket.halftone.unpackBitsMsb(packedAsync, w);
 
       expect(unpackedSync, equals(binary));
       expect(unpackedAsync, equals(binary));
@@ -615,7 +750,8 @@ void main() {
       const w = 4;
       const h = 3;
       final rgba = Uint8List.fromList(
-        List<int>.generate(w * h * 4, (i) => (i % 4 == 3) ? 255 : (i * 19) & 0xFF),
+        List<int>.generate(
+            w * h * 4, (i) => (i % 4 == 3) ? 255 : (i * 19) & 0xFF),
       );
 
       final syncYmc = colorocket.sublimation.encodeYmcSync(rgba, w, h);
@@ -629,7 +765,8 @@ void main() {
       expect(asyncYmc.c, equals(syncYmc.c));
     });
 
-    test('encodeKPlane, encodeOPlane, encodeSPlane, encodeWPlane (Sync & Async)',
+    test(
+        'encodeKPlane, encodeOPlane, encodeSPlane, encodeWPlane (Sync & Async)',
         () async {
       const w = 16;
       const h = 8;
@@ -698,7 +835,9 @@ void main() {
           lutLabel: 'A\u0000B',
         ),
         throwsA(isA<ColorocketException>().having(
-          (e) => e.code, 'code', ColorocketErrorCode.config,
+          (e) => e.code,
+          'code',
+          ColorocketErrorCode.config,
         )),
       );
     });
@@ -710,7 +849,9 @@ void main() {
           lutBytes: Uint8List.fromList([0xff]),
         ),
         throwsA(isA<ColorocketException>().having(
-          (e) => e.code, 'code', ColorocketErrorCode.config,
+          (e) => e.code,
+          'code',
+          ColorocketErrorCode.config,
         )),
       );
     });
