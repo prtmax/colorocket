@@ -341,6 +341,38 @@ void main() {
       expect(asyncMono, equals(syncMono));
     });
 
+    test('sharpenLaplacian4Rgba matches the reference impulse and preserves alpha',
+        () async {
+      final input = Uint8List.fromList([
+        ...Uint8List.fromList([100, 100, 100, 255]),
+        ...Uint8List.fromList([100, 100, 100, 255]),
+        ...Uint8List.fromList([100, 100, 100, 255]),
+        ...Uint8List.fromList([100, 100, 100, 255]),
+        200, 100, 50, 77,
+        ...Uint8List.fromList([100, 100, 100, 255]),
+        ...Uint8List.fromList([100, 100, 100, 255]),
+        ...Uint8List.fromList([100, 100, 100, 255]),
+        ...Uint8List.fromList([100, 100, 100, 255]),
+      ]);
+      final syncOut = colorocket.image.sharpenLaplacian4RgbaSync(input, 3, 3);
+      final asyncOut = await colorocket.image.sharpenLaplacian4Rgba(input, 3, 3);
+      expect(syncOut, equals(asyncOut));
+      expect(syncOut.sublist(4, 8), equals([70, 100, 115, 255]));
+      expect(syncOut.sublist(16, 20), equals([255, 100, 0, 77]));
+    });
+
+    test('sharpen APIs throw ColorocketException for invalid RGBA input', () {
+      expect(
+        () => colorocket.image.sharpenLaplacian4RgbaSync(Uint8List(3), 1, 1),
+        throwsA(isA<ColorocketException>()),
+      );
+      expect(
+        () => colorocket.image.sharpenUsmRgbaSync(
+            Uint8List(4), 1, 1, sigma: 0),
+        throwsA(isA<ColorocketException>()),
+      );
+    });
+
     test('verticalLineBeautifySync and async', () async {
       // 5x3 white image with a 1-px vertical black line at x=2
       const w = 5;
