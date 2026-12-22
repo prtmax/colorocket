@@ -1,18 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFrameworks>net8.0;netstandard2.0</TargetFrameworks>
-    <LangVersion>12.0</LangVersion>
-    <Nullable>enable</Nullable>
+    <TargetFrameworks>net45;netstandard2.0;net6.0</TargetFrameworks>
+    <LangVersion>7.3</LangVersion>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <PackageId>Colorocket</PackageId>
-    <Version>2.3.0</Version>
+    <Version>2.3.1</Version>
     <Authors>prtmax</Authors>
-    <Description>.NET P/Invoke SDK for colorocket v2.0 (ICC color, image processing, halftoning, T.82/LZO1X codecs, sublimation, and thermal rgb2cmy via libcolorocket).</Description>
+    <Description>.NET SDK for Colorocket (ICC color, image processing, halftoning, T.82/LZO1X codecs, dye-sublimation, and thermal rgb2cmy). Supports .NET Framework 4.5+, .NET Standard 2.0, and .NET 6+.</Description>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <RepositoryUrl>https://github.com/prtmax/colorocket</RepositoryUrl>
   </PropertyGroup>
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net45'">
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net45" Version="1.0.3" PrivateAssets="all" />
   </ItemGroup>
 </Project>

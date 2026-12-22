@@ -259,7 +259,7 @@ namespace Prtmax.Colorocket
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
         internal static extern int colorocket_icc_transform_rgba(
-            byte[]? srcIcc,
+            byte[] srcIcc,
             UIntPtr srcIccLen,
             byte[] dstIcc,
             UIntPtr dstIccLen,
@@ -274,7 +274,7 @@ namespace Prtmax.Colorocket
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
         internal static extern int colorocket_icc_cmy_to_srgb_preview(
-            byte[]? dstIcc,
+            byte[] dstIcc,
             UIntPtr dstIccLen,
             byte[] c,
             byte[] m,
@@ -284,7 +284,7 @@ namespace Prtmax.Colorocket
             int backend,
             byte[] rgbOut,
             UIntPtr rgbOutSize,
-            byte[]? methodBuf,
+            byte[] methodBuf,
             UIntPtr methodBufSize);
 
         // General Image & Geometry (8)
@@ -378,7 +378,7 @@ namespace Prtmax.Colorocket
             byte channels,
             byte threshold,
             uint rowOffset,
-            int[]? carryErrRow,
+            int[] carryErrRow,
             UIntPtr carryErrLen,
             byte[] bufOut,
             UIntPtr bufOutSize);
@@ -550,7 +550,7 @@ namespace Prtmax.Colorocket
             int h,
             byte[] rgbOut,
             UIntPtr rgbOutSize,
-            byte[]? methodBuf,
+            byte[] methodBuf,
             UIntPtr methodBufSize);
 
         [DllImport(LibName, CallingConvention = CallingConvention.Cdecl)]
@@ -570,15 +570,15 @@ namespace Prtmax.Colorocket
         {
             if (ptr == IntPtr.Zero)
                 return string.Empty;
-#if NETSTANDARD2_0
+#if NET6_0_OR_GREATER
+            return Marshal.PtrToStringUTF8(ptr) ?? string.Empty;
+#else
             int len = 0;
             while (Marshal.ReadByte(ptr, len) != 0) len++;
             if (len == 0) return string.Empty;
             var buf = new byte[len];
             Marshal.Copy(ptr, buf, 0, len);
             return Encoding.UTF8.GetString(buf);
-#else
-            return Marshal.PtrToStringUTF8(ptr) ?? string.Empty;
 #endif
         }
 
@@ -599,9 +599,9 @@ namespace Prtmax.Colorocket
             return len == 0 ? string.Empty : Encoding.UTF8.GetString(buf, 0, len);
         }
 
-        internal static IntPtr AllocUtf8(string? s)
+        internal static IntPtr AllocUtf8(string s)
         {
-            if (s is null) return IntPtr.Zero;
+            if (s == null) return IntPtr.Zero;
             var bytes = Encoding.UTF8.GetBytes(s);
             var ptr = Marshal.AllocHGlobal(bytes.Length + 1);
             Marshal.Copy(bytes, 0, ptr, bytes.Length);
@@ -615,7 +615,7 @@ namespace Prtmax.Colorocket
             {
                 int len = checked((int)buf.Len.ToUInt64());
                 if (buf.Data == IntPtr.Zero || len == 0)
-                    return Array.Empty<byte>();
+                    return new byte[0];
                 var managed = new byte[len];
                 Marshal.Copy(buf.Data, managed, 0, len);
                 return managed;
@@ -860,7 +860,7 @@ namespace Prtmax.Colorocket
         public bool? FitEnabled { get; set; }
         public FitBasis? FitBasis { get; set; }
         public bool? RotateLandscape { get; set; }
-        public byte[]? PaperRgb { get; set; }
+        public byte[] PaperRgb { get; set; }
 
         public bool? SharpenEnabled { get; set; }
         public int? SharpenRadius { get; set; }
@@ -868,17 +868,17 @@ namespace Prtmax.Colorocket
         public double? SharpenAmount { get; set; }
         public double? SharpenSigma { get; set; }
 
-        public string? SrcProfile { get; set; }
-        public string? DstProfile { get; set; }
+        public string SrcProfile { get; set; }
+        public string DstProfile { get; set; }
         public IccIntent? Intent { get; set; }
         public bool? BlackPointCompensation { get; set; }
         public bool? NoPrecalc { get; set; }
         public BlackMode? BlackMode { get; set; }
-        public double[]? BlackWeight { get; set; }
+        public double[] BlackWeight { get; set; }
 
         public bool? LutEnabled { get; set; }
-        public int[]? ChannelOrder { get; set; }
-        public string? LutFile { get; set; }
+        public int[] ChannelOrder { get; set; }
+        public string LutFile { get; set; }
 
         public NativeThermal[]? Thermal { get; set; }
 
@@ -908,12 +908,12 @@ namespace Prtmax.Colorocket
             if (SharpenAmount.HasValue) raw.SharpenAmount = SharpenAmount.Value;
             if (SharpenSigma.HasValue) raw.SharpenSigma = SharpenSigma.Value;
 
-            if (SrcProfile is not null)
+            if (SrcProfile != null)
             {
                 srcPtr = NativeMethods.AllocUtf8(SrcProfile);
                 raw.SrcProfile = srcPtr;
             }
-            if (DstProfile is not null)
+            if (DstProfile != null)
             {
                 dstPtr = NativeMethods.AllocUtf8(DstProfile);
                 raw.DstProfile = dstPtr;
@@ -936,7 +936,7 @@ namespace Prtmax.Colorocket
                 raw.ChannelOrder[1] = ChannelOrder[1];
                 raw.ChannelOrder[2] = ChannelOrder[2];
             }
-            if (LutFile is not null)
+            if (LutFile != null)
             {
                 lutPtr = NativeMethods.AllocUtf8(LutFile);
                 raw.LutFile = lutPtr;
@@ -959,8 +959,8 @@ namespace Prtmax.Colorocket
     {
         public string Version { get; set; } = ColorocketRegistry.DefaultVersion;
         public string Variant { get; set; } = ColorocketRegistry.DefaultVariant;
-        public string? Registry { get; set; }
-        public string? LibraryPath { get; set; }
+        public string Registry { get; set; }
+        public string LibraryPath { get; set; }
     }
 
     public static class ColorocketRegistry
@@ -970,42 +970,42 @@ namespace Prtmax.Colorocket
         public const string DefaultVersion = DefaultNativeVersion;
         public const string DefaultVariant = "moxcms";
 
-        public static string Resolve(string? registry = null)
+        public static string Resolve(string registry = null)
         {
             var baseUrl = string.IsNullOrWhiteSpace(registry)
                 ? Environment.GetEnvironmentVariable("COLOROCKET_REGISTRY")
                 : registry;
             if (string.IsNullOrWhiteSpace(baseUrl))
                 baseUrl = DefaultRegistry;
-            return baseUrl!.TrimEnd('/');
+            return baseUrl.TrimEnd('/');
         }
 
-        public static string ResolveVariant(string? variant = null)
+        public static string ResolveVariant(string variant = null)
         {
             var v = string.IsNullOrWhiteSpace(variant)
                 ? Environment.GetEnvironmentVariable("COLOROCKET_VARIANT")
                 : variant;
-            v = string.IsNullOrWhiteSpace(v) ? DefaultVariant : v!.Trim().ToLowerInvariant();
+            v = string.IsNullOrWhiteSpace(v) ? DefaultVariant : v.Trim().ToLowerInvariant();
             if (v != "moxcms" && v != "lcms2" && v != "dual")
                 throw new ArgumentException($"Unsupported COLOROCKET_VARIANT '{v}'. Expected moxcms, lcms2, or dual.", nameof(variant));
             return v;
         }
 
-        public static string ResolveVersion(string? version = null)
+        public static string ResolveVersion(string version = null)
         {
             var v = string.IsNullOrWhiteSpace(version)
                 ? Environment.GetEnvironmentVariable("COLOROCKET_NATIVE_VERSION")
                 : version;
-            v = string.IsNullOrWhiteSpace(v) ? DefaultNativeVersion : v!.Trim();
+            v = string.IsNullOrWhiteSpace(v) ? DefaultNativeVersion : v.Trim();
             return v.StartsWith("v", StringComparison.OrdinalIgnoreCase) ? v.Substring(1) : v;
         }
 
         public static string ArtifactUrl(
-            string? version,
+            string version,
             string platform,
             string arch,
-            string? variant = null,
-            string? registry = null)
+            string variant = null,
+            string registry = null)
         {
             var ver = ResolveVersion(version);
             var resolvedVariant = ResolveVariant(variant);
@@ -1019,8 +1019,13 @@ namespace Prtmax.Colorocket
     public sealed class Colorocket
     {
         private static readonly object ResolverLock = new object();
+        private static string _configuredLibraryPath;
+#if NET6_0_OR_GREATER
         private static bool _resolverInstalled;
-        private static string? _configuredLibraryPath;
+#else
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        private static extern IntPtr LoadLibrary(string lpFileName);
+#endif
 
         public ColorocketConfig Config { get; }
         public ColorNamespace Color { get; } = new ColorNamespace();
@@ -1035,7 +1040,7 @@ namespace Prtmax.Colorocket
             Config = config;
         }
 
-        public static Colorocket Open(ColorocketConfig? config = null)
+        public static Colorocket Open(ColorocketConfig config = null)
         {
             var cfg = config ?? new ColorocketConfig();
             ConfigureNativeResolver(cfg);
@@ -1044,23 +1049,32 @@ namespace Prtmax.Colorocket
 
         private static void ConfigureNativeResolver(ColorocketConfig cfg)
         {
-#if !NETSTANDARD2_0
             lock (ResolverLock)
             {
                 if (!string.IsNullOrWhiteSpace(cfg.LibraryPath))
                 {
                     _configuredLibraryPath = cfg.LibraryPath;
                 }
+#if NET6_0_OR_GREATER
                 if (!_resolverInstalled)
                 {
                     NativeLibrary.SetDllImportResolver(typeof(Colorocket).Assembly, ResolveNativeLibrary);
                     _resolverInstalled = true;
                 }
-            }
+#else
+                var explicitPath = _configuredLibraryPath
+                    ?? Environment.GetEnvironmentVariable("COLOROCKET_LIB_PATH");
+                if (!string.IsNullOrWhiteSpace(explicitPath)
+                    && File.Exists(explicitPath)
+                    && Environment.OSVersion.Platform == PlatformID.Win32NT)
+                {
+                    LoadLibrary(explicitPath);
+                }
 #endif
+            }
         }
 
-#if !NETSTANDARD2_0
+#if NET6_0_OR_GREATER
         private static IntPtr ResolveNativeLibrary(string libraryName, Assembly assembly, DllImportSearchPath? searchPath)
         {
             if (!string.Equals(libraryName, NativeMethods.LibName, StringComparison.Ordinal))
@@ -1111,7 +1125,7 @@ namespace Prtmax.Colorocket
         }
 
         public byte[] IccTransformRgba(
-            byte[]? srcIcc,
+            byte[] srcIcc,
             byte[] dstIcc,
             byte[] rgbaIn,
             uint width,
@@ -1139,7 +1153,7 @@ namespace Prtmax.Colorocket
         }
 
         public PreviewImage CmyToSrgbPreview(
-            byte[]? dstIcc,
+            byte[] dstIcc,
             byte[] c,
             byte[] m,
             byte[] y,
@@ -1318,7 +1332,7 @@ namespace Prtmax.Colorocket
             byte channels,
             byte threshold = 128,
             uint rowOffset = 0,
-            int[]? carryErrRow = null)
+            int[] carryErrRow = null)
         {
             int totalRows = checked((int)rows + (hasNextRow ? 1 : 0));
             var output = new byte[checked(totalRows * (int)width * channels)];
@@ -1511,15 +1525,15 @@ namespace Prtmax.Colorocket
     public sealed class ThermalNamespace
     {
         public ColorocketThermalEngine CreateEngine(
-            ThermalOptions? options = null,
-            byte[]? srcIcc = null,
-            byte[]? dstIcc = null,
+            ThermalOptions options = null,
+            byte[] srcIcc = null,
+            byte[] dstIcc = null,
             IccBackend backend = IccBackend.Default)
         {
             return new ColorocketThermalEngine(options, srcIcc, dstIcc, backend);
         }
 
-        public ThermalOutput Convert(ThermalOptions? options, byte[] rgb, int width, int height)
+        public ThermalOutput Convert(ThermalOptions options, byte[] rgb, int width, int height)
         {
             var opts = options ?? new ThermalOptions();
             var raw = opts.ToNative(out var srcStr, out var dstStr, out var lutStr);
@@ -1553,9 +1567,9 @@ namespace Prtmax.Colorocket
         private IntPtr _handle;
 
         public ColorocketThermalEngine(
-            ThermalOptions? options = null,
-            byte[]? srcIcc = null,
-            byte[]? dstIcc = null,
+            ThermalOptions options = null,
+            byte[] srcIcc = null,
+            byte[] dstIcc = null,
             IccBackend backend = IccBackend.Default)
         {
             var opts = options ?? new ThermalOptions();

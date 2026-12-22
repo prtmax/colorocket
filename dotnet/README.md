@@ -19,10 +19,12 @@ High-performance .NET and C# SDK for print color management, image processing, h
 
 | Platform | Architectures | Runtime Mode | Capabilities & Integration |
 |---|---|---|---|
-| **Windows** | `x86_64`, `x86`, `aarch64` | Native (`P/Invoke`) | Targets `net8.0` & `netstandard2.0`, custom `NativeLibrary.SetDllImportResolver` on .NET 8+, `IDisposable` `ColorocketThermalEngine` |
-| **Linux** | `x86_64`, `aarch64`, `armv7` | Native (`P/Invoke`) | Targets `net8.0` & `netstandard2.0`, `COLOROCKET_LIB_PATH` / system loader resolution |
-| **macOS** | `arm64`, `x86_64` (Universal) | Native (`P/Invoke`) | Targets `net8.0` & `netstandard2.0`, Universal `libcolorocket.dylib` |
+| **Windows** | `x86_64`, `x86`, `aarch64` | Native (`P/Invoke`) | Targets `net45` (.NET Framework 4.5–4.8.1, VS 2012–2022), `netstandard2.0`, and `net6.0` (.NET 6–10); custom `NativeLibrary.SetDllImportResolver` on .NET 6+ and Win32 `LoadLibraryW` preload on .NET Framework 4.5+ |
+| **Linux** | `x86_64`, `aarch64`, `armv7` | Native (`P/Invoke`) | Targets `netstandard2.0` & `net6.0` (.NET 6–10), `COLOROCKET_LIB_PATH` / system loader resolution |
+| **macOS** | `arm64`, `x86_64` (Universal) | Native (`P/Invoke`) | Targets `netstandard2.0` & `net6.0` (.NET 6–10), Universal `libcolorocket.dylib` |
 | **Blazor WebAssembly** | `browser-wasm` | WebAssembly (`IColorocketWasmBridge`) | Bridge interface for binding `colorocket_wasm.wasm` via `[JSImport]` / `IJSInProcessRuntime` |
+
+Source code targets **C# 7.3**, compatible with **Visual Studio 2017 (15.7+), Visual Studio 2019, and Visual Studio 2022+**.
 
 ## Installation
 
