@@ -21,7 +21,7 @@
 #  endif
 #endif
 
-#define COLOROCKET_VERSION_STRING "2.1.1"
+#define COLOROCKET_VERSION_STRING "2.2.0"
 #define COLOROCKET_THERMAL_OPTIONS_MIN_SIZE (offsetof(colorocket_thermal_options, abi_version) + sizeof(uint32_t))
 
 
@@ -528,6 +528,43 @@ int32_t colorocket_img_vertical_line_beautify(const uint8_t *rgba_in,
                                               uint32_t height,
                                               uint8_t *rgba_out,
                                               size_t rgba_out_size);
+
+// Apply separable Gaussian Unsharp Mask (USM) to an RGBA8 image.
+//
+// `radius == 0` selects the automatic radius `ceil(3 * sigma)`.
+// The alpha channel is preserved byte-for-byte.
+//
+// # Safety
+// `rgba_in` must point to `width * height * 4` readable bytes and `rgba_out`
+// must point to at least that many writable bytes.
+COLOROCKET_API
+int32_t colorocket_img_sharpen_usm_rgba(const uint8_t *rgba_in,
+                                        uint32_t width,
+                                        uint32_t height,
+                                        double amount,
+                                        double sigma,
+                                        uint32_t radius,
+                                        uint8_t threshold,
+                                        uint8_t *rgba_out,
+                                        size_t rgba_out_size);
+
+// Apply a 3x3 4-neighbor fixed-point Q15 Laplacian sharpen kernel to an RGBA8 image.
+//
+// Pass `center_q15 == 0 && neighbor_q15 == 0` to use the H20/SanZang defaults
+// (`center_q15 = 72094`, `neighbor_q15 = -9831`). The alpha channel is preserved
+// byte-for-byte.
+//
+// # Safety
+// `rgba_in` must point to `width * height * 4` readable bytes and `rgba_out`
+// must point to at least that many writable bytes.
+COLOROCKET_API
+int32_t colorocket_img_sharpen_laplacian4_rgba(const uint8_t *rgba_in,
+                                               uint32_t width,
+                                               uint32_t height,
+                                               int32_t center_q15,
+                                               int32_t neighbor_q15,
+                                               uint8_t *rgba_out,
+                                               size_t rgba_out_size);
 
 // Compute N-up and borderless/bordered print canvas geometry.
 //
