@@ -83,25 +83,25 @@ void main() {
       expect(
         ColorocketRegistry.wasmUrl(
           registry: 'https://cdn.example.com/dl',
-          version: 'v2.1.1',
+          version: 'v2.2.0',
         ),
-        equals('https://cdn.example.com/dl/v2.1.1/colorocket_wasm.wasm'),
+        equals('https://cdn.example.com/dl/v2.2.0/colorocket_wasm.wasm'),
       );
       expect(
         ColorocketRegistry.releaseArchiveName(
           targetTriple: 'linux-x86_64',
-          version: '2.1.1',
+          version: '2.2.0',
           variant: 'moxcms',
         ),
-        equals('colorocket-v2.1.1-linux-x86_64-moxcms.tar.gz'),
+        equals('colorocket-v2.2.0-linux-x86_64-moxcms.tar.gz'),
       );
       expect(
         ColorocketRegistry.releaseArchiveName(
           targetTriple: 'windows-x86_64',
-          version: '2.1.1',
+          version: '2.2.0',
           variant: 'dual',
         ),
-        equals('colorocket-v2.1.1-windows-x86_64-dual.zip'),
+        equals('colorocket-v2.2.0-windows-x86_64-dual.zip'),
       );
 
       final candidates = ColorocketRegistry.candidateLibraryPaths(
@@ -125,10 +125,10 @@ void main() {
       );
     });
 
-    test('opened handle reports version 2.1.1 and moduleDir', () {
-      expect(colorocket.version, equals('2.1.1'));
+    test('opened handle reports version 2.2.0 and moduleDir', () {
+      expect(colorocket.version, equals('2.2.0'));
       expect(colorocket.moduleDir, isNotEmpty);
-      expect(colorocket.config.version, equals('2.1.1'));
+      expect(colorocket.config.version, equals('2.2.0'));
     });
   });
 

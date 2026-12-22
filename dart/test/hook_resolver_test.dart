@@ -30,43 +30,43 @@ void main() {
       final linuxX64 =
           ColorocketTargetSpec.forTarget(OS.linux, Architecture.x64)!;
       expect(
-        linuxX64.archiveName(version: '2.1.1', variant: 'moxcms'),
-        equals('colorocket-v2.1.1-linux-x86_64-moxcms.tar.gz'),
+        linuxX64.archiveName(version: '2.2.0', variant: 'moxcms'),
+        equals('colorocket-v2.2.0-linux-x86_64-moxcms.tar.gz'),
       );
       expect(
-        linuxX64.archiveName(version: '2.1.1', variant: 'lcms2'),
-        equals('colorocket-v2.1.1-linux-x86_64-lcms2.tar.gz'),
+        linuxX64.archiveName(version: '2.2.0', variant: 'lcms2'),
+        equals('colorocket-v2.2.0-linux-x86_64-lcms2.tar.gz'),
       );
       expect(
-        linuxX64.archiveName(version: '2.1.1', variant: 'dual'),
-        equals('colorocket-v2.1.1-linux-x86_64-dual.tar.gz'),
+        linuxX64.archiveName(version: '2.2.0', variant: 'dual'),
+        equals('colorocket-v2.2.0-linux-x86_64-dual.tar.gz'),
       );
 
       final winX64 =
           ColorocketTargetSpec.forTarget(OS.windows, Architecture.x64)!;
       expect(
-        winX64.archiveName(version: '2.1.1', variant: 'moxcms'),
-        equals('colorocket-v2.1.1-windows-x86_64-moxcms.zip'),
+        winX64.archiveName(version: '2.2.0', variant: 'moxcms'),
+        equals('colorocket-v2.2.0-windows-x86_64-moxcms.zip'),
       );
       final winX86 =
           ColorocketTargetSpec.forTarget(OS.windows, Architecture.ia32)!;
       expect(
-        winX86.archiveName(version: '2.1.1', variant: 'dual'),
-        equals('colorocket-v2.1.1-windows-x86-dual.zip'),
+        winX86.archiveName(version: '2.2.0', variant: 'dual'),
+        equals('colorocket-v2.2.0-windows-x86-dual.zip'),
       );
 
       final androidArm64 =
           ColorocketTargetSpec.forTarget(OS.android, Architecture.arm64)!;
       expect(
-        androidArm64.archiveName(version: '2.1.1', variant: 'moxcms'),
-        equals('colorocket-v2.1.1-android-arm64-v8a-moxcms.tar.gz'),
+        androidArm64.archiveName(version: '2.2.0', variant: 'moxcms'),
+        equals('colorocket-v2.2.0-android-arm64-v8a-moxcms.tar.gz'),
       );
 
       final macArm64 =
           ColorocketTargetSpec.forTarget(OS.macOS, Architecture.arm64)!;
       expect(
-        macArm64.archiveName(version: '2.1.1', variant: 'moxcms'),
-        equals('colorocket-v2.1.1-macos-universal-moxcms.tar.gz'),
+        macArm64.archiveName(version: '2.2.0', variant: 'moxcms'),
+        equals('colorocket-v2.2.0-macos-universal-moxcms.tar.gz'),
       );
 
       final iosDevice = ColorocketTargetSpec.forTarget(
@@ -78,15 +78,15 @@ void main() {
       expect(iosDevice.appleSdk, equals('iphoneos'));
       expect(iosDevice.appleSlice, equals('ios-arm64'));
       expect(
-        iosDevice.archiveName(version: '2.1.1', variant: 'moxcms'),
+        iosDevice.archiveName(version: '2.2.0', variant: 'moxcms'),
         equals('Colorocket.xcframework.zip'),
       );
       expect(
-        iosDevice.archiveName(version: '2.1.1', variant: 'lcms2'),
+        iosDevice.archiveName(version: '2.2.0', variant: 'lcms2'),
         equals('Colorocket-lcms2.xcframework.zip'),
       );
       expect(
-        iosDevice.archiveName(version: '2.1.1', variant: 'dual'),
+        iosDevice.archiveName(version: '2.2.0', variant: 'dual'),
         equals('Colorocket-dual.xcframework.zip'),
       );
 
@@ -142,12 +142,12 @@ void main() {
     test('downloads, verifies SHA256SUMS, caches, and hits cache offline',
         () async {
       final payload = Uint8List.fromList(utf8.encode('FAKE_ELF_MOXCMS_V2'));
-      const asset = 'colorocket-v2.1.1-linux-x86_64-moxcms.tar.gz';
+      const asset = 'colorocket-v2.2.0-linux-x86_64-moxcms.tar.gz';
       final tarGz = _buildTarGz('lib/libcolorocket.so', payload);
       final hash = _sha256Hex(tarGz);
 
-      routes['/v2.1.1/$asset'] = tarGz;
-      routes['/v2.1.1/SHA256SUMS'] =
+      routes['/v2.2.0/$asset'] = tarGz;
+      routes['/v2.2.0/SHA256SUMS'] =
           Uint8List.fromList(utf8.encode('$hash  $asset\n'));
 
       final cacheDir = p.join(tempDir.path, 'cache');
@@ -186,12 +186,12 @@ void main() {
     test('rejects tampered archive hash with ChecksumMismatchException',
         () async {
       final payload = Uint8List.fromList(utf8.encode('TAMPERED_BINARY'));
-      const asset = 'colorocket-v2.1.1-linux-x86_64-moxcms.tar.gz';
+      const asset = 'colorocket-v2.2.0-linux-x86_64-moxcms.tar.gz';
       final tarGz = _buildTarGz('lib/libcolorocket.so', payload);
       final wrongHash = '0' * 64;
 
-      routes['/v2.1.1/$asset'] = tarGz;
-      routes['/v2.1.1/SHA256SUMS'] =
+      routes['/v2.2.0/$asset'] = tarGz;
+      routes['/v2.2.0/SHA256SUMS'] =
           Uint8List.fromList(utf8.encode('$wrongHash  $asset\n'));
 
       final target = ColorocketTargetSpec.forTarget(OS.linux, Architecture.x64)!;
@@ -214,18 +214,18 @@ void main() {
       final lcmsPayload = Uint8List.fromList(utf8.encode('BIN_LCMS2'));
       final dualPayload = Uint8List.fromList(utf8.encode('BIN_DUAL'));
 
-      const aMox = 'colorocket-v2.1.1-windows-x86_64-moxcms.zip';
-      const aLcms = 'colorocket-v2.1.1-windows-x86_64-lcms2.zip';
-      const aDual = 'colorocket-v2.1.1-windows-x86_64-dual.zip';
+      const aMox = 'colorocket-v2.2.0-windows-x86_64-moxcms.zip';
+      const aLcms = 'colorocket-v2.2.0-windows-x86_64-lcms2.zip';
+      const aDual = 'colorocket-v2.2.0-windows-x86_64-dual.zip';
 
       final zMox = _buildZip('bin/colorocket.dll', moxPayload);
       final zLcms = _buildZip('bin/colorocket.dll', lcmsPayload);
       final zDual = _buildZip('bin/colorocket.dll', dualPayload);
 
-      routes['/v2.1.1/$aMox'] = zMox;
-      routes['/v2.1.1/$aLcms'] = zLcms;
-      routes['/v2.1.1/$aDual'] = zDual;
-      routes['/v2.1.1/SHA256SUMS'] = Uint8List.fromList(utf8.encode(
+      routes['/v2.2.0/$aMox'] = zMox;
+      routes['/v2.2.0/$aLcms'] = zLcms;
+      routes['/v2.2.0/$aDual'] = zDual;
+      routes['/v2.2.0/SHA256SUMS'] = Uint8List.fromList(utf8.encode(
         '${_sha256Hex(zMox)}  $aMox\n'
         '${_sha256Hex(zLcms)}  $aLcms\n'
         '${_sha256Hex(zDual)}  $aDual\n',
@@ -294,8 +294,8 @@ void main() {
         'Colorocket.xcframework/ios-arm64/libcolorocket.a',
         staticBytes,
       );
-      routes['/v2.1.1/$asset'] = zipBytes;
-      routes['/v2.1.1/SHA256SUMS'] = Uint8List.fromList(
+      routes['/v2.2.0/$asset'] = zipBytes;
+      routes['/v2.2.0/SHA256SUMS'] = Uint8List.fromList(
         utf8.encode('${_sha256Hex(zipBytes)}  $asset\n'),
       );
 
