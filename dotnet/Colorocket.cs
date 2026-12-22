@@ -895,7 +895,7 @@ namespace Prtmax.Colorocket
             if (FitEnabled.HasValue) raw.FitEnabled = FitEnabled.Value ? 1 : 0;
             if (FitBasis.HasValue) raw.FitBasis = (int)FitBasis.Value;
             if (RotateLandscape.HasValue) raw.RotateLandscape = RotateLandscape.Value ? 1 : 0;
-            if (PaperRgb is { Length: 3 })
+            if (PaperRgb != null && PaperRgb.Length == 3)
             {
                 raw.PaperRgb[0] = PaperRgb[0];
                 raw.PaperRgb[1] = PaperRgb[1];
@@ -922,7 +922,7 @@ namespace Prtmax.Colorocket
             if (BlackPointCompensation.HasValue) raw.BlackPointCompensation = BlackPointCompensation.Value ? 1 : 0;
             if (NoPrecalc.HasValue) raw.NoPrecalc = NoPrecalc.Value ? 1 : 0;
             if (BlackMode.HasValue) raw.BlackMode = (int)BlackMode.Value;
-            if (BlackWeight is { Length: 3 })
+            if (BlackWeight != null && BlackWeight.Length == 3)
             {
                 raw.BlackWeight[0] = BlackWeight[0];
                 raw.BlackWeight[1] = BlackWeight[1];
@@ -930,7 +930,7 @@ namespace Prtmax.Colorocket
             }
 
             if (LutEnabled.HasValue) raw.LutEnabled = LutEnabled.Value ? 1 : 0;
-            if (ChannelOrder is { Length: 3 })
+            if (ChannelOrder != null && ChannelOrder.Length == 3)
             {
                 raw.ChannelOrder[0] = ChannelOrder[0];
                 raw.ChannelOrder[1] = ChannelOrder[1];
@@ -942,7 +942,7 @@ namespace Prtmax.Colorocket
                 raw.LutFile = lutPtr;
             }
 
-            if (Thermal is { Length: 3 })
+            if (Thermal != null && Thermal.Length == 3)
             {
                 raw.Thermal0 = Thermal[0];
                 raw.Thermal1 = Thermal[1];
@@ -1580,12 +1580,12 @@ namespace Prtmax.Colorocket
             {
                 IntPtr srcPtr = IntPtr.Zero;
                 IntPtr dstPtr = IntPtr.Zero;
-                if (srcIcc is { Length: > 0 })
+                if (srcIcc != null && srcIcc.Length > 0)
                 {
                     srcPin = GCHandle.Alloc(srcIcc, GCHandleType.Pinned);
                     srcPtr = srcPin.AddrOfPinnedObject();
                 }
-                if (dstIcc is { Length: > 0 })
+                if (dstIcc != null && dstIcc.Length > 0)
                 {
                     dstPin = GCHandle.Alloc(dstIcc, GCHandleType.Pinned);
                     dstPtr = dstPin.AddrOfPinnedObject();
