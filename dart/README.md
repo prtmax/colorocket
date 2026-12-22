@@ -11,7 +11,7 @@ High-performance Dart and Flutter SDK for print color management, image processi
 | **`color`** | ICC profile inspection (`probeProfile`), RGBA8 ICC color transforms with Black Point Compensation (`iccTransformRgba`), reverse CMY-to-sRGB proofing (`cmyToSrgbPreview`) |
 | **`image`** | Alpha compositing onto white (`rgbaToRgbWhite`), RGB-to-CMYK/CMY/monochrome splitting, vertical black-line beautification, N-up print canvas geometry, EXIF orientation extraction & rotation |
 | **`halftone`** | 7 dithering algorithms (full-frame `dither` & streaming strip `ditherStrip`), MSB-first 1-bit packing & unpacking (`packBitsMsb`, `unpackBitsMsb`) |
-| **`codec`** | ITU-T T.82 (JBIG-1) band encode/decode (`t82EncodeBand`, `t82DecodeBand`), LZO1X compress/decompress (`lzo1xCompress`, `lzo1xDecompress`) |
+| **`codec`** | RGBA8 JPEG encoding (`encodeJpegRgba`), ITU-T T.82 (JBIG-1) band encode/decode (`t82EncodeBand`, `t82DecodeBand`), LZO1X compress/decompress (`lzo1xCompress`, `lzo1xDecompress`) |
 | **`sublimation`** | Dye-sublimation Y/M/C column-major planes and K/O/S/W ribbon plane encoders (`encodeYmc`, `encodeKPlane`, `encodeOPlane`, `encodeSPlane`, `encodeWPlane`) |
 | **`thermal`** | End-to-end `rgb2cmy` thermal print pipeline (geometry fit, unsharp mask, ICC, LUT linearization, 7-tap thermal history) & reverse sRGB preview (`createEngine`) |
 
@@ -140,6 +140,18 @@ final unpacked = sdk.halftone.unpackBitsMsbSync(plane, width);
 ```
 
 ### 4. Codec (`sdk.codec`)
+
+JPEG encoding accepts `width * height * 4` tightly packed RGBA8 bytes and ignores alpha. Dimensions must be 1–65535 and quality must be 1–100. The default uses 4:4:4 chroma and optimized Huffman tables. Use `encodeJpegRgbaSync` for synchronous calls.
+
+```dart
+final jpeg = await sdk.codec.encodeJpegRgba(
+  rgba: rgba,
+  width: width,
+  height: height,
+  quality: 85,
+  chroma: JpegChromaSubsampling.yuv420,
+);
+```
 
 ```dart
 // ITU-T T.82 (JBIG-1) band encode & decode

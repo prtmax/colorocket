@@ -4,7 +4,7 @@ import 'dart:typed_data';
 const int colorocketAbiVersion = 2;
 
 /// SDK version string.
-const String colorocketSdkVersion = '2.2.0';
+const String colorocketSdkVersion = '2.3.0';
 
 /// Maximum number of inline N-up slot rectangles in [CanvasGeometry].
 const int colorocketMaxNupSlots = 64;
@@ -39,6 +39,15 @@ class ColorocketException implements Exception {
 
   @override
   String toString() => 'ColorocketException(${code.name}, code=${code.value}): $message';
+}
+
+/// JPEG chroma resolution matching `COLOROCKET_JPEG_CHROMA_*`.
+enum JpegChromaSubsampling {
+  yuv444(0),
+  yuv420(1);
+
+  const JpegChromaSubsampling(this.value);
+  final int value;
 }
 
 /// Input pixel layout matching `COLOROCKET_PIXEL_*`.

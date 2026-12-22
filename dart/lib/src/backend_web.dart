@@ -527,6 +527,25 @@ class WebColorocketBackend implements ColorocketBackend {
 
   // ---- codec ----
   @override
+  Uint8List encodeJpegRgbaSync(Uint8List rgba, int width, int height,
+          int quality, JpegChromaSubsampling chroma, bool optimizeHuffman) =>
+      _wrapWasm(
+        () => _callUint8List(_wasm, 'encodeJpegRgba', <JSAny?>[
+          rgba.toJS,
+          width.toJS,
+          height.toJS,
+          quality.toJS,
+          chroma.value.toJS,
+          optimizeHuffman.toJS,
+        ]),
+      );
+
+  @override
+  Future<Uint8List> encodeJpegRgba(Uint8List rgba, int width, int height,
+          int quality, JpegChromaSubsampling chroma, bool optimizeHuffman) async =>
+      encodeJpegRgbaSync(rgba, width, height, quality, chroma, optimizeHuffman);
+
+  @override
   Uint8List t82EncodeBandSync({
     required Uint8List packedBits,
     required int alignedWidth,

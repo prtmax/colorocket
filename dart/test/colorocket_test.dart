@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:colorocket/colorocket.dart';
+import 'package:crypto/crypto.dart';
 import 'package:test/test.dart';
 
 /// Builds a minimal little-endian TIFF buffer containing an EXIF Orientation tag.
@@ -83,25 +84,25 @@ void main() {
       expect(
         ColorocketRegistry.wasmUrl(
           registry: 'https://cdn.example.com/dl',
-          version: 'v2.2.0',
+          version: 'v2.3.0',
         ),
-        equals('https://cdn.example.com/dl/v2.2.0/colorocket_wasm.wasm'),
+        equals('https://cdn.example.com/dl/v2.3.0/colorocket_wasm.wasm'),
       );
       expect(
         ColorocketRegistry.releaseArchiveName(
           targetTriple: 'linux-x86_64',
-          version: '2.2.0',
+          version: '2.3.0',
           variant: 'moxcms',
         ),
-        equals('colorocket-v2.2.0-linux-x86_64-moxcms.tar.gz'),
+        equals('colorocket-v2.3.0-linux-x86_64-moxcms.tar.gz'),
       );
       expect(
         ColorocketRegistry.releaseArchiveName(
           targetTriple: 'windows-x86_64',
-          version: '2.2.0',
+          version: '2.3.0',
           variant: 'dual',
         ),
-        equals('colorocket-v2.2.0-windows-x86_64-dual.zip'),
+        equals('colorocket-v2.3.0-windows-x86_64-dual.zip'),
       );
 
       final candidates = ColorocketRegistry.candidateLibraryPaths(
@@ -125,10 +126,10 @@ void main() {
       );
     });
 
-    test('opened handle reports version 2.2.0 and moduleDir', () {
-      expect(colorocket.version, equals('2.2.0'));
+    test('opened handle reports version 2.3.0 and moduleDir', () {
+      expect(colorocket.version, equals('2.3.0'));
       expect(colorocket.moduleDir, isNotEmpty);
-      expect(colorocket.config.version, equals('2.2.0'));
+      expect(colorocket.config.version, equals('2.3.0'));
     });
   });
 
@@ -683,6 +684,62 @@ void main() {
   });
 
   group('codec namespace (Sync & Async)', () {
+    test('JPEG matches the engine for both chroma and Huffman modes', () async {
+      final rgba = Uint8List.fromList(
+          List.generate(17 * 9 * 4, (index) => (index * 37) % 256));
+      const hashes = {
+        (JpegChromaSubsampling.yuv444, true):
+            '27e8b9a168dd711d716bbbd6d3362179dc52a4423c730ca47845648f23ea776c',
+        (JpegChromaSubsampling.yuv444, false):
+            'ced69aeeb764b21fcc51a4e11825705b8615dd0dbfa2e22d2b86f14ac798afa5',
+        (JpegChromaSubsampling.yuv420, true):
+            '1be40d7851e9763b8feeafb16b13c74bce7bb625a16cf94867a05b1371735647',
+        (JpegChromaSubsampling.yuv420, false):
+            '0749de69a9d82f87ea497b3d55f328ab910fe72c86b5ed42e477b62c45d0e733',
+      };
+      final defaults = colorocket.codec.encodeJpegRgbaSync(
+          rgba: rgba, width: 17, height: 9, quality: 90);
+      expect(sha256.convert(defaults).toString(), hashes.values.first);
+      for (final (chroma, optimize) in hashes.keys) {
+        final sync = colorocket.codec.encodeJpegRgbaSync(
+          rgba: rgba,
+          width: 17,
+          height: 9,
+          quality: 90,
+          chroma: chroma,
+          optimizeHuffman: optimize,
+        );
+        final asyncBytes = await colorocket.codec.encodeJpegRgba(
+          rgba: rgba,
+          width: 17,
+          height: 9,
+          quality: 90,
+          chroma: chroma,
+          optimizeHuffman: optimize,
+        );
+        expect(sha256.convert(sync).toString(), hashes[(chroma, optimize)]);
+        expect(asyncBytes, sync);
+      }
+    });
+
+    test('JPEG rejects invalid inputs before integer narrowing', () async {
+      final invalid = throwsA(isA<ColorocketException>()
+          .having((error) => error.code, 'code', ColorocketErrorCode.arg));
+      for (final (width, height, quality) in [
+        (0, 1, 80), (1, 0, 80), (65536, 1, 80), (1, 65536, 80),
+        (4294967297, 1, 80), (1, 1, 0), (1, 1, 101), (1, 1, 257), (2, 1, 80),
+      ]) {
+        expect(
+            () => colorocket.codec.encodeJpegRgbaSync(
+                rgba: Uint8List(4), width: width, height: height, quality: quality),
+            invalid);
+        await expectLater(
+            colorocket.codec.encodeJpegRgba(
+                rgba: Uint8List(4), width: width, height: height, quality: quality),
+            invalid);
+      }
+    });
+
     test('T.82 (JBIG-1) encode/decode roundtrip (Sync & Async)', () async {
       const w = 64;
       const rows = 16;

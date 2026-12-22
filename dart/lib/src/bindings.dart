@@ -568,7 +568,15 @@ typedef _HalftoneUnpackBitsMsbDart = int Function(
   int,
 );
 
-// Print Compression Codecs (4)
+// Print Compression Codecs (5)
+const int COLOROCKET_JPEG_CHROMA_444 = 0;
+const int COLOROCKET_JPEG_CHROMA_420 = 1;
+
+typedef _CodecJpegEncodeRgbaC = Int32 Function(Pointer<Uint8>, Size, Uint32,
+    Uint32, Uint8, Int32, Int32, Pointer<NativeColorocketBuffer>);
+typedef _CodecJpegEncodeRgbaDart = int Function(Pointer<Uint8>, int, int, int,
+    int, int, int, Pointer<NativeColorocketBuffer>);
+
 typedef _CodecT82EncodeBandC = Int32 Function(
   Pointer<Uint8>,
   Size,
@@ -1076,6 +1084,9 @@ class ColorocketBindings {
   final _HalftoneUnpackBitsMsbDart halftoneUnpackBitsMsb;
 
   // Print Compression Codecs
+  late final _CodecJpegEncodeRgbaDart codecJpegEncodeRgba = library
+      .lookupFunction<_CodecJpegEncodeRgbaC, _CodecJpegEncodeRgbaDart>(
+          'colorocket_codec_jpeg_encode_rgba');
   final _CodecT82EncodeBandDart codecT82EncodeBand;
   final _CodecT82DecodeBandDart codecT82DecodeBand;
   final _CodecLzo1xCompressDart codecLzo1xCompress;

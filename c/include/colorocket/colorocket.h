@@ -21,7 +21,7 @@
 #  endif
 #endif
 
-#define COLOROCKET_VERSION_STRING "2.2.0"
+#define COLOROCKET_VERSION_STRING "2.3.0"
 #define COLOROCKET_THERMAL_OPTIONS_MIN_SIZE (offsetof(colorocket_thermal_options, abi_version) + sizeof(uint32_t))
 
 
@@ -129,6 +129,12 @@
 
 // ITU-T T.82 (JBIG-1) default options (`LRLTWO | TPBON`).
 #define COLOROCKET_T82_DEFAULT 72
+
+// JPEG 4:4:4 (full chroma resolution).
+#define COLOROCKET_JPEG_CHROMA_444 0
+
+// JPEG 4:2:0 chroma subsampling.
+#define COLOROCKET_JPEG_CHROMA_420 1
 
 // Maximum number of N-up slot rectangles stored inline in `colorocket_canvas_geometry`.
 #define COLOROCKET_MAX_NUP_SLOTS 64
@@ -266,6 +272,22 @@ typedef struct colorocket_thermal_options {
 #ifdef __cplusplus
 extern "C" {
 #endif // __cplusplus
+
+// Encode tightly packed RGBA8 as JPEG (alpha ignored). Quality is 1..100,
+// chroma is COLOROCKET_JPEG_CHROMA_444 or COLOROCKET_JPEG_CHROMA_420.
+// Nonzero optimize_huffman enables optimized tables. Free with colorocket_buffer_free.
+//
+// # Safety
+// `rgba` must be readable for `rgba_len` bytes and `out_buf` must be writable.
+COLOROCKET_API
+int32_t colorocket_codec_jpeg_encode_rgba(const uint8_t *rgba,
+                                          size_t rgba_len,
+                                          uint32_t width,
+                                          uint32_t height,
+                                          uint8_t quality,
+                                          int32_t chroma,
+                                          int32_t optimize_huffman,
+                                          struct colorocket_buffer *out_buf);
 
 // Encode a 1-bit MSB-packed band into an ITU-T T.82 (JBIG-1) raw band payload.
 //

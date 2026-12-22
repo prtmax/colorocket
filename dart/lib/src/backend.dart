@@ -179,6 +179,12 @@ abstract class ColorocketBackend {
   Future<Uint8List> unpackBitsMsb(PackedBitPlane plane, int width);
 
   // ---- codec ----
+  Uint8List encodeJpegRgbaSync(Uint8List rgba, int width, int height,
+      int quality, JpegChromaSubsampling chroma, bool optimizeHuffman);
+
+  Future<Uint8List> encodeJpegRgba(Uint8List rgba, int width, int height,
+      int quality, JpegChromaSubsampling chroma, bool optimizeHuffman);
+
   Uint8List t82EncodeBandSync({
     required Uint8List packedBits,
     required int alignedWidth,

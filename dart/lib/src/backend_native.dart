@@ -701,6 +701,26 @@ Uint8List _execUnpackBitsMsb(
   });
 }
 
+Uint8List _execEncodeJpegRgba(String libPath, Uint8List rgba, int width,
+    int height, int quality, JpegChromaSubsampling chroma, bool optimizeHuffman) {
+  final bindings = _bindingsForPath(libPath);
+  return using((arena) {
+    final outBuf = arena<NativeColorocketBuffer>();
+    final rc = bindings.codecJpegEncodeRgba(
+      _copyBytes(arena, rgba),
+      rgba.length,
+      width,
+      height,
+      quality,
+      chroma.value,
+      optimizeHuffman ? 1 : 0,
+      outBuf,
+    );
+    _check(bindings, rc);
+    return _takeColorocketBuffer(bindings, outBuf);
+  });
+}
+
 Uint8List _execT82EncodeBand(
   String libPath,
   Uint8List packedBits,
@@ -1419,6 +1439,20 @@ class NativeColorocketBackend implements ColorocketBackend {
   }
 
   // ---- codec ----
+  @override
+  Uint8List encodeJpegRgbaSync(Uint8List rgba, int width, int height,
+          int quality, JpegChromaSubsampling chroma, bool optimizeHuffman) =>
+      _execEncodeJpegRgba(
+          libraryPath, rgba, width, height, quality, chroma, optimizeHuffman);
+
+  @override
+  Future<Uint8List> encodeJpegRgba(Uint8List rgba, int width, int height,
+      int quality, JpegChromaSubsampling chroma, bool optimizeHuffman) {
+    final path = libraryPath;
+    return Isolate.run(() => _execEncodeJpegRgba(
+        path, rgba, width, height, quality, chroma, optimizeHuffman));
+  }
+
   @override
   Uint8List t82EncodeBandSync({
     required Uint8List packedBits,
