@@ -880,7 +880,7 @@ namespace Prtmax.Colorocket
         public int[] ChannelOrder { get; set; }
         public string LutFile { get; set; }
 
-        public NativeThermal[]? Thermal { get; set; }
+        public NativeThermal[] Thermal { get; set; }
 
         internal unsafe NativeThermalOptions ToNative(out IntPtr srcPtr, out IntPtr dstPtr, out IntPtr lutPtr)
         {
