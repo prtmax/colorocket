@@ -1,3 +1,8 @@
+## 2.3.0
+
+- Encode RGBA8 as JPEG on native and Web with `encodeJpegRgbaSync` and `encodeJpegRgba`.
+- Select 4:4:4 or 4:2:0 chroma sampling and optionally disable optimized Huffman tables.
+
 ## 2.2.0
 
 - Pass in-memory LUT bytes and an optional label alongside ICC profiles on native and Web.

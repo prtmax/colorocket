@@ -4,7 +4,7 @@ import 'backend.dart';
 import 'registry.dart';
 import 'types.dart';
 
-/// Unified Colorocket v2.2.0 SDK root handle exposing all 6 isolated namespaces:
+/// Unified Colorocket v2.3.0 SDK root handle exposing all 6 isolated namespaces:
 /// [color], [image], [halftone], [codec], [sublimation], and [thermal].
 class Colorocket {
   Colorocket._(this._backend)
@@ -49,7 +49,7 @@ class Colorocket {
   /// Resolved registry, variant, version, and library/WASM configuration.
   ColorocketConfig get config => _backend.config;
 
-  /// Underlying native/WASM library version string (e.g. `"2.2.0"`).
+  /// Underlying native/WASM library version string (e.g. `"2.3.0"`).
   String get version => _backend.version();
 
   /// Directory containing the loaded shared library (or WASM URL on web).
@@ -423,6 +423,49 @@ class ColorocketHalftone {
 class ColorocketCodec {
   ColorocketCodec._(this._backend);
   final ColorocketBackend _backend;
+
+  void _validateJpeg(Uint8List rgba, int width, int height, int quality) {
+    if (width < 1 || width > 65535 || height < 1 || height > 65535) {
+      throw const ColorocketException(
+          ColorocketErrorCode.arg, 'JPEG dimensions must be 1 to 65535');
+    }
+    if (quality < 1 || quality > 100) {
+      throw const ColorocketException(
+          ColorocketErrorCode.arg, 'JPEG quality must be 1 to 100');
+    }
+    if (rgba.length != width * height * 4) {
+      throw const ColorocketException(
+          ColorocketErrorCode.arg, 'Expected width * height * 4 RGBA bytes');
+    }
+  }
+
+  /// Encodes tightly packed RGBA8 as JPEG at [quality] 1–100. Alpha is ignored.
+  Uint8List encodeJpegRgbaSync({
+    required Uint8List rgba,
+    required int width,
+    required int height,
+    required int quality,
+    JpegChromaSubsampling chroma = JpegChromaSubsampling.yuv444,
+    bool optimizeHuffman = true,
+  }) {
+    _validateJpeg(rgba, width, height, quality);
+    return _backend.encodeJpegRgbaSync(
+        rgba, width, height, quality, chroma, optimizeHuffman);
+  }
+
+  /// Asynchronous [encodeJpegRgbaSync]. Runs in an isolate on native platforms.
+  Future<Uint8List> encodeJpegRgba({
+    required Uint8List rgba,
+    required int width,
+    required int height,
+    required int quality,
+    JpegChromaSubsampling chroma = JpegChromaSubsampling.yuv444,
+    bool optimizeHuffman = true,
+  }) async {
+    _validateJpeg(rgba, width, height, quality);
+    return _backend.encodeJpegRgba(
+        rgba, width, height, quality, chroma, optimizeHuffman);
+  }
 
   /// Encode a 1-bit MSB-packed band into an ITU-T T.82 (JBIG-1) raw band payload (synchronous).
   Uint8List t82EncodeBandSync({
