@@ -4,7 +4,7 @@ import 'dart:typed_data';
 const int colorocketAbiVersion = 2;
 
 /// SDK version string.
-const String colorocketSdkVersion = '2.1.1';
+const String colorocketSdkVersion = '2.2.0';
 
 /// Maximum number of inline N-up slot rectangles in [CanvasGeometry].
 const int colorocketMaxNupSlots = 64;
