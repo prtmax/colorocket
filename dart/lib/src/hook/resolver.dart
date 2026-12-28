@@ -563,7 +563,6 @@ final class ColorocketNativeResolver {
 
     final destRoot = p.canonicalize(destination.path);
     ArchiveFile? matchedEntry;
-    List<String>? matchedParts;
 
     for (final entry in archive) {
       final parts = validateSafeArchivePath(entry.name);
@@ -576,26 +575,21 @@ final class ColorocketNativeResolver {
       }
       if (entry.isDirectory) continue;
 
-      final relPosix = parts.join('/');
-      if (_matchesTargetPayload(relPosix, parts, target)) {
+      if (_matchesTargetPayload(parts, target)) {
         matchedEntry = entry;
-        matchedParts = parts;
         break;
       }
     }
 
-    if (matchedEntry == null || matchedParts == null) {
+    if (matchedEntry == null) {
       throw ArchiveSafetyException(
         'Target payload for ${target.targetId} (${target.libraryFileName}) '
         'not found in ${p.basename(archiveFile.path)}',
       );
     }
 
-    final outFileName = target.isXcframework
-        ? (matchedParts.last.endsWith('.a')
-            ? matchedParts.last
-            : 'libcolorocket.a')
-        : target.libraryFileName;
+    final outFileName =
+        target.isXcframework ? 'libcolorocket.a' : target.libraryFileName;
     final targetPath = p.join(destRoot, outFileName);
     if (!p.isWithin(destRoot, targetPath)) {
       throw ArchiveSafetyException('Archive path escapes root: $outFileName');
@@ -608,7 +602,6 @@ final class ColorocketNativeResolver {
   }
 
   bool _matchesTargetPayload(
-    String relPosix,
     List<String> parts,
     ColorocketTargetSpec target,
   ) {
@@ -620,8 +613,8 @@ final class ColorocketNativeResolver {
     if (slice != null && !parts.contains(slice)) {
       return false;
     }
-    // Match static library (`libcolorocket.a`) or framework binary (`Colorocket`).
     return baseName == 'libcolorocket.a' ||
+        (slice == 'ios-arm64' && baseName == 'libcolorocket-ios-arm64.a') ||
         baseName == 'Colorocket' ||
         baseName == target.libraryFileName;
   }
