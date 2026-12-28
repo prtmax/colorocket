@@ -39,17 +39,17 @@ let releaseTargets: [Target] = [
     .binaryTarget(
         name: "Colorocket",
         url: "https://github.com/prtmax/colorocket/releases/download/v2.3.1/Colorocket.xcframework.zip",
-        checksum: "36c8676e38339ca4ce9c8c546b9d3b1f9853f9ae40c6dcc5cea47dc98107bfbc"
+        checksum: "00cec1d9eea2fbf90fa9fe49a49dd7daec68028d4973cb33942d51838b09455c"
     ),
     .binaryTarget(
         name: "Colorocket-lcms2",
         url: "https://github.com/prtmax/colorocket/releases/download/v2.3.1/Colorocket-lcms2.xcframework.zip",
-        checksum: "71c110dfb655010eda57ef6a6ab9521da2fe073695831c2472809e2dbd8daba5"
+        checksum: "e57a2d1bd50e748e45742db1bab4556bc5f036d97152329d26c98997f9330b71"
     ),
     .binaryTarget(
         name: "Colorocket-dual",
         url: "https://github.com/prtmax/colorocket/releases/download/v2.3.1/Colorocket-dual.xcframework.zip",
-        checksum: "7833e8f96555a04a3f9aa08b8afefabc1a5d6007c5d9514f21f441f2047e95ae"
+        checksum: "985ea0ab875120bca080bfd9976889182c0964d1a5aa0e48283eb1b48cd05db8"
     ),
     // END COLOROCKET NATIVE HASHES
 ]

@@ -1,0 +1,226 @@
+{
+  "version": "2.3.1",
+  "commit": "9d504218b13bb5977c23e38c52c5733b818197fc265a1b2cbe82747eaf381356",
+  "artifacts": [
+    {
+      "filename": "Colorocket-dual.xcframework.zip",
+      "size": 4833965,
+      "sha256": "985ea0ab875120bca080bfd9976889182c0964d1a5aa0e48283eb1b48cd05db8"
+    },
+    {
+      "filename": "Colorocket-lcms2.xcframework.zip",
+      "size": 2291373,
+      "sha256": "e57a2d1bd50e748e45742db1bab4556bc5f036d97152329d26c98997f9330b71"
+    },
+    {
+      "filename": "Colorocket-moxcms.xcframework.zip",
+      "size": 4136566,
+      "sha256": "00cec1d9eea2fbf90fa9fe49a49dd7daec68028d4973cb33942d51838b09455c"
+    },
+    {
+      "filename": "Colorocket.xcframework.zip",
+      "size": 4136566,
+      "sha256": "00cec1d9eea2fbf90fa9fe49a49dd7daec68028d4973cb33942d51838b09455c"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-arm64-v8a-dual.tar.gz",
+      "size": 425488,
+      "sha256": "4a9ff3680cd8bc017372236954fba39b247f9043ee1734489e9224ebc6d72941"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-arm64-v8a-lcms2.tar.gz",
+      "size": 208059,
+      "sha256": "ec1f572e3c7e9f64e36b2feaa0adb64efe81ed659413ed43eeaa7754b44486dc"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-arm64-v8a-moxcms.tar.gz",
+      "size": 322538,
+      "sha256": "ec0abaedaa3fcad1c391f941916f7b8bb056a483b2b3dfa1d1130b68bf78e216"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-armeabi-v7a-dual.tar.gz",
+      "size": 389317,
+      "sha256": "89877ee070133e44d5bcf6385de56a6823bee5240548f651f51ac40acbbad4af"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-armeabi-v7a-lcms2.tar.gz",
+      "size": 181825,
+      "sha256": "ae6783ce2120a92b3f859d37d0d18f6fba6e2b6968953155d1d37bd3f2a668f2"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-armeabi-v7a-moxcms.tar.gz",
+      "size": 301328,
+      "sha256": "4e748d1878585653fc87990da2cc31438553631871e82818f5e055b1d50bf537"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-x86-dual.tar.gz",
+      "size": 480576,
+      "sha256": "e13ef6ba8e3e03b8aab6a19ff401ea05a566413d1faafc8f3f92f44aee776763"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-x86-lcms2.tar.gz",
+      "size": 221981,
+      "sha256": "4ac83f472ee3c1822b04adc884261308e8fcaf125b997cefe50f112fe0d826e3"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-x86-moxcms.tar.gz",
+      "size": 367832,
+      "sha256": "dd2cd894ccb305f6f9621dc9dcd01c63391f6754e9b3d6387ea0cf3b1f7298be"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-x86_64-dual.tar.gz",
+      "size": 424070,
+      "sha256": "fbd4e60359db2dba75132ea7c51cc41a691120ce4a9b3f27b19a218633ab2112"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-x86_64-lcms2.tar.gz",
+      "size": 203145,
+      "sha256": "409408866731ba20e281af577cb4eaffeb5e61a6556c7bc66be59f76178a8f6c"
+    },
+    {
+      "filename": "colorocket-v2.3.1-android-x86_64-moxcms.tar.gz",
+      "size": 323480,
+      "sha256": "f209f4f6fc01ca9d467dc113bfac86de0b7553bcf53f84b0094ab5dcb0ba477a"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-aarch64-dual.tar.gz",
+      "size": 425938,
+      "sha256": "c450847ad5170185df9bdab48632e14f59350556f851ea55b67feebfc24f7fec"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-aarch64-lcms2.tar.gz",
+      "size": 208587,
+      "sha256": "44bf1f1ba9c83e505a309e2eb8d204857be81121ad4ad6ed522672812469a007"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-aarch64-moxcms.tar.gz",
+      "size": 325862,
+      "sha256": "fd8466af1c7394d55590e341e910a93f9bc21c45bf913ddb8f6d529e742110e4"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-armv7-dual.tar.gz",
+      "size": 423864,
+      "sha256": "213965a1d9ed28f2426d6cccb695e42dab310c8e975341a8a98100dcbe7542fb"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-armv7-lcms2.tar.gz",
+      "size": 203215,
+      "sha256": "1f1f98a821adbc9a0f998b5efd41425b242d9959a463c84fb7543499fcfb95d0"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-armv7-moxcms.tar.gz",
+      "size": 329932,
+      "sha256": "a397419f7d0172c5e631982b7a877b2bfe75958232c6688f516782309717ae2d"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-x86_64-dual.tar.gz",
+      "size": 441120,
+      "sha256": "4c7e9acf2032979b5144b2e0e03c65eef792689bd996e9380b36c113b472a8ff"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-x86_64-lcms2.tar.gz",
+      "size": 207970,
+      "sha256": "1746b92e15b006cac934c5e1a19e3071d663d8e821af9235fc70ecb6535f2523"
+    },
+    {
+      "filename": "colorocket-v2.3.1-linux-x86_64-moxcms.tar.gz",
+      "size": 336680,
+      "sha256": "270ffc6736bf9fe2d52f49ebbb14cbaf3bc6df9be27ed9a9a938561f8462defa"
+    },
+    {
+      "filename": "colorocket-v2.3.1-macos-universal-dual.tar.gz",
+      "size": 812331,
+      "sha256": "5e14f81eb32a4513a15c71422f35efbf5d0bbc9227b952220e525fcaf5b1a51e"
+    },
+    {
+      "filename": "colorocket-v2.3.1-macos-universal-lcms2.tar.gz",
+      "size": 380157,
+      "sha256": "07ebcc9e50a0cb4d415be4e436b2b3fbafc7ca3d248f97d2762782397e7ba531"
+    },
+    {
+      "filename": "colorocket-v2.3.1-macos-universal-moxcms.tar.gz",
+      "size": 635017,
+      "sha256": "aca8fc0b31c8c13c73a2402e6eadbd6b9cdfa8e8c9cef151fb4f8678e17c62b3"
+    },
+    {
+      "filename": "colorocket-v2.3.1-ohos-arm64-v8a-dual.tar.gz",
+      "size": 410247,
+      "sha256": "4dc9516b32419e66589b853b63061a5167a7de6966fbc958f074883a06ead2f0"
+    },
+    {
+      "filename": "colorocket-v2.3.1-ohos-arm64-v8a-lcms2.tar.gz",
+      "size": 193326,
+      "sha256": "f18de175ddd290a7e5deabb079912417c6dbd5a5db1894a340ca8b7fceadd75f"
+    },
+    {
+      "filename": "colorocket-v2.3.1-ohos-arm64-v8a-moxcms.tar.gz",
+      "size": 321745,
+      "sha256": "d47cd934e490a2ae2c1c26ad1221f1f194299a3379cdf07cd3d6622a8e55e3cf"
+    },
+    {
+      "filename": "colorocket-v2.3.1-ohos-x86_64-dual.tar.gz",
+      "size": 422371,
+      "sha256": "9b6610994ac4ae03e85fbffd4d82525c5c6e87150324ee3d1d3d91257c02b527"
+    },
+    {
+      "filename": "colorocket-v2.3.1-ohos-x86_64-lcms2.tar.gz",
+      "size": 186812,
+      "sha256": "82ebe1cd07cf48a7c332ae855923a5bb136f752f91c3fcf0292118cf67cdbf7c"
+    },
+    {
+      "filename": "colorocket-v2.3.1-ohos-x86_64-moxcms.tar.gz",
+      "size": 336923,
+      "sha256": "95e3716e6a25aea4847dce599d07001b7e5e61b3907f6e3906c57651e594131e"
+    },
+    {
+      "filename": "colorocket-v2.3.1-wasm-wasm32-moxcms.tar.gz",
+      "size": 256245,
+      "sha256": "13a810eb02f419b729b9fb1007f1dd88772e73f53e0ad725c74a88d4bbec4774"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-aarch64-dual.zip",
+      "size": 383413,
+      "sha256": "e6dd86e739075c36487fbc25e1d25a57b3f6f9f9111bbada618c50842f14f367"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-aarch64-lcms2.zip",
+      "size": 196611,
+      "sha256": "291d7844805fa9bd3347af7f0784e0cca8843c67f4aff211d562a1becc7886c9"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-aarch64-moxcms.zip",
+      "size": 296415,
+      "sha256": "99ac88ae86d7648518d9124ce1396fe2faeff54f4c48d76739e090d2219b9ae9"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-x86-dual.zip",
+      "size": 450050,
+      "sha256": "1c003894d8ba370e79bb7ea25300ee958188224b452f941c7bed5420540a01e1"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-x86-lcms2.zip",
+      "size": 197477,
+      "sha256": "09dfb0a3ebb9f0fe481c88e5e3c6cab0740365af2fca85587c9d0978783d28c1"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-x86-moxcms.zip",
+      "size": 363939,
+      "sha256": "83917e2299a3d5bdf6324d115aa97897ead818006dc969e1bea4220787bbb043"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-x86_64-dual.zip",
+      "size": 445821,
+      "sha256": "8db7e0be5ed4ac28e7943e42233896a68320aeaebc5a7f675018eb84da956cab"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-x86_64-lcms2.zip",
+      "size": 211425,
+      "sha256": "9f200799bef005ba7484a685c5a6c5c7082f1d15cc1dc69c7e79517d0a153835"
+    },
+    {
+      "filename": "colorocket-v2.3.1-windows-x86_64-moxcms.zip",
+      "size": 348385,
+      "sha256": "9c82549a932f87620e11637ef62cbd3c6b457d4e52e22a06b2d8ff0ebba163fc"
+    }
+  ]
+}
