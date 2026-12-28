@@ -287,33 +287,37 @@ void main() {
       expect(requestCount, equals(0));
     });
 
-    test('extracts iOS xcframework slice as static archive', () async {
-      final staticBytes = Uint8List.fromList(utf8.encode('!<arch>\nSTATIC_IOS'));
-      const asset = 'Colorocket-lcms2.xcframework.zip';
-      final zipBytes = _buildZip(
-        'Colorocket.xcframework/ios-arm64/libcolorocket.a',
-        staticBytes,
-      );
-      routes['/v2.3.0/$asset'] = zipBytes;
-      routes['/v2.3.0/SHA256SUMS'] = Uint8List.fromList(
-        utf8.encode('${_sha256Hex(zipBytes)}  $asset\n'),
-      );
+    for (final name in ['libcolorocket.a', 'libcolorocket-ios-arm64.a']) {
+      test('extracts iOS device $name as libcolorocket.a', () async {
+        final staticBytes =
+            Uint8List.fromList(utf8.encode('!<arch>\nSTATIC_IOS'));
+        const asset = 'Colorocket-lcms2.xcframework.zip';
+        final zipBytes = _buildZip(
+          'Colorocket.xcframework/ios-arm64/$name',
+          staticBytes,
+        );
+        routes['/v2.3.0/$asset'] = zipBytes;
+        routes['/v2.3.0/SHA256SUMS'] = Uint8List.fromList(
+          utf8.encode('${_sha256Hex(zipBytes)}  $asset\n'),
+        );
 
-      final target = ColorocketTargetSpec.forTarget(
-        OS.iOS,
-        Architecture.arm64,
-        iosSdk: IOSSdk.iPhoneOS,
-      )!;
-      final resolver = ColorocketNativeResolver(
-        environment: <String, String>{
-          'COLOROCKET_REGISTRY': serverBaseUrl(),
-          'COLOROCKET_CACHE_DIR': p.join(tempDir.path, 'cache_ios'),
-          'COLOROCKET_VARIANT': 'lcms2',
-        },
-      );
-      final resolved = await resolver.resolve(target: target);
-      expect(resolved.isStaticArchive, isTrue);
-      expect(await resolved.file.readAsBytes(), equals(staticBytes));
-    });
+        final target = ColorocketTargetSpec.forTarget(
+          OS.iOS,
+          Architecture.arm64,
+          iosSdk: IOSSdk.iPhoneOS,
+        )!;
+        final resolver = ColorocketNativeResolver(
+          environment: <String, String>{
+            'COLOROCKET_REGISTRY': serverBaseUrl(),
+            'COLOROCKET_CACHE_DIR': p.join(tempDir.path, 'cache_ios'),
+            'COLOROCKET_VARIANT': 'lcms2',
+          },
+        );
+        final resolved = await resolver.resolve(target: target);
+        expect(resolved.isStaticArchive, isTrue);
+        expect(p.basename(resolved.file.path), 'libcolorocket.a');
+        expect(await resolved.file.readAsBytes(), equals(staticBytes));
+      });
+    }
   });
 }
