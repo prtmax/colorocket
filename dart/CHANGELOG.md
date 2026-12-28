@@ -1,3 +1,7 @@
+## 2.3.1
+
+- Fix iOS device (`ios-arm64`) XCFramework static archive matching in `hook/build.dart` and align XCFramework slice filenames to `libcolorocket.a`.
+
 ## 2.3.0
 
 - Encode RGBA8 as JPEG on native and Web with `encodeJpegRgbaSync` and `encodeJpegRgba`.

@@ -1,4 +1,4 @@
-/// First-class Dart / Flutter v2.3.0 SDK for Colorocket.
+/// First-class Dart / Flutter v2.3.1 SDK for Colorocket.
 ///
 /// Exposes a single root handle [Colorocket] with 6 isolated namespaces:
 /// - `colorocket.color` — General ICC color management
